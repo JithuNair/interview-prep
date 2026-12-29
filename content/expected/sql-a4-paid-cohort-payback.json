@@ -1,0 +1,60 @@
+{
+  "visible": {
+    "columns": [
+      "channel",
+      "cohort_users",
+      "q1_spend",
+      "cac",
+      "contribution_90d_per_user",
+      "payback_ratio"
+    ],
+    "row_count": 4,
+    "hash": "39b8f8612841e264"
+  },
+  "preview": [
+    [
+      "paid_social",
+      266.0,
+      5899.9,
+      22.18,
+      27.79,
+      1.253
+    ],
+    [
+      "paid_search",
+      341.0,
+      16176.4,
+      47.44,
+      40.44,
+      0.853
+    ],
+    [
+      "display",
+      110.0,
+      4775.63,
+      43.41,
+      24.0,
+      0.553
+    ],
+    [
+      "affiliate",
+      108.0,
+      11188.5,
+      103.6,
+      31.64,
+      0.305
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "channel",
+      "cohort_users",
+      "q1_spend",
+      "cac",
+      "contribution_90d_per_user",
+      "payback_ratio"
+    ],
+    "row_count": 4,
+    "hash": "f2b957ceeee44997"
+  }
+}

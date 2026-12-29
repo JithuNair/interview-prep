@@ -1,0 +1,72 @@
+{
+  "visible": {
+    "columns": [
+      "campaign_id",
+      "channel",
+      "spend",
+      "clicks",
+      "acquired_users",
+      "cac",
+      "gmv_30d",
+      "roas_30d"
+    ],
+    "row_count": 4,
+    "hash": "6070c21b1b15a9f0"
+  },
+  "preview": [
+    [
+      "C028",
+      "display",
+      307.56,
+      199.0,
+      12.0,
+      25.63,
+      656.3,
+      2.134
+    ],
+    [
+      "C025",
+      "paid_search",
+      3391.2,
+      7545.0,
+      70.0,
+      48.45,
+      6240.96,
+      1.84
+    ],
+    [
+      "C027",
+      "paid_social",
+      1262.19,
+      2071.0,
+      37.0,
+      34.11,
+      2026.48,
+      1.606
+    ],
+    [
+      "C029",
+      "display",
+      595.47,
+      417.0,
+      10.0,
+      59.55,
+      764.55,
+      1.284
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "campaign_id",
+      "channel",
+      "spend",
+      "clicks",
+      "acquired_users",
+      "cac",
+      "gmv_30d",
+      "roas_30d"
+    ],
+    "row_count": 2,
+    "hash": "772bbe045cb9e29b"
+  }
+}

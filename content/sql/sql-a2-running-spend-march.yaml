@@ -1,0 +1,44 @@
+id: sql-a2-running-spend-march
+type: sql
+track: A
+gate: A2
+difficulty: 2
+minutes: 8
+tags:
+- window-functions
+- running-total
+title: Running total of March spend
+prompt: |
+  Finance tracks month-to-date spend. For each day in **March 2025**, return total spend that day across all campaigns and the cumulative spend from 1 March up to and including that day.
+
+  **Columns:** `date`, `daily_spend`, `cumulative_spend` (both rounded to 2 decimals)
+
+  Sort by `date`.
+tables:
+- ad_spend
+ordered: true
+starter: |
+  SELECT date, SUM(spend) AS daily_spend
+  FROM ad_spend
+  WHERE date BETWEEN DATE '2025-03-01' AND DATE '2025-03-31'
+  GROUP BY date
+solution: |
+  WITH daily AS (
+    SELECT date, SUM(spend) AS daily_spend
+    FROM ad_spend
+    WHERE date BETWEEN DATE '2025-03-01' AND DATE '2025-03-31'
+    GROUP BY date
+  )
+  SELECT
+    date,
+    ROUND(daily_spend, 2) AS daily_spend,
+    ROUND(SUM(daily_spend) OVER (ORDER BY date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS cumulative_spend
+  FROM daily
+  ORDER BY date
+hints:
+- Aggregate to one row per day first, then take a running `SUM(...) OVER (ORDER BY date)`.
+- Round at the end, not before summing.
+explanation: |
+  A running total is a windowed sum ordered by time. Writing the frame explicitly (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) avoids surprises: the default frame with `ORDER BY` is `RANGE`, which treats rows with equal order values as peers and would sum all of them together.
+
+  Rounding the daily values before the running sum accumulates rounding error.

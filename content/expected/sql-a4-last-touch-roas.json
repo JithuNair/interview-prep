@@ -1,0 +1,61 @@
+{
+  "visible": {
+    "columns": [
+      "channel",
+      "attributed_orders",
+      "attributed_gmv",
+      "spend",
+      "roas"
+    ],
+    "row_count": 5,
+    "hash": "464b3fc7c4f96103"
+  },
+  "preview": [
+    [
+      "display",
+      705.0,
+      31378.9,
+      7648.99,
+      4.1024
+    ],
+    [
+      "affiliate",
+      365.0,
+      15717.3,
+      15764.3,
+      0.997
+    ],
+    [
+      "paid_social",
+      1311.0,
+      54370.6,
+      9139.5,
+      5.949
+    ],
+    [
+      "email",
+      746.0,
+      32039.6,
+      381.8,
+      83.9172
+    ],
+    [
+      "paid_search",
+      2042.0,
+      86090.1,
+      32797.9,
+      2.6249
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "channel",
+      "attributed_orders",
+      "attributed_gmv",
+      "spend",
+      "roas"
+    ],
+    "row_count": 5,
+    "hash": "2b44f25044172fe7"
+  }
+}

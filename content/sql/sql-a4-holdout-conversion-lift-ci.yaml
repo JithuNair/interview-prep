@@ -1,0 +1,81 @@
+id: sql-a4-holdout-conversion-lift-ci
+type: sql
+track: A
+gate: A4
+difficulty: 4
+minutes: 15
+tags:
+- holdout
+- lift
+- confidence-interval
+- experiments
+title: Push reminder holdout lift with a 95% interval
+prompt: |
+  Experiment `E02` (`push_reminder_holdout`) kept a random 20% of eligible users (`holdout`) from receiving push reminders; the rest were `exposed`.
+
+  Within the experiment window (`start_date` to `end_date` inclusive, on the date of the order timestamp), a user **converted** if they placed at least one order. Analyse all assigned users.
+
+  Return one row per variant and one row labelled `difference` for exposed minus holdout:
+
+  * `users`, `conversion_rate` (4 decimals) for each variant; for `difference`, `users` is NULL and `conversion_rate` is the difference in rates,
+  * `ci_low`, `ci_high`: only on the `difference` row, the 95% confidence interval using the unpooled normal approximation SE = √(p₁(1−p₁)/n₁ + p₀(1−p₀)/n₀) and 1.96, rounded to 4 decimals; NULL on the variant rows.
+
+  **Columns:** `row_label`, `users`, `conversion_rate`, `ci_low`, `ci_high`
+
+  Sort so the rows read `exposed`, `holdout`, `difference`.
+tables:
+- experiments
+- assignments
+- orders
+ordered: true
+starter: |
+  SELECT a.variant, a.user_id
+  FROM assignments a
+  WHERE a.experiment_id = 'E02'
+solution: |
+  WITH w AS (
+    SELECT start_date, end_date FROM experiments WHERE experiment_id = 'E02'
+  ),
+  per_user AS (
+    SELECT
+      a.variant,
+      a.user_id,
+      MAX(CASE WHEN o.order_id IS NOT NULL THEN 1 ELSE 0 END) AS converted
+    FROM assignments a
+    CROSS JOIN w
+    LEFT JOIN orders o
+      ON o.user_id = a.user_id
+     AND o.ts::DATE BETWEEN w.start_date AND w.end_date
+    WHERE a.experiment_id = 'E02'
+    GROUP BY a.variant, a.user_id
+  ),
+  arms AS (
+    SELECT variant, COUNT(*) AS n, AVG(converted * 1.0) AS p
+    FROM per_user
+    GROUP BY variant
+  ),
+  diff AS (
+    SELECT
+      e.p - h.p AS d,
+      SQRT(e.p * (1 - e.p) / e.n + h.p * (1 - h.p) / h.n) AS se
+    FROM arms e, arms h
+    WHERE e.variant = 'exposed' AND h.variant = 'holdout'
+  )
+  SELECT row_label, users, conversion_rate, ci_low, ci_high
+  FROM (
+    SELECT variant AS row_label, n AS users, ROUND(p, 4) AS conversion_rate,
+           CAST(NULL AS DOUBLE) AS ci_low, CAST(NULL AS DOUBLE) AS ci_high,
+           CASE variant WHEN 'exposed' THEN 1 ELSE 2 END AS sort_key
+    FROM arms
+    UNION ALL
+    SELECT 'difference', NULL, ROUND(d, 4), ROUND(d - 1.96 * se, 4), ROUND(d + 1.96 * se, 4), 3
+    FROM diff
+  ) t
+  ORDER BY sort_key
+hints:
+- Compute a 0/1 conversion flag per user, then the rate per arm.
+- A self-join of the two-row arms table (exposed with holdout) puts both arms' numbers on one row for the difference and its standard error.
+explanation: |
+  The SQL mirrors the analysis: user-level outcomes, arm-level rates, then the difference and its unpooled standard error. Building the final shape with `UNION ALL` and a sort key is a common reporting pattern.
+
+  Read the interval, not just the point estimate. With a 20% holdout of a modest user base, the interval is wide: on the practice data the lower bound is close to zero while the upper bound is ten times larger. That uncertainty is the practical cost of small holdouts discussed in track C.

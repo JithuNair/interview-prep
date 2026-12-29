@@ -1,0 +1,84 @@
+id: sql-a3-reactivated-customers
+type: sql
+track: A
+gate: A3
+difficulty: 5
+minutes: 25
+tags:
+- assessment
+- lag
+- reactivation
+- multi-step
+title: Reactivations after a lapse
+prompt: |
+  **Background.** The CRM team runs win-back campaigns for customers who go quiet. Before investing more, the head of CRM wants a baseline: how often do lapsed customers come back on their own, and do they come back on a promo?
+
+  **Definitions agreed with the CRM team**
+
+  1. A customer's consecutive orders are compared in time order (break ties on `ts` by `order_id`).
+  2. A **reactivation** is any order placed **at least 30 days** after the same customer's previous order. Measure the gap as `ts − previous ts` and treat 30 × 24 hours or more as a lapse. A customer can reactivate more than once.
+  3. A customer's first ever order is never a reactivation.
+  4. The **return month** is the calendar month of the reactivating order.
+  5. A reactivation is **promo-led** when the reactivating order has a non-NULL `promo_code`.
+
+  **Task.** For each return month, report:
+
+  * `reactivations`: number of reactivating orders,
+  * `customers`: number of distinct customers who reactivated that month,
+  * `avg_gap_days`: average lapse length in days, computed as the timestamp difference in seconds divided by 86,400 and rounded to 1 decimal,
+  * `promo_share`: share of reactivating orders that were promo-led, rounded to 3 decimals.
+
+  **Columns:** `return_month` (DATE, first day of month), `reactivations`, `customers`, `avg_gap_days`, `promo_share`
+
+  Sort by `return_month`.
+tables:
+- orders
+ordered: true
+assessment: true
+starter: |
+  -- Step 1: previous order per customer
+  SELECT user_id, order_id, ts, promo_code,
+    LAG(ts) OVER (PARTITION BY user_id ORDER BY ts, order_id) AS prev_ts
+  FROM orders
+solution: |
+  WITH seq AS (
+    SELECT
+      user_id,
+      order_id,
+      ts,
+      promo_code,
+      LAG(ts) OVER (PARTITION BY user_id ORDER BY ts, order_id) AS prev_ts
+    FROM orders
+  ),
+  reactivations AS (
+    SELECT
+      user_id,
+      DATE_TRUNC('month', ts)::DATE AS return_month,
+      EPOCH(ts - prev_ts) / 86400.0 AS gap_days,
+      CASE WHEN promo_code IS NOT NULL THEN 1.0 ELSE 0.0 END AS promo
+    FROM seq
+    WHERE prev_ts IS NOT NULL
+      AND ts - prev_ts >= INTERVAL 30 DAY
+  )
+  SELECT
+    return_month,
+    COUNT(*) AS reactivations,
+    COUNT(DISTINCT user_id) AS customers,
+    ROUND(AVG(gap_days), 1) AS avg_gap_days,
+    ROUND(AVG(promo), 3) AS promo_share
+  FROM reactivations
+  GROUP BY return_month
+  ORDER BY return_month
+hints:
+- Get each order's previous order with `LAG`, then keep orders whose gap is at least 30 days.
+- '`EPOCH(interval)` returns seconds in DuckDB; in PostgreSQL use `EXTRACT(EPOCH FROM interval)`.'
+- '`COUNT(DISTINCT user_id)` handles customers who reactivate twice in one month.'
+explanation: |
+  The heavy lifting is one `LAG` over each customer's ordered history. Everything else follows the definitions literally, which is the real test in long assessment questions:
+
+  * the first order has `prev_ts` NULL, so it can never qualify;
+  * the threshold is inclusive (at least 30 days);
+  * reactivations and customers differ when someone returns twice in a month;
+  * the promo share is an average of a 0/1 flag.
+
+  As an analyst you would add a caveat: this is a **baseline** of organic returns. To value the win-back campaigns you would still need a holdout, because campaign targets are chosen, not random.

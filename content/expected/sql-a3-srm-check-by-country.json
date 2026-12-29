@@ -1,0 +1,68 @@
+{
+  "visible": {
+    "columns": [
+      "country",
+      "control",
+      "treatment",
+      "treatment_share",
+      "chi_square",
+      "flag"
+    ],
+    "row_count": 8,
+    "hash": "04acbf5468608f22"
+  },
+  "preview": [
+    [
+      "AE",
+      88.0,
+      108.0,
+      0.551,
+      2.041,
+      "ok"
+    ],
+    [
+      "BR",
+      85.0,
+      131.0,
+      0.6065,
+      9.796,
+      "SRM"
+    ],
+    [
+      "DE",
+      76.0,
+      105.0,
+      0.5801,
+      4.646,
+      "SRM"
+    ],
+    [
+      "ID",
+      91.0,
+      124.0,
+      0.5767,
+      5.065,
+      "SRM"
+    ],
+    [
+      "IN",
+      107.0,
+      114.0,
+      0.5158,
+      0.222,
+      "ok"
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "country",
+      "control",
+      "treatment",
+      "treatment_share",
+      "chi_square",
+      "flag"
+    ],
+    "row_count": 8,
+    "hash": "b086c1750cdf6778"
+  }
+}

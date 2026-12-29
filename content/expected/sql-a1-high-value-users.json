@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "user_id",
+      "country",
+      "orders",
+      "gmv"
+    ],
+    "row_count": 138,
+    "hash": "634e0511bef0664d"
+  },
+  "preview": [
+    [
+      69.0,
+      "ID",
+      8.0,
+      588.83
+    ],
+    [
+      237.0,
+      "AE",
+      6.0,
+      668.43
+    ],
+    [
+      257.0,
+      "SG",
+      8.0,
+      588.22
+    ],
+    [
+      355.0,
+      "MX",
+      10.0,
+      510.65
+    ],
+    [
+      419.0,
+      "AE",
+      8.0,
+      638.31
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "user_id",
+      "country",
+      "orders",
+      "gmv"
+    ],
+    "row_count": 60,
+    "hash": "45df2a0085e6b405"
+  }
+}

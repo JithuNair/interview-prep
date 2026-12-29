@@ -70,7 +70,7 @@ export function portableSelect(describeRows: { column_name: string; column_type:
     const t = r.column_type.toUpperCase();
     if (t === 'DATE') return `strftime(${q}, '%Y-%m-%d') AS ${q}`;
     if (t.startsWith('TIMESTAMP')) return `strftime(${q}::TIMESTAMP, '%Y-%m-%d %H:%M:%S') AS ${q}`;
-    if (/^(TINYINT|SMALLINT|INTEGER|BIGINT|HUGEINT|UTINYINT|USMALLINT|UINTEGER|UBIGINT|UHUGEINT|DECIMAL|DOUBLE|FLOAT|REAL)/.test(t))
+    if (/^(TINYINT|SMALLINT|INTEGER|BIGINT|HUGEINT|UTINYINT|USMALLINT|UINTEGER|UBIGINT|UHUGEINT|DECIMAL|DOUBLE|FLOAT|REAL)(\(\d+\s*,\s*\d+\))?$/.test(t))
       return `${q}::DOUBLE AS ${q}`;
     if (t === 'BOOLEAN' || t === 'VARCHAR') return q;
     return `${q}::VARCHAR AS ${q}`;
@@ -79,5 +79,5 @@ export function portableSelect(describeRows: { column_name: string; column_type:
 }
 
 export function isNumericType(t: string): boolean {
-  return /^(TINYINT|SMALLINT|INTEGER|BIGINT|HUGEINT|UTINYINT|USMALLINT|UINTEGER|UBIGINT|UHUGEINT|DECIMAL|DOUBLE|FLOAT|REAL)/i.test(t);
+  return /^(TINYINT|SMALLINT|INTEGER|BIGINT|HUGEINT|UTINYINT|USMALLINT|UINTEGER|UBIGINT|UHUGEINT|DECIMAL|DOUBLE|FLOAT|REAL)(\(\d+\s*,\s*\d+\))?$/i.test(t);
 }

@@ -1,0 +1,47 @@
+{
+  "visible": {
+    "columns": [
+      "channel",
+      "credited_gmv",
+      "credited_orders"
+    ],
+    "row_count": 8,
+    "hash": "570b76f3b87041e3"
+  },
+  "preview": [
+    [
+      "display",
+      21466.9,
+      477.683
+    ],
+    [
+      "affiliate",
+      10314.1,
+      252.867
+    ],
+    [
+      "referral",
+      16323.7,
+      411.567
+    ],
+    [
+      "organic",
+      163639.0,
+      3802.43
+    ],
+    [
+      "direct",
+      164756.0,
+      3886.0
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "channel",
+      "credited_gmv",
+      "credited_orders"
+    ],
+    "row_count": 8,
+    "hash": "6e4aaf7084890d2e"
+  }
+}

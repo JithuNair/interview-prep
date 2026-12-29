@@ -1,0 +1,43 @@
+id: sql-a2-days-between-orders
+type: sql
+track: A
+gate: A2
+difficulty: 3
+minutes: 10
+tags:
+- window-functions
+- lag
+- dates
+title: Average gap between orders
+prompt: |
+  For customers with **at least 10 orders**, compute the average number of days between consecutive orders. Measure each gap as the difference in calendar dates (ignore the time of day), so two orders on the same day have a gap of 0.
+
+  **Columns:** `user_id`, `orders`, `avg_gap_days` (rounded to 2 decimals)
+tables:
+- orders
+ordered: false
+starter: |
+  SELECT user_id, ts
+  FROM orders
+solution: |
+  WITH ordered AS (
+    SELECT
+      user_id,
+      ts::DATE AS d,
+      LAG(ts::DATE) OVER (PARTITION BY user_id ORDER BY ts) AS prev_d
+    FROM orders
+  )
+  SELECT
+    user_id,
+    COUNT(*) AS orders,
+    ROUND(AVG(d - prev_d), 2) AS avg_gap_days
+  FROM ordered
+  GROUP BY user_id
+  HAVING COUNT(*) >= 10
+hints:
+- '`LAG(x) OVER (PARTITION BY user_id ORDER BY ts)` gives each order''s previous order.'
+- '`AVG` ignores the NULL gap on each customer''s first order, which is what you want.'
+explanation: |
+  `LAG` looks one row back within each customer's ordered history. Subtracting two dates gives whole days. The first order has no previous order, so its gap is NULL and `AVG` skips it: a customer with n orders contributes n − 1 gaps.
+
+  Equivalent shortcut: (last date − first date) / (n − 1). Interviewers like to see that you know why that works.

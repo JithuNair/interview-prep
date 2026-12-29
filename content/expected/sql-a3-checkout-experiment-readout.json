@@ -1,0 +1,44 @@
+{
+  "visible": {
+    "columns": [
+      "variant",
+      "users",
+      "converters",
+      "conversion_rate",
+      "orders_per_user",
+      "gmv_per_user"
+    ],
+    "row_count": 2,
+    "hash": "0fc5474b2d05ae8a"
+  },
+  "preview": [
+    [
+      "control",
+      413.0,
+      256.0,
+      0.6199,
+      1.0533,
+      45.32
+    ],
+    [
+      "treatment",
+      447.0,
+      300.0,
+      0.6711,
+      1.2282,
+      55.402
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "variant",
+      "users",
+      "converters",
+      "conversion_rate",
+      "orders_per_user",
+      "gmv_per_user"
+    ],
+    "row_count": 2,
+    "hash": "40686dbda6dc96eb"
+  }
+}

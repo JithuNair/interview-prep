@@ -1,0 +1,52 @@
+{
+  "visible": {
+    "columns": [
+      "first_order_group",
+      "customers",
+      "avg_first_gmv",
+      "repeat_rate",
+      "avg_followup_orders",
+      "avg_followup_gmv"
+    ],
+    "row_count": 3,
+    "hash": "8e9b7a5d762565a3"
+  },
+  "preview": [
+    [
+      "no_promo",
+      1382.0,
+      43.92,
+      0.9392,
+      2.931,
+      123.2
+    ],
+    [
+      "other_promo",
+      247.0,
+      46.08,
+      0.9474,
+      3.073,
+      132.96
+    ],
+    [
+      "welcome_promo",
+      49.0,
+      40.36,
+      0.9388,
+      2.898,
+      158.26
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "first_order_group",
+      "customers",
+      "avg_first_gmv",
+      "repeat_rate",
+      "avg_followup_orders",
+      "avg_followup_gmv"
+    ],
+    "row_count": 3,
+    "hash": "96567262dbd7d209"
+  }
+}

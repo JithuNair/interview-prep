@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "channel",
+      "spend",
+      "new_users",
+      "cac"
+    ],
+    "row_count": 5,
+    "hash": "a554a0a29fb41bd7"
+  },
+  "preview": [
+    [
+      "email",
+      381.8,
+      183.0,
+      2.09
+    ],
+    [
+      "paid_social",
+      9139.5,
+      460.0,
+      19.87
+    ],
+    [
+      "display",
+      7648.99,
+      183.0,
+      41.8
+    ],
+    [
+      "paid_search",
+      32797.9,
+      572.0,
+      57.34
+    ],
+    [
+      "affiliate",
+      15764.3,
+      188.0,
+      83.85
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "channel",
+      "spend",
+      "new_users",
+      "cac"
+    ],
+    "row_count": 5,
+    "hash": "e96a5d7027ee6365"
+  }
+}

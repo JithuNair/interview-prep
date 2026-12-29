@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "channel",
+      "campaign_id",
+      "spend",
+      "spend_rank"
+    ],
+    "row_count": 45,
+    "hash": "fd04398cac66d87e"
+  },
+  "preview": [
+    [
+      "affiliate",
+      "C023",
+      3585.95,
+      1.0
+    ],
+    [
+      "affiliate",
+      "C044",
+      2741.47,
+      2.0
+    ],
+    [
+      "affiliate",
+      "C017",
+      2685.03,
+      3.0
+    ],
+    [
+      "affiliate",
+      "C030",
+      2586.72,
+      4.0
+    ],
+    [
+      "affiliate",
+      "C004",
+      2206.17,
+      5.0
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "channel",
+      "campaign_id",
+      "spend",
+      "spend_rank"
+    ],
+    "row_count": 46,
+    "hash": "8fd6f16ebdc4eef1"
+  }
+}

@@ -1,0 +1,37 @@
+id: sql-a1-spend-by-objective
+type: sql
+track: A
+gate: A1
+difficulty: 1
+minutes: 6
+tags:
+- join
+- count-distinct
+title: Spend by campaign objective
+prompt: |
+  Summarise paid media by campaign objective.
+
+  For each `objective`, return the number of distinct campaigns that had any spend rows and their total spend rounded to 2 decimals.
+
+  **Columns:** `objective`, `campaigns`, `spend`
+tables:
+- campaigns
+- ad_spend
+ordered: false
+starter: |
+  SELECT c.objective
+  FROM campaigns c
+solution: |
+  SELECT
+    c.objective,
+    COUNT(DISTINCT c.campaign_id) AS campaigns,
+    ROUND(SUM(s.spend), 2) AS spend
+  FROM campaigns c
+  JOIN ad_spend s ON s.campaign_id = c.campaign_id
+  GROUP BY c.objective
+hints:
+- After the join there is one row per campaign per day, so a plain `COUNT(*)` counts days, not campaigns.
+explanation: |
+  Joining a one-row-per-campaign table to a daily fact table multiplies rows. `COUNT(DISTINCT c.campaign_id)` counts campaigns correctly, while `SUM(s.spend)` is still right because spend lives on the daily rows.
+
+  A common bug is summing a campaign-level column (say a budget) after such a join, which multiplies it by the number of days.

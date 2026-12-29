@@ -1,0 +1,97 @@
+id: sql-a3-welcome-promo-quality
+type: sql
+track: A
+gate: A3
+difficulty: 5
+minutes: 25
+tags:
+- assessment
+- cohort
+- promo
+- multi-step
+title: Are welcome-promo customers worth less
+prompt: |
+  **Background.** Finance worries that the `WELCOME10` code attracts deal-seekers who never come back. The growth team says those customers behave like everyone else once acquired. You have been asked for a descriptive comparison (not a causal one) of follow-up behaviour.
+
+  **Definitions**
+
+  1. A customer's **first order** is their earliest order (ties on `ts` broken by `order_id`).
+  2. Customers are grouped by their first order: `welcome_promo` if its `promo_code` is `'WELCOME10'`, `other_promo` if it has any other code, and `no_promo` if the code is NULL.
+  3. Only include customers whose first order was placed **on or before 2025-04-30**, so everyone has at least 60 days of follow-up in the data.
+  4. **Follow-up orders** are orders strictly after the first order and within 60 days of it (`ts <= first_ts + 60 days`).
+
+  **Task.** For each group report:
+
+  * `customers`,
+  * `avg_first_gmv`: average GMV of the first order (2 decimals),
+  * `repeat_rate`: share of customers with at least one follow-up order (4 decimals),
+  * `avg_followup_orders`: follow-up orders per customer (3 decimals),
+  * `avg_followup_gmv`: follow-up GMV per customer (2 decimals).
+
+  **Columns:** `first_order_group`, `customers`, `avg_first_gmv`, `repeat_rate`, `avg_followup_orders`, `avg_followup_gmv`
+
+  Sort by `first_order_group` alphabetically.
+tables:
+- orders
+ordered: true
+assessment: true
+starter: |
+  SELECT user_id, order_id, ts, gmv, promo_code,
+    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY ts, order_id) AS rn
+  FROM orders
+solution: |
+  WITH ranked AS (
+    SELECT
+      user_id, order_id, ts, gmv, promo_code,
+      ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY ts, order_id) AS rn
+    FROM orders
+  ),
+  firsts AS (
+    SELECT
+      user_id,
+      order_id AS first_order_id,
+      ts AS first_ts,
+      gmv AS first_gmv,
+      CASE
+        WHEN promo_code = 'WELCOME10' THEN 'welcome_promo'
+        WHEN promo_code IS NOT NULL THEN 'other_promo'
+        ELSE 'no_promo'
+      END AS first_order_group
+    FROM ranked
+    WHERE rn = 1
+      AND ts::DATE <= DATE '2025-04-30'
+  ),
+  followups AS (
+    SELECT
+      f.user_id,
+      COUNT(o.order_id) AS n_orders,
+      COALESCE(SUM(o.gmv), 0) AS f_gmv
+    FROM firsts f
+    LEFT JOIN orders o
+      ON o.user_id = f.user_id
+     AND o.order_id <> f.first_order_id
+     AND (o.ts > f.first_ts OR (o.ts = f.first_ts AND o.order_id > f.first_order_id))
+     AND o.ts <= f.first_ts + INTERVAL 60 DAY
+    GROUP BY f.user_id
+  )
+  SELECT
+    f.first_order_group,
+    COUNT(*) AS customers,
+    ROUND(AVG(f.first_gmv), 2) AS avg_first_gmv,
+    ROUND(AVG(CASE WHEN u.n_orders > 0 THEN 1.0 ELSE 0.0 END), 4) AS repeat_rate,
+    ROUND(AVG(u.n_orders), 3) AS avg_followup_orders,
+    ROUND(AVG(u.f_gmv), 2) AS avg_followup_gmv
+  FROM firsts f
+  JOIN followups u ON u.user_id = f.user_id
+  GROUP BY f.first_order_group
+  ORDER BY f.first_order_group
+hints:
+- Find each customer's first order with `ROW_NUMBER`, apply the date cut to it, and classify it.
+- Left-join later orders with the 60-day window in the join condition so customers with no follow-ups count as zeros.
+explanation: |
+  The query is long but each CTE does one thing: rank, classify first orders, collect follow-ups, summarise. Two details decide correctness:
+
+  * the eligibility cut applies to the **first order date**, which guarantees a full 60-day window for everyone;
+  * follow-up conditions sit in the `ON` clause of a left join, so zero-follow-up customers stay in the averages.
+
+  This comparison is descriptive. Customers who use a welcome code differ in many ways (channel, country, intent), so a gap here does not prove the code causes worse retention. A randomised test of the welcome offer would.

@@ -1,0 +1,87 @@
+id: sql-a4-paid-cohort-payback
+type: sql
+track: A
+gate: A4
+difficulty: 5
+minutes: 25
+tags:
+- assessment
+- payback
+- ltv
+- cac
+- cohort
+title: 90-day payback for paid cohorts
+prompt: |
+  **Background.** The CFO asked a direct question: "For customers we bought with paid media in Q1, how much of their acquisition cost did they pay back within 90 days?" Finance has fixed the assumptions so every team computes the same number.
+
+  **Assumptions**
+
+  1. The **Q1 paid cohort** is users whose `acquisition_channel` is one of `paid_search`, `paid_social`, `display`, `affiliate` and whose `signup_date` is in January to March 2025.
+  2. **Q1 CAC** for a channel = that channel's total spend with `date` in January to March 2025, divided by the number of Q1 cohort users from that channel.
+  3. **90-day contribution** for a user = 20% of the GMV of their orders with `ts` before `signup_date + 90 days`.
+  4. **Payback ratio** = average 90-day contribution per cohort user / Q1 CAC. A ratio of 1.0 means the channel's Q1 customers repaid their acquisition cost within 90 days.
+
+  **Task.** One row per paid channel.
+
+  **Columns:** `channel`, `cohort_users`, `q1_spend` (2 decimals), `cac` (2 decimals), `contribution_90d_per_user` (2 decimals), `payback_ratio` (3 decimals)
+
+  Sort by `payback_ratio` descending.
+tables:
+- users
+- orders
+- ad_spend
+- campaigns
+ordered: true
+assessment: true
+starter: |
+  SELECT acquisition_channel, COUNT(*) AS cohort_users
+  FROM users
+  WHERE signup_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31'
+  GROUP BY 1
+solution: |
+  WITH cohort AS (
+    SELECT user_id, acquisition_channel AS channel, signup_date
+    FROM users
+    WHERE acquisition_channel IN ('paid_search', 'paid_social', 'display', 'affiliate')
+      AND signup_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31'
+  ),
+  q1_spend AS (
+    SELECT c.channel, SUM(s.spend) AS spend
+    FROM ad_spend s
+    JOIN campaigns c ON c.campaign_id = s.campaign_id
+    WHERE s.date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31'
+    GROUP BY c.channel
+  ),
+  user_value AS (
+    SELECT
+      co.user_id,
+      co.channel,
+      0.2 * COALESCE(SUM(o.gmv), 0) AS contribution
+    FROM cohort co
+    LEFT JOIN orders o
+      ON o.user_id = co.user_id
+     AND o.ts < co.signup_date + INTERVAL 90 DAY
+    GROUP BY co.user_id, co.channel
+  ),
+  by_channel AS (
+    SELECT channel, COUNT(*) AS cohort_users, AVG(contribution) AS contribution_per_user
+    FROM user_value
+    GROUP BY channel
+  )
+  SELECT
+    b.channel,
+    b.cohort_users,
+    ROUND(s.spend, 2) AS q1_spend,
+    ROUND(s.spend / b.cohort_users, 2) AS cac,
+    ROUND(b.contribution_per_user, 2) AS contribution_90d_per_user,
+    ROUND(b.contribution_per_user / (s.spend / b.cohort_users), 3) AS payback_ratio
+  FROM by_channel b
+  JOIN q1_spend s ON s.channel = b.channel
+  ORDER BY payback_ratio DESC
+hints:
+- Keep users with no orders in the cohort (left join) so they contribute zero.
+- Compute contribution per user first, then average per channel, then divide by CAC.
+explanation: |
+  Payback compares per-customer value with per-customer cost on the same cohort. Getting the denominators right matters: cohort users come from `users` (including non-buyers), and spend is restricted to the same quarter.
+
+  Caveats worth raising in the review: users who signed up in late March have the same 90-day window but some of their value falls in Q2 (fine, by design); spend in Q1 may also have acquired users tagged to other channels; and a channel can look like it pays back while being mostly non-incremental.

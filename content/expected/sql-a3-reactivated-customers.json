@@ -1,0 +1,61 @@
+{
+  "visible": {
+    "columns": [
+      "return_month",
+      "reactivations",
+      "customers",
+      "avg_gap_days",
+      "promo_share"
+    ],
+    "row_count": 5,
+    "hash": "ad7d19f3fec49b47"
+  },
+  "preview": [
+    [
+      "2025-02-01",
+      11.0,
+      11.0,
+      34.6,
+      0.0
+    ],
+    [
+      "2025-03-01",
+      73.0,
+      73.0,
+      37.3,
+      0.192
+    ],
+    [
+      "2025-04-01",
+      230.0,
+      230.0,
+      41.7,
+      0.196
+    ],
+    [
+      "2025-05-01",
+      462.0,
+      462.0,
+      44.1,
+      0.19
+    ],
+    [
+      "2025-06-01",
+      659.0,
+      659.0,
+      46.8,
+      0.173
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "return_month",
+      "reactivations",
+      "customers",
+      "avg_gap_days",
+      "promo_share"
+    ],
+    "row_count": 5,
+    "hash": "ffbab1de7f5a40a2"
+  }
+}

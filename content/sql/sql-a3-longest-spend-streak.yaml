@@ -1,0 +1,44 @@
+id: sql-a3-longest-spend-streak
+type: sql
+track: A
+gate: A3
+difficulty: 4
+minutes: 14
+tags:
+- gaps-and-islands
+- window-functions
+title: Longest unbroken run of spend days
+prompt: |
+  Campaigns occasionally go dark for a day (no row in `ad_spend` for that date) because of billing holds or disapproved ads. For each campaign, find the **longest run of consecutive calendar days** that each have a spend row, and how many separate runs the campaign had.
+
+  **Columns:** `campaign_id`, `longest_streak_days`, `streaks`
+tables:
+- ad_spend
+ordered: false
+starter: |
+  SELECT campaign_id, date
+  FROM ad_spend
+  ORDER BY campaign_id, date
+solution: |
+  WITH numbered AS (
+    SELECT
+      campaign_id,
+      date,
+      date - CAST(ROW_NUMBER() OVER (PARTITION BY campaign_id ORDER BY date) AS INTEGER) AS island
+    FROM ad_spend
+  ),
+  islands AS (
+    SELECT campaign_id, island, COUNT(*) AS days
+    FROM numbered
+    GROUP BY campaign_id, island
+  )
+  SELECT campaign_id, MAX(days) AS longest_streak_days, COUNT(*) AS streaks
+  FROM islands
+  GROUP BY campaign_id
+hints:
+- Number each campaign's spend days in date order. For consecutive dates, `date − row_number` stays constant.
+- Group by that constant to get one row per run, then take the longest per campaign.
+explanation: |
+  This is the classic gaps-and-islands trick. Within a run of consecutive days, the date increases by 1 and so does the row number, so their difference is constant. A gap makes the date jump by more than the row number, starting a new constant. Grouping by (campaign, difference) yields one row per island.
+
+  An alternative flags the start of each island with `LAG(date)` and a running sum of the flags; it generalises to non-daily conditions such as "gap longer than 30 minutes".

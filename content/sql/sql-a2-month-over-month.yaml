@@ -1,0 +1,42 @@
+id: sql-a2-month-over-month
+type: sql
+track: A
+gate: A2
+difficulty: 2
+minutes: 8
+tags:
+- window-functions
+- lag
+- growth
+title: Month-over-month order growth
+prompt: |
+  Report monthly orders and growth versus the previous month.
+
+  **Columns:** `month` (DATE, first day of month), `orders`, `mom_growth`, where `mom_growth = orders / previous month's orders − 1`, rounded to 4 decimals. The first month has NULL growth.
+
+  Sort by `month`.
+tables:
+- orders
+ordered: true
+starter: |
+  SELECT DATE_TRUNC('month', ts)::DATE AS month, COUNT(*) AS orders
+  FROM orders
+  GROUP BY 1
+solution: |
+  WITH m AS (
+    SELECT DATE_TRUNC('month', ts)::DATE AS month, COUNT(*) AS orders
+    FROM orders
+    GROUP BY 1
+  )
+  SELECT
+    month,
+    orders,
+    ROUND(orders * 1.0 / LAG(orders) OVER (ORDER BY month) - 1, 4) AS mom_growth
+  FROM m
+  ORDER BY month
+hints:
+- '`LAG(orders) OVER (ORDER BY month)` is last month''s count.'
+explanation: |
+  `LAG` returns NULL on the first row, and arithmetic with NULL is NULL, which gives the required NULL growth for the first month for free.
+
+  Watch for integer division in engines where `/` between integers truncates; `* 1.0` makes it explicit.

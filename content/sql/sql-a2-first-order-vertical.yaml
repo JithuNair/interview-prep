@@ -1,0 +1,39 @@
+id: sql-a2-first-order-vertical
+type: sql
+track: A
+gate: A2
+difficulty: 2
+minutes: 8
+tags:
+- window-functions
+- row-number
+- first-value
+title: What customers buy first
+prompt: |
+  Category managers want to know which vertical acquires customers. For each customer who has ordered, find the vertical of their **first** order (earliest `ts`; break ties by lowest `order_id`). Then count customers by that first vertical.
+
+  **Columns:** `first_vertical`, `users`
+tables:
+- orders
+ordered: false
+starter: |
+  SELECT user_id, ts, vertical
+  FROM orders
+solution: |
+  WITH ranked AS (
+    SELECT
+      user_id,
+      vertical,
+      ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY ts, order_id) AS rn
+    FROM orders
+  )
+  SELECT vertical AS first_vertical, COUNT(*) AS users
+  FROM ranked
+  WHERE rn = 1
+  GROUP BY vertical
+hints:
+- Number each customer's orders with `ROW_NUMBER()` and keep row 1.
+explanation: |
+  `ROW_NUMBER()` with a full tie-break (`ts, order_id`) picks exactly one first order per customer, deterministically. Filtering on a window function requires a CTE or subquery (or `QUALIFY` in engines that support it, including DuckDB).
+
+  `MIN(ts)` alone does not give you the vertical of that order without a second join.

@@ -1,0 +1,31 @@
+id: sql-a1-experiment-sizes
+type: sql
+track: A
+gate: A1
+difficulty: 1
+minutes: 5
+tags:
+- join
+- group-by
+- experiments
+title: Users per experiment arm
+prompt: |
+  Before reading any results, list how many users were assigned to each arm of each experiment.
+
+  **Columns:** `name` (experiment name), `variant`, `users`
+tables:
+- experiments
+- assignments
+ordered: false
+starter: |
+  SELECT experiment_id, variant
+  FROM assignments
+solution: |
+  SELECT e.name, a.variant, COUNT(*) AS users
+  FROM assignments a
+  JOIN experiments e ON e.experiment_id = a.experiment_id
+  GROUP BY e.name, a.variant
+hints:
+- Join `assignments` to `experiments` for the name.
+explanation: |
+  Counting users per arm is the first step of any experiment readout: it is how you spot a sample ratio mismatch. Look at the result. One experiment's arms are clearly further from 50/50 than the others, which a chi-square test would flag (see the gate A3 problem on SRM).

@@ -1,0 +1,55 @@
+id: sql-a2-repeat-within-30-days
+type: sql
+track: A
+gate: A2
+difficulty: 3
+minutes: 12
+tags:
+- window-functions
+- retention
+- row-number
+title: Second order within 30 days
+prompt: |
+  A quick repeat purchase is a strong early signal of retention. Among customers who placed at least one order, what share placed a **second** order within 30 days of their first order (second order timestamp at most 30 × 24 hours after the first)?
+
+  Break it down by `acquisition_channel`.
+
+  **Columns:** `acquisition_channel`, `customers` (users with at least one order), `repeat_30d` (customers whose second order came within 30 days), `repeat_rate` (rounded to 4 decimals)
+tables:
+- users
+- orders
+ordered: false
+starter: |
+  SELECT user_id, ts,
+    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY ts, order_id) AS rn
+  FROM orders
+solution: |
+  WITH ranked AS (
+    SELECT user_id, ts,
+      ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY ts, order_id) AS rn
+    FROM orders
+  ),
+  firsts AS (
+    SELECT
+      user_id,
+      MAX(CASE WHEN rn = 1 THEN ts END) AS first_ts,
+      MAX(CASE WHEN rn = 2 THEN ts END) AS second_ts
+    FROM ranked
+    WHERE rn <= 2
+    GROUP BY user_id
+  )
+  SELECT
+    u.acquisition_channel,
+    COUNT(*) AS customers,
+    SUM(CASE WHEN f.second_ts <= f.first_ts + INTERVAL 30 DAY THEN 1 ELSE 0 END) AS repeat_30d,
+    ROUND(AVG(CASE WHEN f.second_ts <= f.first_ts + INTERVAL 30 DAY THEN 1.0 ELSE 0.0 END), 4) AS repeat_rate
+  FROM firsts f
+  JOIN users u ON u.user_id = f.user_id
+  GROUP BY u.acquisition_channel
+hints:
+- Number orders per customer, then pivot the first and second timestamps onto one row with conditional aggregation.
+- Customers with only one order have a NULL second timestamp; make sure they count as "not repeated", not as missing.
+explanation: |
+  Pivoting rows 1 and 2 with `MAX(CASE WHEN rn = k THEN ts END)` gives one row per customer with both timestamps. The comparison `second_ts <= first_ts + INTERVAL 30 DAY` is NULL when there is no second order, and the CASE sends that to 0, so one-order customers stay in the denominator.
+
+  Forgetting them, by inner-joining to second orders only, inflates the rate.

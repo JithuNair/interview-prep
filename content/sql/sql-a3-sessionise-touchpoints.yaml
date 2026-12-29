@@ -1,0 +1,59 @@
+id: sql-a3-sessionise-touchpoints
+type: sql
+track: A
+gate: A3
+difficulty: 4
+minutes: 15
+tags:
+- sessionisation
+- window-functions
+- running-sum
+title: Sessionise marketing touchpoints
+prompt: |
+  Group each user's touchpoints into sessions: a new session starts at a user's first touchpoint and whenever more than **30 minutes** have passed since that user's previous touchpoint.
+
+  For each user country, return the number of sessions and the average number of touchpoints per session.
+
+  **Columns:** `country`, `sessions`, `touches_per_session` (rounded to 3 decimals)
+tables:
+- touchpoints
+- users
+ordered: false
+starter: |
+  SELECT user_id, ts,
+    LAG(ts) OVER (PARTITION BY user_id ORDER BY ts) AS prev_ts
+  FROM touchpoints
+solution: |
+  WITH flagged AS (
+    SELECT
+      user_id,
+      ts,
+      CASE
+        WHEN LAG(ts) OVER (PARTITION BY user_id ORDER BY ts) IS NULL THEN 1
+        WHEN ts - LAG(ts) OVER (PARTITION BY user_id ORDER BY ts) > INTERVAL 30 MINUTE THEN 1
+        ELSE 0
+      END AS new_session
+    FROM touchpoints
+  ),
+  sessions AS (
+    SELECT
+      user_id,
+      SUM(new_session) OVER (PARTITION BY user_id ORDER BY ts ROWS UNBOUNDED PRECEDING) AS session_no
+    FROM flagged
+  ),
+  per_session AS (
+    SELECT user_id, session_no, COUNT(*) AS touches
+    FROM sessions
+    GROUP BY user_id, session_no
+  )
+  SELECT u.country, COUNT(*) AS sessions, ROUND(AVG(p.touches), 3) AS touches_per_session
+  FROM per_session p
+  JOIN users u ON u.user_id = p.user_id
+  GROUP BY u.country
+hints:
+- Flag a row as a session start when there is no previous touch or the gap exceeds 30 minutes.
+- A running sum of the flags numbers the sessions within each user.
+explanation: |
+  Sessionisation is gaps-and-islands with a time threshold. Step 1 flags boundaries with `LAG`; step 2 turns flags into session ids with a cumulative sum; step 3 aggregates per session.
+
+  A gap of exactly 30 minutes stays in the same session because the rule is "more than 30 minutes". Interviewers often probe that boundary, so state it.

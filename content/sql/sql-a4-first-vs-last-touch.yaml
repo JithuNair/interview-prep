@@ -1,0 +1,61 @@
+id: sql-a4-first-vs-last-touch
+type: sql
+track: A
+gate: A4
+difficulty: 4
+minutes: 15
+tags:
+- attribution
+- first-touch
+- last-touch
+- comparison
+title: First touch versus last touch
+prompt: |
+  The marketing director wants to see how much credit each channel gains or loses between first-touch and last-touch rules.
+
+  For each order, consider the same user's touchpoints from any channel that are at or before the order timestamp and within 7 days (7 × 24 hours) before it. Credit the order to the **earliest** such touch under first touch, and to the **latest** under last touch. Break timestamp ties by channel name ascending. Ignore orders with no touch in the window.
+
+  **Columns:** `channel`, `first_touch_orders`, `last_touch_orders`, `difference` (last − first)
+
+  Include every channel that receives credit under either rule (0 where it gets none).
+tables:
+- orders
+- touchpoints
+ordered: false
+starter: |
+  SELECT o.order_id, t.channel, t.ts
+  FROM orders o
+  JOIN touchpoints t ON t.user_id = o.user_id
+solution: |
+  WITH eligible AS (
+    SELECT
+      o.order_id,
+      t.channel,
+      ROW_NUMBER() OVER (PARTITION BY o.order_id ORDER BY t.ts ASC, t.channel) AS first_rn,
+      ROW_NUMBER() OVER (PARTITION BY o.order_id ORDER BY t.ts DESC, t.channel) AS last_rn
+    FROM orders o
+    JOIN touchpoints t
+      ON t.user_id = o.user_id
+     AND t.ts <= o.ts
+     AND t.ts >= o.ts - INTERVAL 7 DAY
+  ),
+  first_touch AS (
+    SELECT channel, COUNT(*) AS n FROM eligible WHERE first_rn = 1 GROUP BY channel
+  ),
+  last_touch AS (
+    SELECT channel, COUNT(*) AS n FROM eligible WHERE last_rn = 1 GROUP BY channel
+  )
+  SELECT
+    COALESCE(f.channel, l.channel) AS channel,
+    COALESCE(f.n, 0) AS first_touch_orders,
+    COALESCE(l.n, 0) AS last_touch_orders,
+    COALESCE(l.n, 0) - COALESCE(f.n, 0) AS difference
+  FROM first_touch f
+  FULL OUTER JOIN last_touch l ON l.channel = f.channel
+hints:
+- Two `ROW_NUMBER()`s over the same partition, one ascending and one descending, mark the first and last touch.
+- A FULL OUTER JOIN keeps channels that appear under only one rule.
+explanation: |
+  Computing both rankings in one pass avoids scanning the range join twice. The `FULL OUTER JOIN` plus `COALESCE` pattern is the standard way to align two aggregates whose keys may not fully overlap.
+
+  Channels that tend to start journeys (prospecting) gain under first touch; channels that close them (brand search, email) gain under last touch. Neither rule tells you what would happen if a channel were switched off.

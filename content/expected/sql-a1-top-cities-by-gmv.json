@@ -1,0 +1,47 @@
+{
+  "visible": {
+    "columns": [
+      "city",
+      "country",
+      "gmv"
+    ],
+    "row_count": 5,
+    "hash": "4fb02148722d7a22"
+  },
+  "preview": [
+    [
+      "Singapore",
+      "SG",
+      73722.6
+    ],
+    [
+      "Sharjah",
+      "AE",
+      34439.3
+    ],
+    [
+      "Dubai",
+      "AE",
+      32573.4
+    ],
+    [
+      "Bandung",
+      "ID",
+      28900.9
+    ],
+    [
+      "Curitiba",
+      "BR",
+      27355.6
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "city",
+      "country",
+      "gmv"
+    ],
+    "row_count": 5,
+    "hash": "fcb2de1aa79d143c"
+  }
+}

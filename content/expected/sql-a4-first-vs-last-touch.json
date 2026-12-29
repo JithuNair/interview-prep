@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "channel",
+      "first_touch_orders",
+      "last_touch_orders",
+      "difference"
+    ],
+    "row_count": 7,
+    "hash": "39aacff20a5a6972"
+  },
+  "preview": [
+    [
+      "referral",
+      499.0,
+      485.0,
+      -14.0
+    ],
+    [
+      "organic",
+      4097.0,
+      4202.0,
+      105.0
+    ],
+    [
+      "paid_social",
+      1027.0,
+      1036.0,
+      9.0
+    ],
+    [
+      "affiliate",
+      343.0,
+      267.0,
+      -76.0
+    ],
+    [
+      "email",
+      599.0,
+      588.0,
+      -11.0
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "channel",
+      "first_touch_orders",
+      "last_touch_orders",
+      "difference"
+    ],
+    "row_count": 7,
+    "hash": "81e7e7897ea82589"
+  }
+}

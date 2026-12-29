@@ -1,0 +1,55 @@
+id: sql-a4-cac-by-channel
+type: sql
+track: A
+gate: A4
+difficulty: 2
+minutes: 8
+tags:
+- cac
+- marketing-metrics
+- join
+title: Naive CAC by channel
+prompt: |
+  Compute a simple acquisition cost per channel for the whole half-year: total spend on the channel divided by the number of users whose `acquisition_channel` is that channel.
+
+  Only include channels that have spend.
+
+  **Columns:** `channel`, `spend` (2 decimals), `new_users`, `cac` (spend / new_users, 2 decimals)
+
+  Sort by `cac` ascending.
+tables:
+- ad_spend
+- campaigns
+- users
+ordered: true
+starter: |
+  SELECT c.channel, SUM(s.spend) AS spend
+  FROM ad_spend s
+  JOIN campaigns c ON c.campaign_id = s.campaign_id
+  GROUP BY c.channel
+solution: |
+  WITH spend AS (
+    SELECT c.channel, SUM(s.spend) AS spend
+    FROM ad_spend s
+    JOIN campaigns c ON c.campaign_id = s.campaign_id
+    GROUP BY c.channel
+  ),
+  acquired AS (
+    SELECT acquisition_channel AS channel, COUNT(*) AS new_users
+    FROM users
+    GROUP BY acquisition_channel
+  )
+  SELECT
+    s.channel,
+    ROUND(s.spend, 2) AS spend,
+    a.new_users,
+    ROUND(s.spend / a.new_users, 2) AS cac
+  FROM spend s
+  JOIN acquired a ON a.channel = s.channel
+  ORDER BY cac
+hints:
+- Aggregate spend and users separately, then join the two summaries. Joining the raw tables first would multiply rows.
+explanation: |
+  Aggregate each side to the channel level before joining; joining daily spend rows to users directly creates a many-to-many explosion that inflates both totals.
+
+  Be ready to criticise the metric: it assumes every user tagged with a channel was caused by that channel's spend, ignores timing (spend in June cannot acquire a January user) and says nothing about incrementality. It is a starting point, not a budget tool.

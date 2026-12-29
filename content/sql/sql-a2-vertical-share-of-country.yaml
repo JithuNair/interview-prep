@@ -1,0 +1,42 @@
+id: sql-a2-vertical-share-of-country
+type: sql
+track: A
+gate: A2
+difficulty: 2
+minutes: 8
+tags:
+- window-functions
+- share-of-total
+title: Each vertical's share of country GMV
+prompt: |
+  For each country and vertical, return total GMV and that vertical's share of the country's total GMV.
+
+  **Columns:** `country`, `vertical`, `gmv` (rounded to 2 decimals), `share` (rounded to 4 decimals, between 0 and 1)
+tables:
+- orders
+- users
+ordered: false
+starter: |
+  SELECT u.country, o.vertical, SUM(o.gmv) AS gmv
+  FROM orders o
+  JOIN users u ON u.user_id = o.user_id
+  GROUP BY 1, 2
+solution: |
+  WITH cv AS (
+    SELECT u.country, o.vertical, SUM(o.gmv) AS gmv
+    FROM orders o
+    JOIN users u ON u.user_id = o.user_id
+    GROUP BY 1, 2
+  )
+  SELECT
+    country,
+    vertical,
+    ROUND(gmv, 2) AS gmv,
+    ROUND(gmv / SUM(gmv) OVER (PARTITION BY country), 4) AS share
+  FROM cv
+hints:
+- A window `SUM(gmv) OVER (PARTITION BY country)` puts the country total on every row without collapsing them.
+explanation: |
+  Aggregate windows let you compare a row with its group total in one pass. Without them you would join the grouped table to a second grouped-by-country table.
+
+  You can even nest: `SUM(SUM(o.gmv)) OVER (PARTITION BY u.country)` works directly in the grouped query, because window functions are evaluated after `GROUP BY`.

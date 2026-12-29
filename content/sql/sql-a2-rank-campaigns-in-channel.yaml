@@ -1,0 +1,47 @@
+id: sql-a2-rank-campaigns-in-channel
+type: sql
+track: A
+gate: A2
+difficulty: 2
+minutes: 8
+tags:
+- window-functions
+- rank
+title: Rank campaigns by spend within each channel
+prompt: |
+  For every campaign, compute its total spend and its rank by total spend **within its channel** (1 = highest spend). Campaigns with equal spend share a rank and the next rank is not skipped.
+
+  **Columns:** `channel`, `campaign_id`, `spend` (rounded to 2 decimals), `spend_rank`
+tables:
+- campaigns
+- ad_spend
+ordered: false
+starter: |
+  WITH totals AS (
+    SELECT c.channel, c.campaign_id, SUM(s.spend) AS spend
+    FROM campaigns c
+    JOIN ad_spend s ON s.campaign_id = c.campaign_id
+    GROUP BY 1, 2
+  )
+  SELECT *
+  FROM totals
+solution: |
+  WITH totals AS (
+    SELECT c.channel, c.campaign_id, SUM(s.spend) AS spend
+    FROM campaigns c
+    JOIN ad_spend s ON s.campaign_id = c.campaign_id
+    GROUP BY 1, 2
+  )
+  SELECT
+    channel,
+    campaign_id,
+    ROUND(spend, 2) AS spend,
+    DENSE_RANK() OVER (PARTITION BY channel ORDER BY spend DESC) AS spend_rank
+  FROM totals
+hints:
+- '`PARTITION BY channel` restarts the ranking for each channel.'
+- 'Ties share a rank without gaps: that is `DENSE_RANK`, not `RANK` or `ROW_NUMBER`.'
+explanation: |
+  The three ranking functions differ only on ties: `ROW_NUMBER` gives unique numbers (arbitrary among ties), `RANK` gives ties the same number and skips the next ones (1, 1, 3), and `DENSE_RANK` gives ties the same number without gaps (1, 1, 2).
+
+  Aggregate first in a CTE, then apply the window function to the totals.

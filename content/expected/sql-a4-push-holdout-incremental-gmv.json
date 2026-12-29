@@ -1,0 +1,48 @@
+{
+  "visible": {
+    "columns": [
+      "exposed_users",
+      "holdout_users",
+      "exposed_gmv_per_user",
+      "holdout_gmv_per_user",
+      "lift_per_user",
+      "lift_ci_low",
+      "lift_ci_high",
+      "total_incremental_gmv",
+      "total_ci_low",
+      "total_ci_high"
+    ],
+    "row_count": 1,
+    "hash": "8187d1d4215b8d6d"
+  },
+  "preview": [
+    [
+      1084.0,
+      248.0,
+      82.314,
+      70.888,
+      11.427,
+      0.261,
+      22.592,
+      12386.6,
+      283.18,
+      24490.1
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "exposed_users",
+      "holdout_users",
+      "exposed_gmv_per_user",
+      "holdout_gmv_per_user",
+      "lift_per_user",
+      "lift_ci_low",
+      "lift_ci_high",
+      "total_incremental_gmv",
+      "total_ci_low",
+      "total_ci_high"
+    ],
+    "row_count": 1,
+    "hash": "ba88d26352fb7740"
+  }
+}

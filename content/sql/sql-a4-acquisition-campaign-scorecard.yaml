@@ -1,0 +1,104 @@
+id: sql-a4-acquisition-campaign-scorecard
+type: sql
+track: A
+gate: A4
+difficulty: 5
+minutes: 28
+tags:
+- assessment
+- cac
+- roas
+- campaign-reporting
+- multi-step
+title: Acquisition campaign scorecard
+prompt: |
+  **Background.** The head of performance marketing in India is preparing the quarterly business review. She wants a scorecard for every **acquisition** campaign that ran in India (`country = 'IN'`, `objective = 'acquisition'`), comparing what each campaign cost with the early value of the customers it brought in.
+
+  **Definitions agreed with finance**
+
+  1. **Spend, impressions and clicks** are summed over all of the campaign's rows in `ad_spend`.
+  2. A user was **acquired by** a campaign when that campaign is the `campaign_id` on the user's **earliest touchpoint** (break ties on `ts` by `channel`, then `campaign_id`). Users whose earliest touchpoint has no campaign are not acquired by any campaign.
+  3. **30-day GMV** for an acquired user is the GMV of their orders placed from the start of their signup date until 30 days later, meaning `ts < signup_date + 30 days`.
+  4. **CAC** is spend divided by acquired users; **30-day ROAS** is the acquired users' total 30-day GMV divided by spend.
+  5. Campaigns with no acquired users must still appear, with `acquired_users = 0`, and NULL for CAC.
+
+  **Task.** One row per qualifying campaign.
+
+  **Columns:** `campaign_id`, `channel`, `spend` (2 decimals), `clicks`, `acquired_users`, `cac` (2 decimals), `gmv_30d` (2 decimals), `roas_30d` (3 decimals)
+
+  Sort by `roas_30d` descending, then `campaign_id` ascending.
+tables:
+- campaigns
+- ad_spend
+- touchpoints
+- users
+- orders
+ordered: true
+assessment: true
+starter: |
+  SELECT campaign_id, channel
+  FROM campaigns
+  WHERE country = 'IN' AND objective = 'acquisition'
+solution: |
+  WITH target AS (
+    SELECT campaign_id, channel
+    FROM campaigns
+    WHERE country = 'IN' AND objective = 'acquisition'
+  ),
+  media AS (
+    SELECT s.campaign_id, SUM(s.spend) AS spend, SUM(s.clicks) AS clicks
+    FROM ad_spend s
+    JOIN target t ON t.campaign_id = s.campaign_id
+    GROUP BY s.campaign_id
+  ),
+  first_touch AS (
+    SELECT user_id, campaign_id
+    FROM (
+      SELECT
+        user_id,
+        campaign_id,
+        ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY ts, channel, campaign_id) AS rn
+      FROM touchpoints
+    ) x
+    WHERE rn = 1 AND campaign_id IS NOT NULL
+  ),
+  acquired AS (
+    SELECT f.campaign_id, u.user_id, u.signup_date
+    FROM first_touch f
+    JOIN users u ON u.user_id = f.user_id
+    JOIN target t ON t.campaign_id = f.campaign_id
+  ),
+  value AS (
+    SELECT
+      a.campaign_id,
+      COUNT(DISTINCT a.user_id) AS acquired_users,
+      COALESCE(SUM(o.gmv), 0) AS gmv_30d
+    FROM acquired a
+    LEFT JOIN orders o
+      ON o.user_id = a.user_id
+     AND o.ts < a.signup_date + INTERVAL 30 DAY
+    GROUP BY a.campaign_id
+  )
+  SELECT
+    t.campaign_id,
+    t.channel,
+    ROUND(COALESCE(m.spend, 0), 2) AS spend,
+    COALESCE(m.clicks, 0) AS clicks,
+    COALESCE(v.acquired_users, 0) AS acquired_users,
+    ROUND(m.spend / NULLIF(v.acquired_users, 0), 2) AS cac,
+    ROUND(COALESCE(v.gmv_30d, 0), 2) AS gmv_30d,
+    ROUND(COALESCE(v.gmv_30d, 0) / NULLIF(m.spend, 0), 3) AS roas_30d
+  FROM target t
+  LEFT JOIN media m ON m.campaign_id = t.campaign_id
+  LEFT JOIN value v ON v.campaign_id = t.campaign_id
+  ORDER BY roas_30d DESC NULLS LAST, t.campaign_id
+hints:
+- Build the pieces separately (campaign list, media totals, first-touch acquisition, 30-day value) and left-join them onto the campaign list.
+- Find each user's earliest touchpoint with `ROW_NUMBER()`, then keep it only if it has a campaign. Filtering campaigns out first would pick a later touch.
+- '`COUNT(DISTINCT a.user_id)` stays correct after joining to several orders per user.'
+explanation: |
+  Long assessment questions reward a disciplined structure: one CTE per definition, then a final select anchored on the entity being reported (here, campaigns) with left joins so nothing drops out.
+
+  Two traps are planted in the definitions. First, the earliest touch must be found **before** filtering to touches with a campaign; filtering first would credit campaigns for users whose real first touch was organic. Second, the 30-day window is relative to each user's signup date, so it belongs in the join condition.
+
+  The output is a scorecard, not a causal verdict: first-touch credit and 30-day GMV both ignore what these users would have done without the campaign.

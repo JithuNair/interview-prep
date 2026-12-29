@@ -1,0 +1,40 @@
+id: sql-a1-top-cities-by-gmv
+type: sql
+track: A
+gate: A1
+difficulty: 1
+minutes: 6
+tags:
+- join
+- group-by
+- limit
+title: Top five cities by GMV
+prompt: |
+  Which cities generate the most gross merchandise value (GMV)? Attribute each order to the city of the user who placed it.
+
+  Return the five cities with the highest total GMV.
+
+  **Columns:** `city`, `country`, `gmv` (total GMV rounded to 2 decimals)
+
+  Sort by `gmv` descending.
+tables:
+- orders
+- users
+ordered: true
+starter: |
+  SELECT u.city, u.country
+  FROM orders o
+  JOIN users u ON u.user_id = o.user_id
+solution: |
+  SELECT u.city, u.country, ROUND(SUM(o.gmv), 2) AS gmv
+  FROM orders o
+  JOIN users u ON u.user_id = o.user_id
+  GROUP BY u.city, u.country
+  ORDER BY gmv DESC
+  LIMIT 5
+hints:
+- Join orders to users, group by city and country, then sort and limit.
+explanation: |
+  Group by both `city` and `country` so two cities with the same name in different countries would stay separate. `ORDER BY ... LIMIT 5` returns the top rows; most engines also accept `FETCH FIRST 5 ROWS ONLY`.
+
+  In an interview, ask whether "city" means the user's home city or the delivery city. Here the schema only has the user's city.

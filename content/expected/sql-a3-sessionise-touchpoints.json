@@ -1,0 +1,47 @@
+{
+  "visible": {
+    "columns": [
+      "country",
+      "sessions",
+      "touches_per_session"
+    ],
+    "row_count": 7,
+    "hash": "fac47a1f110433c8"
+  },
+  "preview": [
+    [
+      "MX",
+      1580.0,
+      1.208
+    ],
+    [
+      "ID",
+      1862.0,
+      1.206
+    ],
+    [
+      "IN",
+      1871.0,
+      1.218
+    ],
+    [
+      "SG",
+      1785.0,
+      1.227
+    ],
+    [
+      "DE",
+      1600.0,
+      1.208
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "country",
+      "sessions",
+      "touches_per_session"
+    ],
+    "row_count": 7,
+    "hash": "16ff86a91782345d"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "visible": {
+    "columns": [
+      "cohort_month",
+      "month_number",
+      "active_users",
+      "cohort_size",
+      "retention"
+    ],
+    "row_count": 12,
+    "hash": "4d39a098d10d2463"
+  },
+  "preview": [
+    [
+      "2025-01-01",
+      0.0,
+      78.0,
+      192.0,
+      0.4063
+    ],
+    [
+      "2025-01-01",
+      1.0,
+      142.0,
+      192.0,
+      0.7396
+    ],
+    [
+      "2025-01-01",
+      2.0,
+      158.0,
+      192.0,
+      0.8229
+    ],
+    [
+      "2025-01-01",
+      3.0,
+      144.0,
+      192.0,
+      0.75
+    ],
+    [
+      "2025-02-01",
+      0.0,
+      236.0,
+      508.0,
+      0.4646
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "cohort_month",
+      "month_number",
+      "active_users",
+      "cohort_size",
+      "retention"
+    ],
+    "row_count": 12,
+    "hash": "3ac8d70984821328"
+  }
+}

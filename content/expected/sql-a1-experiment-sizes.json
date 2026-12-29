@@ -1,0 +1,47 @@
+{
+  "visible": {
+    "columns": [
+      "name",
+      "variant",
+      "users"
+    ],
+    "row_count": 8,
+    "hash": "e04b743379cda27a"
+  },
+  "preview": [
+    [
+      "free_delivery_banner",
+      "treatment",
+      284.0
+    ],
+    [
+      "push_reminder_holdout",
+      "holdout",
+      248.0
+    ],
+    [
+      "free_delivery_banner",
+      "control",
+      268.0
+    ],
+    [
+      "new_home_feed",
+      "control",
+      634.0
+    ],
+    [
+      "checkout_one_tap",
+      "treatment",
+      447.0
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "name",
+      "variant",
+      "users"
+    ],
+    "row_count": 8,
+    "hash": "9dfe83ed05a7aa8f"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "acquisition_channel",
+      "customers",
+      "repeat_30d",
+      "repeat_rate"
+    ],
+    "row_count": 7,
+    "hash": "caeaf17fc09966ac"
+  },
+  "preview": [
+    [
+      "affiliate",
+      175.0,
+      117.0,
+      0.6686
+    ],
+    [
+      "referral",
+      239.0,
+      190.0,
+      0.795
+    ],
+    [
+      "display",
+      170.0,
+      95.0,
+      0.5588
+    ],
+    [
+      "paid_social",
+      440.0,
+      292.0,
+      0.6636
+    ],
+    [
+      "paid_search",
+      551.0,
+      445.0,
+      0.8076
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "acquisition_channel",
+      "customers",
+      "repeat_30d",
+      "repeat_rate"
+    ],
+    "row_count": 7,
+    "hash": "a63c5048868a579c"
+  }
+}

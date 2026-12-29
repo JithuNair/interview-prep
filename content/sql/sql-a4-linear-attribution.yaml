@@ -1,0 +1,52 @@
+id: sql-a4-linear-attribution
+type: sql
+track: A
+gate: A4
+difficulty: 4
+minutes: 15
+tags:
+- attribution
+- linear
+- multi-touch
+title: Linear multi-touch attribution
+prompt: |
+  Implement **linear attribution** with a 24-hour lookback. For each order, take every touchpoint for the same user with `ts` at or before the order and no more than 24 hours earlier, from any channel (including `organic` and `referral`). Split the order's GMV equally across those touchpoints. Orders with no touch in the window credit their full GMV to a channel called `direct`.
+
+  **Columns:** `channel`, `credited_gmv` (2 decimals), `credited_orders` (fractional orders, 3 decimals: each order contributes 1 split equally across its touches)
+tables:
+- orders
+- touchpoints
+ordered: false
+starter: |
+  SELECT o.order_id, o.gmv, t.channel
+  FROM orders o
+  LEFT JOIN touchpoints t
+    ON t.user_id = o.user_id
+   AND t.ts <= o.ts
+   AND t.ts >= o.ts - INTERVAL 24 HOUR
+solution: |
+  WITH touches AS (
+    SELECT
+      o.order_id,
+      o.gmv,
+      COALESCE(t.channel, 'direct') AS channel,
+      COUNT(*) OVER (PARTITION BY o.order_id) AS n_touches
+    FROM orders o
+    LEFT JOIN touchpoints t
+      ON t.user_id = o.user_id
+     AND t.ts <= o.ts
+     AND t.ts >= o.ts - INTERVAL 24 HOUR
+  )
+  SELECT
+    channel,
+    ROUND(SUM(gmv / n_touches), 2) AS credited_gmv,
+    ROUND(SUM(1.0 / n_touches), 3) AS credited_orders
+  FROM touches
+  GROUP BY channel
+hints:
+- A LEFT JOIN keeps orders with no touch; their channel is NULL, which you can relabel as `direct`.
+- '`COUNT(*) OVER (PARTITION BY order_id)` gives the number of touches for each order on every one of its rows.'
+explanation: |
+  The window count supplies the divisor without a second aggregation. For untouched orders the left join yields one row with a NULL channel, so the count is 1 and the full GMV goes to `direct`.
+
+  A useful check: total `credited_gmv` across channels equals total order GMV, and `credited_orders` sums to the order count. Linear attribution spreads credit more fairly than last touch, but it is still a rule, not a causal estimate.

@@ -175,17 +175,17 @@
       "geo_markets": 20,
       "users": 2500,
       "campaigns": 45,
-      "ad_spend": 4181,
-      "touchpoints": 14946,
-      "orders": 11641,
+      "ad_spend": 4188,
+      "touchpoints": 14895,
+      "orders": 11642,
       "experiments": 4,
-      "assignments": 4141
+      "assignments": 4180
     },
     "hidden": {
       "geo_markets": 20,
       "users": 1200,
       "campaigns": 46,
-      "ad_spend": 4266,
+      "ad_spend": 4264,
       "touchpoints": 7135,
       "orders": 5583,
       "experiments": 4,

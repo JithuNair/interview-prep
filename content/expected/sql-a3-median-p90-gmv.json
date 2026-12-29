@@ -1,0 +1,48 @@
+{
+  "visible": {
+    "columns": [
+      "vertical",
+      "orders",
+      "median_gmv",
+      "p90_gmv"
+    ],
+    "row_count": 4,
+    "hash": "128cc29ed801ae49"
+  },
+  "preview": [
+    [
+      "electronics",
+      1177.0,
+      142.93,
+      244.4
+    ],
+    [
+      "pharmacy",
+      1839.0,
+      25.41,
+      42.92
+    ],
+    [
+      "food",
+      5219.0,
+      18.05,
+      31.75
+    ],
+    [
+      "grocery",
+      3407.0,
+      42.23,
+      75.26
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "vertical",
+      "orders",
+      "median_gmv",
+      "p90_gmv"
+    ],
+    "row_count": 4,
+    "hash": "9309a48377b6524c"
+  }
+}

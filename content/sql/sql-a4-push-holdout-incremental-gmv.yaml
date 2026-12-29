@@ -1,0 +1,84 @@
+id: sql-a4-push-holdout-incremental-gmv
+type: sql
+track: A
+gate: A4
+difficulty: 5
+minutes: 25
+tags:
+- assessment
+- holdout
+- incrementality
+- confidence-interval
+- welch
+title: Incremental GMV from push reminders
+prompt: |
+  **Background.** The CRM lead claims push reminders "drove $80k of GMV last quarter" based on orders placed within 24 hours of a push. Leadership wants the incremental view from the randomised holdout in experiment `E02` (`push_reminder_holdout`).
+
+  **Method agreed with the analytics lead**
+
+  1. Analyse every user assigned in `E02` by assigned variant (`exposed` or `holdout`).
+  2. The outcome is each user's total GMV from orders whose date is within the experiment window (`start_date` to `end_date` inclusive). Users without orders have 0.
+  3. Compare mean GMV per user, exposed minus holdout. Use Welch's standard error, SE = √(s₁²/n₁ + s₀²/n₀), where s² is the sample variance (`VAR_SAMP`), and a 95% interval of ± 1.96 SE.
+  4. **Total incremental GMV** scales the per-user difference to the exposed group: difference × exposed users. Give its interval the same way (interval bounds × exposed users).
+
+  **Task.** Return a single row.
+
+  **Columns:** `exposed_users`, `holdout_users`, `exposed_gmv_per_user`, `holdout_gmv_per_user`, `lift_per_user`, `lift_ci_low`, `lift_ci_high`, `total_incremental_gmv`, `total_ci_low`, `total_ci_high`
+
+  Round per-user values to 3 decimals and totals to 2 decimals.
+tables:
+- experiments
+- assignments
+- orders
+ordered: false
+assessment: true
+starter: |
+  SELECT a.variant, a.user_id
+  FROM assignments a
+  WHERE a.experiment_id = 'E02'
+solution: |
+  WITH w AS (
+    SELECT start_date, end_date FROM experiments WHERE experiment_id = 'E02'
+  ),
+  per_user AS (
+    SELECT a.variant, a.user_id, COALESCE(SUM(o.gmv), 0) AS gmv
+    FROM assignments a
+    CROSS JOIN w
+    LEFT JOIN orders o
+      ON o.user_id = a.user_id
+     AND o.ts::DATE BETWEEN w.start_date AND w.end_date
+    WHERE a.experiment_id = 'E02'
+    GROUP BY a.variant, a.user_id
+  ),
+  arms AS (
+    SELECT
+      COUNT(*) FILTER (WHERE variant = 'exposed') AS n1,
+      COUNT(*) FILTER (WHERE variant = 'holdout') AS n0,
+      AVG(gmv) FILTER (WHERE variant = 'exposed') AS m1,
+      AVG(gmv) FILTER (WHERE variant = 'holdout') AS m0,
+      VAR_SAMP(gmv) FILTER (WHERE variant = 'exposed') AS v1,
+      VAR_SAMP(gmv) FILTER (WHERE variant = 'holdout') AS v0
+    FROM per_user
+  ),
+  est AS (
+    SELECT *, m1 - m0 AS d, SQRT(v1 / n1 + v0 / n0) AS se FROM arms
+  )
+  SELECT
+    n1 AS exposed_users,
+    n0 AS holdout_users,
+    ROUND(m1, 3) AS exposed_gmv_per_user,
+    ROUND(m0, 3) AS holdout_gmv_per_user,
+    ROUND(d, 3) AS lift_per_user,
+    ROUND(d - 1.96 * se, 3) AS lift_ci_low,
+    ROUND(d + 1.96 * se, 3) AS lift_ci_high,
+    ROUND(d * n1, 2) AS total_incremental_gmv,
+    ROUND((d - 1.96 * se) * n1, 2) AS total_ci_low,
+    ROUND((d + 1.96 * se) * n1, 2) AS total_ci_high
+  FROM est
+hints:
+- Build one row per assigned user with in-window GMV (zero when there are no orders).
+- '`AGG(x) FILTER (WHERE ...)` computes per-arm statistics in a single pass; `AVG(CASE WHEN ... END)` works too.'
+explanation: |
+  The incremental estimate compares what exposed users did with what similar, randomly held-out users did. It replaces "GMV near a push" (which counts orders that would have happened anyway) with "GMV caused by pushes".
+
+  Expect the interval to be wide: revenue per user is noisy and the holdout is small. On the practice data the total runs from a few hundred dollars to over twenty thousand, so a fair summary is "pushes probably add GMV, but we cannot yet say whether it is a little or a lot; to narrow it, extend the holdout or apply variance reduction such as CUPED with pre-period GMV". Either way it is far below the $80k attribution figure, and that is the message leadership needs.

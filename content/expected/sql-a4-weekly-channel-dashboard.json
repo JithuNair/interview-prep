@@ -1,0 +1,82 @@
+{
+  "visible": {
+    "columns": [
+      "week_start",
+      "channel",
+      "spend",
+      "impressions",
+      "clicks",
+      "ctr",
+      "orders",
+      "cpa"
+    ],
+    "row_count": 53,
+    "hash": "b149e3292983cf30"
+  },
+  "preview": [
+    [
+      "2025-03-31",
+      "affiliate",
+      495.25,
+      41903.0,
+      830.0,
+      0.0198,
+      19.0,
+      26.07
+    ],
+    [
+      "2025-03-31",
+      "display",
+      525.23,
+      130554.0,
+      346.0,
+      0.0027,
+      56.0,
+      9.38
+    ],
+    [
+      "2025-03-31",
+      "paid_search",
+      1755.55,
+      87319.0,
+      3890.0,
+      0.0445,
+      103.0,
+      17.04
+    ],
+    [
+      "2025-03-31",
+      "paid_social",
+      645.38,
+      91723.0,
+      1054.0,
+      0.0115,
+      100.0,
+      6.45
+    ],
+    [
+      "2025-04-07",
+      "affiliate",
+      529.17,
+      44163.0,
+      870.0,
+      0.0197,
+      14.0,
+      37.8
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "week_start",
+      "channel",
+      "spend",
+      "impressions",
+      "clicks",
+      "ctr",
+      "orders",
+      "cpa"
+    ],
+    "row_count": 47,
+    "hash": "e82dc40e7ae5cbea"
+  }
+}

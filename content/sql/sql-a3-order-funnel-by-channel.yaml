@@ -1,0 +1,46 @@
+id: sql-a3-order-funnel-by-channel
+type: sql
+track: A
+gate: A3
+difficulty: 3
+minutes: 12
+tags:
+- funnel
+- conditional-aggregation
+- left-join
+title: Ordering funnel by acquisition channel
+prompt: |
+  Build a simple frequency funnel for each acquisition channel: how many users signed up, and how many went on to place at least 1, at least 2 and at least 5 orders.
+
+  **Columns:** `acquisition_channel`, `signed_up`, `ordered_1plus`, `ordered_2plus`, `ordered_5plus`
+tables:
+- users
+- orders
+ordered: false
+starter: |
+  SELECT u.user_id, u.acquisition_channel, COUNT(o.order_id) AS orders
+  FROM users u
+  LEFT JOIN orders o ON o.user_id = u.user_id
+  GROUP BY 1, 2
+solution: |
+  WITH per_user AS (
+    SELECT u.user_id, u.acquisition_channel, COUNT(o.order_id) AS orders
+    FROM users u
+    LEFT JOIN orders o ON o.user_id = u.user_id
+    GROUP BY u.user_id, u.acquisition_channel
+  )
+  SELECT
+    acquisition_channel,
+    COUNT(*) AS signed_up,
+    SUM(CASE WHEN orders >= 1 THEN 1 ELSE 0 END) AS ordered_1plus,
+    SUM(CASE WHEN orders >= 2 THEN 1 ELSE 0 END) AS ordered_2plus,
+    SUM(CASE WHEN orders >= 5 THEN 1 ELSE 0 END) AS ordered_5plus
+  FROM per_user
+  GROUP BY acquisition_channel
+hints:
+- Start from `users` with a LEFT JOIN so users with no orders stay in the funnel.
+- '`COUNT(o.order_id)` returns 0 for users without orders; `COUNT(*)` would return 1.'
+explanation: |
+  Funnels need every entrant in the top stage, which means starting from the users table and left-joining activity. Counting a column from the right side of a left join gives 0 for unmatched users.
+
+  Each stage is then a conditional count over one row per user, which keeps the stages consistent (each is a subset of the previous one).

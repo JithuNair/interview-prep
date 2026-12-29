@@ -1,0 +1,47 @@
+id: sql-a4-cpm-cpc-by-market
+type: sql
+track: A
+gate: A4
+difficulty: 2
+minutes: 8
+tags:
+- cpm
+- cpc
+- media-metrics
+title: CPM and CPC by channel and country
+prompt: |
+  Buyers compare media prices across markets. For each channel and country, compute:
+
+  * `cpm`: spend per 1,000 impressions, rounded to 3 decimals,
+  * `cpc`: spend per click, rounded to 3 decimals (NULL if there were no clicks).
+
+  **Columns:** `channel`, `country`, `impressions`, `clicks`, `cpm`, `cpc`
+
+  Sort by `channel`, then `country`.
+tables:
+- ad_spend
+- campaigns
+ordered: true
+starter: |
+  SELECT c.channel, c.country, SUM(s.spend) AS spend
+  FROM ad_spend s
+  JOIN campaigns c ON c.campaign_id = s.campaign_id
+  GROUP BY 1, 2
+solution: |
+  SELECT
+    c.channel,
+    c.country,
+    SUM(s.impressions) AS impressions,
+    SUM(s.clicks) AS clicks,
+    ROUND(SUM(s.spend) * 1000.0 / SUM(s.impressions), 3) AS cpm,
+    ROUND(SUM(s.spend) / NULLIF(SUM(s.clicks), 0), 3) AS cpc
+  FROM ad_spend s
+  JOIN campaigns c ON c.campaign_id = s.campaign_id
+  GROUP BY c.channel, c.country
+  ORDER BY c.channel, c.country
+hints:
+- '`NULLIF(x, 0)` turns a zero denominator into NULL, so the division returns NULL instead of failing.'
+explanation: |
+  CPM and CPC are ratios of sums, like CTR. `NULLIF(SUM(clicks), 0)` is the idiomatic guard against division by zero.
+
+  Knowing which price matters is part of the answer: display and social are usually bought on impressions (CPM), search and affiliates on clicks or actions (CPC or CPA).

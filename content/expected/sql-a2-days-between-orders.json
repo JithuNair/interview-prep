@@ -1,0 +1,47 @@
+{
+  "visible": {
+    "columns": [
+      "user_id",
+      "orders",
+      "avg_gap_days"
+    ],
+    "row_count": 151,
+    "hash": "e55139f2baa3fae9"
+  },
+  "preview": [
+    [
+      6.0,
+      12.0,
+      10.91
+    ],
+    [
+      29.0,
+      10.0,
+      13.89
+    ],
+    [
+      35.0,
+      13.0,
+      11.42
+    ],
+    [
+      57.0,
+      11.0,
+      7.6
+    ],
+    [
+      59.0,
+      14.0,
+      9.46
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "user_id",
+      "orders",
+      "avg_gap_days"
+    ],
+    "row_count": 66,
+    "hash": "afb4f896e4f85669"
+  }
+}

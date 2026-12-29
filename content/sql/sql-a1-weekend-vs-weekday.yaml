@@ -1,0 +1,35 @@
+id: sql-a1-weekend-vs-weekday
+type: sql
+track: A
+gate: A1
+difficulty: 2
+minutes: 7
+tags:
+- case-when
+- dates
+title: Weekend versus weekday orders
+prompt: |
+  Operations wants to know whether weekend baskets differ from weekday ones.
+
+  Label each order `weekend` if it was placed on a Saturday or Sunday, otherwise `weekday`. For each label return the number of orders and the average GMV rounded to 2 decimals.
+
+  **Columns:** `day_type`, `orders`, `avg_gmv`
+tables:
+- orders
+ordered: false
+starter: |
+  SELECT ts, gmv
+  FROM orders
+solution: |
+  SELECT
+    CASE WHEN ISODOW(ts) IN (6, 7) THEN 'weekend' ELSE 'weekday' END AS day_type,
+    COUNT(*) AS orders,
+    ROUND(AVG(gmv), 2) AS avg_gmv
+  FROM orders
+  GROUP BY 1
+hints:
+- '`ISODOW(ts)` returns 1 for Monday through 7 for Sunday. `EXTRACT(dow FROM ts)` uses 0 for Sunday instead.'
+explanation: |
+  Day-of-week numbering differs between functions and engines, which makes this a frequent off-by-one bug. ISO numbering (Monday = 1, Sunday = 7) avoids the Sunday-is-zero surprise.
+
+  `GROUP BY 1` groups by the first select expression, so you do not have to repeat the CASE expression.

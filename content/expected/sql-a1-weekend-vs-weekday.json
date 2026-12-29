@@ -1,0 +1,32 @@
+{
+  "visible": {
+    "columns": [
+      "day_type",
+      "orders",
+      "avg_gmv"
+    ],
+    "row_count": 2,
+    "hash": "d175030c8bf09b4b"
+  },
+  "preview": [
+    [
+      "weekend",
+      3898.0,
+      42.77
+    ],
+    [
+      "weekday",
+      7744.0,
+      42.63
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "day_type",
+      "orders",
+      "avg_gmv"
+    ],
+    "row_count": 2,
+    "hash": "c83cd868cbd576f8"
+  }
+}

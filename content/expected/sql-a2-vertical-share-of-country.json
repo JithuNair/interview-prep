@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "country",
+      "vertical",
+      "gmv",
+      "share"
+    ],
+    "row_count": 28,
+    "hash": "4aa3c4660befd7ad"
+  },
+  "preview": [
+    [
+      "AE",
+      "food",
+      13685.7,
+      0.2042
+    ],
+    [
+      "AE",
+      "grocery",
+      22526.5,
+      0.3362
+    ],
+    [
+      "AE",
+      "pharmacy",
+      6681.67,
+      0.0997
+    ],
+    [
+      "AE",
+      "electronics",
+      24119.0,
+      0.3599
+    ],
+    [
+      "ID",
+      "food",
+      15790.0,
+      0.2105
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "country",
+      "vertical",
+      "gmv",
+      "share"
+    ],
+    "row_count": 28,
+    "hash": "96cc9a48d4c57aa9"
+  }
+}

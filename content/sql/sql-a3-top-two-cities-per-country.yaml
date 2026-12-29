@@ -1,0 +1,43 @@
+id: sql-a3-top-two-cities-per-country
+type: sql
+track: A
+gate: A3
+difficulty: 3
+minutes: 10
+tags:
+- top-n-per-group
+- window-functions
+title: Top two cities in each country
+prompt: |
+  For each country, return its two cities with the highest total GMV (fewer if the country has fewer cities), along with the city's rank inside the country.
+
+  **Columns:** `country`, `city`, `gmv` (rounded to 2 decimals), `city_rank` (1 or 2)
+tables:
+- orders
+- users
+ordered: false
+starter: |
+  SELECT u.country, u.city, SUM(o.gmv) AS gmv
+  FROM orders o
+  JOIN users u ON u.user_id = o.user_id
+  GROUP BY 1, 2
+solution: |
+  WITH city_gmv AS (
+    SELECT u.country, u.city, SUM(o.gmv) AS gmv
+    FROM orders o
+    JOIN users u ON u.user_id = o.user_id
+    GROUP BY u.country, u.city
+  ),
+  ranked AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY country ORDER BY gmv DESC, city) AS city_rank
+    FROM city_gmv
+  )
+  SELECT country, city, ROUND(gmv, 2) AS gmv, city_rank
+  FROM ranked
+  WHERE city_rank <= 2
+hints:
+- Rank within each country, then filter on the rank in an outer query.
+explanation: |
+  Top-N per group is a window ranking plus a filter. `LIMIT` cannot do it because it applies to the whole result, not per group.
+
+  Choose the ranking function deliberately: `ROW_NUMBER` returns exactly N rows per group, while `RANK` or `DENSE_RANK` can return more when there are ties at the boundary. Say which behaviour you want.

@@ -1,0 +1,84 @@
+id: sql-a3-srm-check-by-country
+type: sql
+track: A
+gate: A3
+difficulty: 5
+minutes: 22
+tags:
+- assessment
+- srm
+- chi-square
+- experiments
+title: Sample ratio check by country
+prompt: |
+  **Background.** Experiment `E03` (`new_home_feed`) was configured as a 50/50 split between `control` and `treatment`. The data science lead suspects a sample ratio mismatch (SRM) and wants to know whether it is concentrated in particular countries before anyone reads the metrics.
+
+  **Method.** For each user country, compare the observed counts with an expected 50/50 split using a one-degree-of-freedom chi-square statistic:
+
+  χ² = (control − n/2)² / (n/2) + (treatment − n/2)² / (n/2), where n = control + treatment.
+
+  Values above 3.84 correspond to p < 0.05.
+
+  **Task.** Return one row per country, plus one row with `country = 'ALL'` for all countries together:
+
+  * `control`, `treatment`: assigned users in each arm,
+  * `treatment_share`: treatment / n, rounded to 4 decimals,
+  * `chi_square`: the statistic above, rounded to 3 decimals,
+  * `flag`: `'SRM'` if `chi_square > 3.84`, otherwise `'ok'`.
+
+  **Columns:** `country`, `control`, `treatment`, `treatment_share`, `chi_square`, `flag`
+
+  Sort with the countries alphabetically first and the `ALL` row last.
+tables:
+- assignments
+- users
+ordered: true
+assessment: true
+starter: |
+  SELECT u.country, a.variant, COUNT(*) AS users
+  FROM assignments a
+  JOIN users u ON u.user_id = a.user_id
+  WHERE a.experiment_id = 'E03'
+  GROUP BY 1, 2
+solution: |
+  WITH counts AS (
+    SELECT
+      u.country,
+      SUM(CASE WHEN a.variant = 'control' THEN 1 ELSE 0 END) AS control,
+      SUM(CASE WHEN a.variant = 'treatment' THEN 1 ELSE 0 END) AS treatment
+    FROM assignments a
+    JOIN users u ON u.user_id = a.user_id
+    WHERE a.experiment_id = 'E03'
+    GROUP BY u.country
+  ),
+  with_all AS (
+    SELECT country, control, treatment, 0 AS sort_key FROM counts
+    UNION ALL
+    SELECT 'ALL', SUM(control), SUM(treatment), 1 FROM counts
+  ),
+  stats AS (
+    SELECT
+      country,
+      control,
+      treatment,
+      sort_key,
+      (control + treatment) / 2.0 AS expected
+    FROM with_all
+  )
+  SELECT
+    country,
+    control,
+    treatment,
+    ROUND(treatment * 1.0 / (control + treatment), 4) AS treatment_share,
+    ROUND(POWER(control - expected, 2) / expected + POWER(treatment - expected, 2) / expected, 3) AS chi_square,
+    CASE WHEN POWER(control - expected, 2) / expected + POWER(treatment - expected, 2) / expected > 3.84 THEN 'SRM' ELSE 'ok' END AS flag
+  FROM stats
+  ORDER BY sort_key, country
+hints:
+- Pivot the two variants into columns with conditional sums, one row per country.
+- Add the total row with `UNION ALL` (or `GROUP BY ROLLUP`), and a helper sort key so it sorts last.
+- Compare the unrounded statistic with 3.84.
+explanation: |
+  The pivot-then-compute pattern keeps the arithmetic readable. `UNION ALL` with a sort key (or `GROUP BY ROLLUP(country)` with `COALESCE(country, 'ALL')`) adds the total.
+
+  Reading the result: the overall split is clearly off, while individual countries, with smaller samples, may or may not cross the threshold on their own. When the imbalance is everywhere, the cause is usually in the assignment or logging pipeline rather than in one market, and the experiment's metrics should not be trusted until it is fixed.

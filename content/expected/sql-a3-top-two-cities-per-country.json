@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "country",
+      "city",
+      "gmv",
+      "city_rank"
+    ],
+    "row_count": 13,
+    "hash": "f43e556fcad57b9f"
+  },
+  "preview": [
+    [
+      "IN",
+      "Mysuru",
+      16621.5,
+      1.0
+    ],
+    [
+      "IN",
+      "Kochi",
+      14889.5,
+      2.0
+    ],
+    [
+      "ID",
+      "Bandung",
+      28900.9,
+      1.0
+    ],
+    [
+      "ID",
+      "Makassar",
+      23385.6,
+      2.0
+    ],
+    [
+      "AE",
+      "Sharjah",
+      34439.3,
+      1.0
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "country",
+      "city",
+      "gmv",
+      "city_rank"
+    ],
+    "row_count": 13,
+    "hash": "65c3ad4926db8e5e"
+  }
+}

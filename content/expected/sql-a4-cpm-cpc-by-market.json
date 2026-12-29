@@ -1,0 +1,68 @@
+{
+  "visible": {
+    "columns": [
+      "channel",
+      "country",
+      "impressions",
+      "clicks",
+      "cpm",
+      "cpc"
+    ],
+    "row_count": 35,
+    "hash": "00e5e557021802e3"
+  },
+  "preview": [
+    [
+      "affiliate",
+      "AE",
+      185593.0,
+      3641.0,
+      11.887,
+      0.606
+    ],
+    [
+      "affiliate",
+      "BR",
+      143295.0,
+      2766.0,
+      11.71,
+      0.607
+    ],
+    [
+      "affiliate",
+      "DE",
+      220491.0,
+      4465.0,
+      12.178,
+      0.601
+    ],
+    [
+      "affiliate",
+      "ID",
+      305923.0,
+      5969.0,
+      11.722,
+      0.601
+    ],
+    [
+      "affiliate",
+      "IN",
+      216282.0,
+      4300.0,
+      11.96,
+      0.602
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "channel",
+      "country",
+      "impressions",
+      "clicks",
+      "cpm",
+      "cpc"
+    ],
+    "row_count": 35,
+    "hash": "50b7275abd97fa07"
+  }
+}

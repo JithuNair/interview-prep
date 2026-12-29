@@ -1,0 +1,47 @@
+{
+  "visible": {
+    "columns": [
+      "row_label",
+      "users",
+      "conversion_rate",
+      "ci_low",
+      "ci_high"
+    ],
+    "row_count": 3,
+    "hash": "d62a1c594bc273a2"
+  },
+  "preview": [
+    [
+      "exposed",
+      1084.0,
+      0.8395,
+      null,
+      null
+    ],
+    [
+      "holdout",
+      248.0,
+      0.7702,
+      null,
+      null
+    ],
+    [
+      "difference",
+      null,
+      0.0693,
+      0.0126,
+      0.1261
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "row_label",
+      "users",
+      "conversion_rate",
+      "ci_low",
+      "ci_high"
+    ],
+    "row_count": 3,
+    "hash": "8c7364f739120f82"
+  }
+}

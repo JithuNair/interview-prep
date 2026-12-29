@@ -1,0 +1,47 @@
+{
+  "visible": {
+    "columns": [
+      "campaign_id",
+      "longest_streak_days",
+      "streaks"
+    ],
+    "row_count": 45,
+    "hash": "7479fe49099ad580"
+  },
+  "preview": [
+    [
+      "C024",
+      66.0,
+      5.0
+    ],
+    [
+      "C014",
+      53.0,
+      4.0
+    ],
+    [
+      "C020",
+      32.0,
+      3.0
+    ],
+    [
+      "C039",
+      121.0,
+      2.0
+    ],
+    [
+      "C009",
+      38.0,
+      3.0
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "campaign_id",
+      "longest_streak_days",
+      "streaks"
+    ],
+    "row_count": 46,
+    "hash": "c7728367ee58fcce"
+  }
+}

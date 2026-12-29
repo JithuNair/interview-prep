@@ -1,0 +1,79 @@
+id: sql-a3-checkout-experiment-readout
+type: sql
+track: A
+gate: A3
+difficulty: 5
+minutes: 25
+tags:
+- assessment
+- experiment-readout
+- conversion
+- multi-step
+title: Readout for the one-tap checkout test
+prompt: |
+  **Background.** Experiment `E01` (`checkout_one_tap`) tested a one-tap checkout. The product manager wants the standard readout table before the review meeting.
+
+  **Rules from the experimentation guidelines**
+
+  1. Analyse every assigned user in their assigned variant (intent-to-treat), including users with no orders.
+  2. The measurement window is the experiment's `start_date` through `end_date` **inclusive**, using the date part of the order timestamp. Use the dates from the `experiments` table rather than typing them.
+  3. A user **converted** if they placed at least one order inside the window.
+  4. Orders and GMV outside the window are ignored.
+
+  **Task.** For each variant of `E01` return:
+
+  * `users`: assigned users,
+  * `converters`: users with at least one in-window order,
+  * `conversion_rate`: converters / users, rounded to 4 decimals,
+  * `orders_per_user`: in-window orders / assigned users, rounded to 4 decimals,
+  * `gmv_per_user`: in-window GMV / assigned users, rounded to 3 decimals.
+
+  **Columns:** `variant`, `users`, `converters`, `conversion_rate`, `orders_per_user`, `gmv_per_user`
+
+  Sort by `variant` alphabetically.
+tables:
+- experiments
+- assignments
+- orders
+ordered: true
+assessment: true
+starter: |
+  SELECT a.variant, a.user_id
+  FROM assignments a
+  WHERE a.experiment_id = 'E01'
+solution: |
+  WITH exp AS (
+    SELECT experiment_id, start_date, end_date
+    FROM experiments
+    WHERE experiment_id = 'E01'
+  ),
+  per_user AS (
+    SELECT
+      a.variant,
+      a.user_id,
+      COUNT(o.order_id) AS orders,
+      COALESCE(SUM(o.gmv), 0) AS gmv
+    FROM assignments a
+    JOIN exp e ON e.experiment_id = a.experiment_id
+    LEFT JOIN orders o
+      ON o.user_id = a.user_id
+     AND o.ts::DATE BETWEEN e.start_date AND e.end_date
+    GROUP BY a.variant, a.user_id
+  )
+  SELECT
+    variant,
+    COUNT(*) AS users,
+    SUM(CASE WHEN orders > 0 THEN 1 ELSE 0 END) AS converters,
+    ROUND(AVG(CASE WHEN orders > 0 THEN 1.0 ELSE 0.0 END), 4) AS conversion_rate,
+    ROUND(AVG(orders), 4) AS orders_per_user,
+    ROUND(AVG(gmv), 3) AS gmv_per_user
+  FROM per_user
+  GROUP BY variant
+  ORDER BY variant
+hints:
+- Put the window condition in the LEFT JOIN's `ON` clause. In `WHERE`, it would drop users with no in-window orders.
+- Aggregate to one row per user first, then average across users.
+explanation: |
+  The classic bug is filtering orders in `WHERE`: that turns the left join into an inner join and silently removes non-converting users, inflating every per-user metric. Filtering in the join condition keeps all assigned users with zero orders.
+
+  Aggregating to the user level first also makes per-user averages and later variance calculations (t-tests, delta method) straightforward. Comparing the two rows gives the lift; the next step would be its confidence interval.

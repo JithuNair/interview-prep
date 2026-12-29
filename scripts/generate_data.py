@@ -107,7 +107,8 @@ CHANNEL_QUALITY = {
     "organic": 1.25,
     "referral": 1.35,
 }
-CPC = {"paid_search": 0.9, "paid_social": 0.55, "display": 0.25, "affiliate": 1.4, "email": 0.02}
+CPC = {"paid_search": 0.45, "paid_social": 0.3, "display": 0.12, "affiliate": 0.6, "email": 0.01}
+CPM = {"display": 4.0, "paid_social": 7.0, "email": 1.0}
 CTR = {"paid_search": 0.045, "paid_social": 0.012, "display": 0.003, "affiliate": 0.02, "email": 0.03}
 AOV = {"food": 18.0, "grocery": 42.0, "pharmacy": 25.0, "electronics": 140.0}
 
@@ -153,7 +154,7 @@ def generate(seed: int, n_users: int) -> dict[str, list[tuple]]:
     # (no row at all) so gaps-and-islands questions have real gaps.
     for c in campaigns:
         camp_id, ch, _, s, e, _ = c
-        base_imps = rng.randint(4000, 30000) if ch != "email" else rng.randint(2000, 9000)
+        base_imps = rng.randint(400, 3000) if ch != "email" else rng.randint(200, 900)
         dark = set(rng.sample(range(200), rng.randint(2, 6)))
         for i, d in enumerate(days(date.fromisoformat(s), date.fromisoformat(e))):
             if i in dark:
@@ -161,7 +162,10 @@ def generate(seed: int, n_users: int) -> dict[str, list[tuple]]:
             weekday_boost = 1.15 if d.weekday() >= 5 else 1.0
             imps = int(base_imps * weekday_boost * rng.uniform(0.75, 1.25))
             clicks = int(imps * CTR[ch] * rng.uniform(0.7, 1.3))
-            spend = round(clicks * CPC[ch] * rng.uniform(0.85, 1.15), 2)
+            if ch in CPM:  # bought on impressions
+                spend = round(imps / 1000 * CPM[ch] * rng.uniform(0.85, 1.15), 2)
+            else:  # bought on clicks
+                spend = round(clicks * CPC[ch] * rng.uniform(0.85, 1.15), 2)
             tables["ad_spend"].append((d.isoformat(), camp_id, imps, clicks, spend))
 
     # Users.

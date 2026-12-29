@@ -1,0 +1,35 @@
+id: sql-a3-median-p90-gmv
+type: sql
+track: A
+gate: A3
+difficulty: 3
+minutes: 8
+tags:
+- median
+- percentiles
+- quantiles
+title: Median and 90th percentile basket by vertical
+prompt: |
+  Averages are distorted by a few large baskets. For each vertical, return the median and 90th percentile order GMV using **continuous (interpolated)** percentiles.
+
+  **Columns:** `vertical`, `orders`, `median_gmv`, `p90_gmv` (both rounded to 2 decimals)
+tables:
+- orders
+ordered: false
+starter: |
+  SELECT vertical, gmv
+  FROM orders
+solution: |
+  SELECT
+    vertical,
+    COUNT(*) AS orders,
+    ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY gmv), 2) AS median_gmv,
+    ROUND(PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY gmv), 2) AS p90_gmv
+  FROM orders
+  GROUP BY vertical
+hints:
+- 'PostgreSQL syntax: `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY gmv)`. DuckDB also has `median(gmv)` and `quantile_cont(gmv, 0.9)`.'
+explanation: |
+  `PERCENTILE_CONT` interpolates between the two nearest values; `PERCENTILE_DISC` returns an actual data value. Interview questions often say "median" without specifying, so ask or state your assumption.
+
+  In engines without percentile aggregates, the fallback is ranking rows within each group with `ROW_NUMBER` and `COUNT(*) OVER`, then picking (and averaging) the middle row or rows.

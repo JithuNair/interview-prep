@@ -1,0 +1,51 @@
+id: sql-a2-customer-value-deciles
+type: sql
+track: A
+gate: A2
+difficulty: 3
+minutes: 10
+tags:
+- window-functions
+- ntile
+- concentration
+title: GMV concentration by customer decile
+prompt: |
+  How concentrated is GMV? Rank customers who ordered by their total GMV and split them into 10 equal-sized groups with `NTILE(10)`, where decile 1 holds the highest spenders (order by total GMV descending, then `user_id` ascending).
+
+  For each decile return the number of customers, their total GMV and the decile's share of all GMV.
+
+  **Columns:** `decile`, `customers`, `gmv` (rounded to 2 decimals), `gmv_share` (rounded to 4 decimals)
+
+  Sort by `decile`.
+tables:
+- orders
+ordered: true
+starter: |
+  SELECT user_id, SUM(gmv) AS gmv
+  FROM orders
+  GROUP BY user_id
+solution: |
+  WITH per_user AS (
+    SELECT user_id, SUM(gmv) AS gmv
+    FROM orders
+    GROUP BY user_id
+  ),
+  d AS (
+    SELECT gmv, NTILE(10) OVER (ORDER BY gmv DESC, user_id) AS decile
+    FROM per_user
+  )
+  SELECT
+    decile,
+    COUNT(*) AS customers,
+    ROUND(SUM(gmv), 2) AS gmv,
+    ROUND(SUM(gmv) / SUM(SUM(gmv)) OVER (), 4) AS gmv_share
+  FROM d
+  GROUP BY decile
+  ORDER BY decile
+hints:
+- '`NTILE(10) OVER (ORDER BY gmv DESC, user_id)` assigns deciles; the tie-break makes it deterministic.'
+- '`SUM(SUM(gmv)) OVER ()` is the grand total inside a grouped query.'
+explanation: |
+  Deciles are a quick way to show concentration ("the top 10% of customers bring 30% of GMV"). `NTILE` gives groups that differ in size by at most one row when the count is not divisible by 10.
+
+  The nested aggregate `SUM(SUM(gmv)) OVER ()` sums the grouped values across all groups, so each row can be divided by the grand total without another subquery.

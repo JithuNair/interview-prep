@@ -1,0 +1,47 @@
+id: sql-a2-moving-average-orders
+type: sql
+track: A
+gate: A2
+difficulty: 3
+minutes: 10
+tags:
+- window-functions
+- moving-average
+title: Seven-day moving average of orders
+prompt: |
+  For each day in **June 2025**, return the number of orders that day and the trailing 7-day average of daily orders (that day and the six days before it). The trailing window for early June should include days from late May.
+
+  **Columns:** `date`, `orders`, `orders_7d_avg` (rounded to 2 decimals)
+
+  Sort by `date`. Every day in the data has at least one order.
+tables:
+- orders
+ordered: true
+starter: |
+  SELECT ts::DATE AS date, COUNT(*) AS orders
+  FROM orders
+  GROUP BY 1
+solution: |
+  WITH daily AS (
+    SELECT ts::DATE AS date, COUNT(*) AS orders
+    FROM orders
+    GROUP BY 1
+  ),
+  smoothed AS (
+    SELECT
+      date,
+      orders,
+      AVG(orders) OVER (ORDER BY date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS avg7
+    FROM daily
+  )
+  SELECT date, orders, ROUND(avg7, 2) AS orders_7d_avg
+  FROM smoothed
+  WHERE date BETWEEN DATE '2025-06-01' AND DATE '2025-06-30'
+  ORDER BY date
+hints:
+- Compute the moving average over all days first, then filter to June. Filtering first would cut May out of the window.
+- '`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` covers 7 rows.'
+explanation: |
+  Window functions run after `WHERE`, so filtering to June in the same query would starve the early-June windows. Compute on the full series in a CTE, then filter.
+
+  `ROWS` counts rows, which equals days only when no day is missing. If days can be missing, build a date spine (for example with `generate_series`) and left join, or use a `RANGE` frame with an interval.

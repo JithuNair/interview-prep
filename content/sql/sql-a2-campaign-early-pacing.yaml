@@ -1,0 +1,44 @@
+id: sql-a2-campaign-early-pacing
+type: sql
+track: A
+gate: A2
+difficulty: 3
+minutes: 10
+tags:
+- window-functions
+- pacing
+- first-value
+title: How front-loaded is each campaign
+prompt: |
+  Media planners want to know how front-loaded campaigns are. For each campaign, compute total spend and the spend in its first 14 days, counting from the campaign's first day with a spend row (day 1 through day 14 inclusive).
+
+  **Columns:** `campaign_id`, `total_spend`, `first_14d_spend` (both rounded to 2 decimals), `first_14d_share` (first-14-day spend / total, rounded to 4 decimals)
+tables:
+- ad_spend
+ordered: false
+starter: |
+  SELECT campaign_id, date, spend
+  FROM ad_spend
+solution: |
+  WITH s AS (
+    SELECT
+      campaign_id,
+      date,
+      spend,
+      MIN(date) OVER (PARTITION BY campaign_id) AS first_day
+    FROM ad_spend
+  )
+  SELECT
+    campaign_id,
+    ROUND(SUM(spend), 2) AS total_spend,
+    ROUND(SUM(CASE WHEN date < first_day + 14 THEN spend ELSE 0 END), 2) AS first_14d_spend,
+    ROUND(SUM(CASE WHEN date < first_day + 14 THEN spend ELSE 0 END) / SUM(spend), 4) AS first_14d_share
+  FROM s
+  GROUP BY campaign_id
+hints:
+- Put each campaign's first spend date on every row with `MIN(date) OVER (PARTITION BY campaign_id)`.
+- Day 14 is `first_day + 13`, so the condition is `date < first_day + 14`.
+explanation: |
+  An aggregate window brings a group-level value (the first day) onto each row, so the 14-day condition can be written as a conditional sum. Off-by-one errors on "first N days" are common; be explicit about whether the boundary is inclusive.
+
+  Note that `campaigns.start_date` is the planned start, while spend may begin later; the prompt asked for the first spend date.

@@ -1,0 +1,36 @@
+{
+  "visible": {
+    "columns": [
+      "first_vertical",
+      "users"
+    ],
+    "row_count": 4,
+    "hash": "0303d002542922e5"
+  },
+  "preview": [
+    [
+      "pharmacy",
+      368.0
+    ],
+    [
+      "electronics",
+      242.0
+    ],
+    [
+      "food",
+      1114.0
+    ],
+    [
+      "grocery",
+      682.0
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "first_vertical",
+      "users"
+    ],
+    "row_count": 4,
+    "hash": "f2a9e530667b595e"
+  }
+}
