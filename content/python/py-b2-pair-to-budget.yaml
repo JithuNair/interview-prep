@@ -16,7 +16,7 @@ prompt: |
   Aim for O(n) time.
 
   ```python
-  find_pair([40, 25, 60, 15, 35], 75)   # (0, 4)? no: 40 + 35 = 75 at j = 4, but 60 + 15 = 75 at j = 3 -> (2, 3)
+  find_pair([40, 25, 60, 15, 35], 75)   # (2, 3): 60 + 15 closes at j = 3, before 40 + 35 at j = 4
   ```
 kind: function
 starter: |
