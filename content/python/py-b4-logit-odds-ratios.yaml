@@ -1,0 +1,64 @@
+id: py-b4-logit-odds-ratios
+type: python
+track: B
+gate: B4
+difficulty: 3
+minutes: 15
+tags:
+- statsmodels
+- logistic-regression
+- odds-ratio
+- exact-output
+title: Odds ratios from a logit model
+prompt: |
+  Using `data/churn.csv`, fit a logistic regression with statsmodels to explain churn, then report odds ratios.
+
+  1. Drop rows with missing `orders_90d` (complete-case analysis).
+  2. Fit `smf.logit("churned ~ tenure_months + orders_90d + support_tickets + on_discount + C(plan)", data=df).fit(disp=0)`.
+  3. Print the number of rows used, then one line per coefficient **except the intercept**, sorted by the parameter name as statsmodels labels it, showing `exp(coefficient)` with 3 decimals:
+
+  ```
+  rows: <int>
+  C(plan)[T.plus]: <value>
+  C(plan)[T.pro]: <value>
+  ...
+  ```
+kind: stdout
+packages:
+- pandas
+- statsmodels
+files:
+- data/churn.csv
+starter: |
+  import numpy as np
+  import pandas as pd
+  import statsmodels.formula.api as smf
+
+  df = pd.read_csv("data/churn.csv")
+solution: |
+  import numpy as np
+  import pandas as pd
+  import statsmodels.formula.api as smf
+
+  df = pd.read_csv("data/churn.csv").dropna(subset=["orders_90d"])
+  model = smf.logit("churned ~ tenure_months + orders_90d + support_tickets + on_discount + C(plan)", data=df).fit(disp=0)
+  print(f"rows: {int(model.nobs)}")
+  for name in sorted(model.params.index):
+      if name == "Intercept":
+          continue
+      print(f"{name}: {np.exp(model.params[name]):.3f}")
+expected_stdout: |
+  rows: 2900
+  C(plan)[T.plus]: 0.935
+  C(plan)[T.pro]: 0.592
+  on_discount: 1.307
+  orders_90d: 0.710
+  support_tickets: 1.772
+  tenure_months: 0.946
+hints:
+- '`sorted(model.params.index)` gives the names in the required order; skip `Intercept`.'
+- Odds ratios are `np.exp(model.params)`.
+explanation: |
+  Exponentiated logit coefficients are odds ratios: each extra support ticket multiplies the odds of churning by about 1.77, each extra month of tenure by about 0.95 (5% lower odds), and the `pro` plan has about 40% lower odds than `basic`, holding the other variables fixed.
+
+  Odds ratios are multiplicative and not probabilities; translate them into probability changes at a realistic baseline before presenting to stakeholders. These are associations: customers on discount churn more, but discounts may be offered to people already at risk.

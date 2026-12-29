@@ -1,0 +1,61 @@
+id: py-b2-merge-event-streams
+type: python
+track: B
+gate: B2
+difficulty: 2
+minutes: 12
+tags:
+- two-pointers
+- merging
+- sorted
+title: Merge two sorted event streams
+prompt: |
+  Two tracking systems each give you a list of event timestamps (integers, seconds since epoch) **already sorted ascending**. You need one combined, sorted list where an event that appears in both lists at the **same timestamp** is counted once per matching pair (the systems double-log some events).
+
+  Write `merge_events(a, b)` that returns the merged list. If a timestamp appears 3 times in `a` and 2 times in `b`, it appears 3 times in the result (2 matched pairs collapse to 2, plus 1 unmatched).
+
+  Use two pointers; do not call `sorted` on the concatenation.
+kind: function
+starter: |
+  def merge_events(a, b):
+      pass
+solution: |
+  def merge_events(a, b):
+      i = j = 0
+      out = []
+      while i < len(a) and j < len(b):
+          if a[i] < b[j]:
+              out.append(a[i]); i += 1
+          elif b[j] < a[i]:
+              out.append(b[j]); j += 1
+          else:
+              out.append(a[i]); i += 1; j += 1
+      out.extend(a[i:])
+      out.extend(b[j:])
+      return out
+tests:
+- name: Simple merge
+  code: |
+    assert merge_events([1, 4, 9], [2, 3, 10]) == [1, 2, 3, 4, 9, 10]
+- name: Shared timestamps collapse
+  code: |
+    assert merge_events([1, 5, 7], [5, 7, 8]) == [1, 5, 7, 8]
+- name: Repeated timestamps pair up
+  hidden: true
+  code: |
+    assert merge_events([3, 3, 3], [3, 3]) == [3, 3, 3]
+- name: Empty inputs
+  hidden: true
+  code: |
+    assert merge_events([], [1, 2]) == [1, 2] and merge_events([], []) == []
+- name: Large inputs in linear time
+  hidden: true
+  code: |
+    import time
+    a = list(range(0, 400000, 2)); b = list(range(0, 400000, 3))
+    t = time.time(); out = merge_events(a, b)
+    assert time.time() - t < 2 and len(out) == len(set(a) | set(b))
+hints:
+- Advance the pointer with the smaller value. On equal values, emit one and advance both.
+explanation: |
+  The merge step of merge sort, with one twist: equal heads are a duplicate pair, so emit once and advance both pointers. Each element is visited once, giving O(len(a) + len(b)) time. After one list runs out, the rest of the other is already sorted and can be appended.

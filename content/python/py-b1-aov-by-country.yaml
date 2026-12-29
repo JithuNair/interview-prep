@@ -1,0 +1,65 @@
+id: py-b1-aov-by-country
+type: python
+track: B
+gate: B1
+difficulty: 2
+minutes: 10
+tags:
+- pandas
+- merge
+- groupby
+title: AOV by country after a merge
+prompt: |
+  You have `orders` (`order_id`, `user_id`, `gmv`) and `users` (`user_id`, `country`). The `users` table is supposed to have one row per user, but the export sometimes duplicates rows.
+
+  Write `aov_by_country(orders, users)` returning a DataFrame with columns `country`, `orders`, `gmv`, `aov` (gmv / orders), one row per country, sorted by `aov` descending. Orders whose user is missing from `users` should be grouped under the country `"unknown"`.
+
+  Make sure duplicated user rows do not double-count orders.
+kind: function
+packages:
+- pandas
+starter: |
+  import pandas as pd
+
+  def aov_by_country(orders, users):
+      pass
+setup: |
+  import pandas as pd
+  orders = pd.DataFrame({"order_id": [1, 2, 3, 4, 5], "user_id": [10, 10, 11, 12, 99], "gmv": [20.0, 30.0, 50.0, 10.0, 5.0]})
+  users = pd.DataFrame({"user_id": [10, 11, 12, 12], "country": ["IN", "IN", "SG", "SG"]})
+solution: |
+  import pandas as pd
+
+  def aov_by_country(orders, users):
+      u = users.drop_duplicates(subset="user_id")
+      m = orders.merge(u, on="user_id", how="left", validate="many_to_one")
+      m["country"] = m["country"].fillna("unknown")
+      out = m.groupby("country", as_index=False).agg(orders=("order_id", "count"), gmv=("gmv", "sum"))
+      out["aov"] = out["gmv"] / out["orders"]
+      return out.sort_values("aov", ascending=False).reset_index(drop=True)
+tests:
+- name: Columns
+  code: |
+    out = aov_by_country(orders, users)
+    assert list(out.columns) == ["country", "orders", "gmv", "aov"], list(out.columns)
+- name: India numbers
+  code: |
+    out = aov_by_country(orders, users).set_index("country")
+    assert out.loc["IN", "orders"] == 3 and close(out.loc["IN", "aov"], 100 / 3)
+- name: Duplicate user rows do not double count
+  hidden: true
+  code: |
+    out = aov_by_country(orders, users).set_index("country")
+    assert out.loc["SG", "orders"] == 1 and close(out.loc["SG", "gmv"], 10.0)
+- name: Unknown users and sort order
+  hidden: true
+  code: |
+    out = aov_by_country(orders, users)
+    assert list(out["country"]) == ["IN", "SG", "unknown"], list(out["country"])
+hints:
+- Deduplicate `users` before merging. `merge(..., validate="many_to_one")` will raise if you forget.
+- A left merge keeps orders whose user is missing; their country is NaN.
+explanation: |
+  Join fan-out is the most common silent bug in pandas analyses: a duplicated key on the "one" side multiplies rows on the "many" side. `drop_duplicates` fixes the data, and `validate="many_to_one"` turns a future regression into a loud error.
+
+  A left merge plus `fillna("unknown")` keeps every order, so totals still reconcile with the orders table.

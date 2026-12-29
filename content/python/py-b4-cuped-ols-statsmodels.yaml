@@ -1,0 +1,67 @@
+id: py-b4-cuped-ols-statsmodels
+type: python
+track: B
+gate: B4
+difficulty: 3
+minutes: 15
+tags:
+- statsmodels
+- regression-adjustment
+- cuped
+- variance-reduction
+- exact-output
+title: Covariate-adjusted effect with statsmodels
+prompt: |
+  Using `data/conversions.csv`, estimate the treatment effect on `post_spend` two ways with `statsmodels.formula.api.ols`:
+
+  1. **Naive**: `post_spend ~ treated`
+  2. **Adjusted**: `post_spend ~ treated + pre_spend`
+
+  where `treated` is 1 for `variant == "treatment"` and 0 otherwise. Use default (non-robust) standard errors.
+
+  Print exactly:
+
+  ```
+  naive_effect: <3 decimals>
+  naive_se: <3 decimals>
+  adjusted_effect: <3 decimals>
+  adjusted_se: <3 decimals>
+  se_reduction: <1 - adjusted_se / naive_se, as a percentage with 1 decimal, e.g. 12.3%>
+  ```
+kind: stdout
+packages:
+- pandas
+- statsmodels
+files:
+- data/conversions.csv
+starter: |
+  import pandas as pd
+  import statsmodels.formula.api as smf
+
+  df = pd.read_csv("data/conversions.csv")
+solution: |
+  import pandas as pd
+  import statsmodels.formula.api as smf
+
+  df = pd.read_csv("data/conversions.csv")
+  df["treated"] = (df["variant"] == "treatment").astype(int)
+  naive = smf.ols("post_spend ~ treated", data=df).fit()
+  adjusted = smf.ols("post_spend ~ treated + pre_spend", data=df).fit()
+  print(f"naive_effect: {naive.params['treated']:.3f}")
+  print(f"naive_se: {naive.bse['treated']:.3f}")
+  print(f"adjusted_effect: {adjusted.params['treated']:.3f}")
+  print(f"adjusted_se: {adjusted.bse['treated']:.3f}")
+  print(f"se_reduction: {1 - adjusted.bse['treated'] / naive.bse['treated']:.1%}")
+expected_stdout: |
+  naive_effect: 1.429
+  naive_se: 0.384
+  adjusted_effect: 1.170
+  adjusted_se: 0.258
+  se_reduction: 32.8%
+hints:
+- '`model.params[''treated'']` and `model.bse[''treated'']` hold the estimate and its standard error.'
+- The format spec `:.1%` multiplies by 100 and adds the percent sign.
+explanation: |
+  Adding a pre-period covariate to the regression is the regression form of CUPED. Because `pre_spend` is measured before randomisation, adjusting for it does not bias the treatment effect; it soaks up variance, cutting the standard error by about a third here. That is like running the test with roughly twice the users.
+
+  Point estimates move a little between the two models because the adjustment corrects chance imbalance in pre-period spend between the arms. In expectation both are unbiased; the adjusted one is simply more precise.

@@ -1,0 +1,57 @@
+id: py-b2-longest-distinct-pages
+type: python
+track: B
+gate: B2
+difficulty: 3
+minutes: 12
+tags:
+- sliding-window
+- hashing
+title: Longest stretch of distinct pages
+prompt: |
+  A user's clickstream is a list of page ids. Product wants the **longest contiguous stretch** of the clickstream with no repeated page (a proxy for exploratory browsing).
+
+  Write `longest_distinct(pages)` returning the length of the longest contiguous sub-list with all-distinct values. Aim for O(n).
+kind: function
+starter: |
+  def longest_distinct(pages):
+      pass
+solution: |
+  def longest_distinct(pages):
+      last = {}
+      start = best = 0
+      for i, p in enumerate(pages):
+          if p in last and last[p] >= start:
+              start = last[p] + 1
+          last[p] = i
+          best = max(best, i - start + 1)
+      return best
+tests:
+- name: Example
+  code: |
+    assert longest_distinct(["home", "pdp", "cart", "pdp", "checkout", "home"]) == 4
+- name: All the same
+  code: |
+    assert longest_distinct(["a", "a", "a"]) == 1
+- name: Empty and all distinct
+  hidden: true
+  code: |
+    assert longest_distinct([]) == 0 and longest_distinct(list("abcdef")) == 6
+- name: Stale positions before the window are ignored
+  hidden: true
+  code: |
+    assert longest_distinct(list("abba")) == 2
+- name: Linear time
+  hidden: true
+  code: |
+    import time
+    xs = [i % 5000 for i in range(400000)]
+    t = time.time(); r = longest_distinct(xs)
+    assert time.time() - t < 2 and r == 5000
+hints:
+- Keep the window `[start, i]` duplicate-free. Remember each page's last position.
+- When you see a page whose last position is inside the window, move `start` just past it.
+explanation: |
+  A variable-size sliding window with a dictionary of last positions. When the current page was last seen inside the window, the window's start jumps past that position, so each index moves forward at most once: O(n).
+
+  The `last[p] >= start` check matters: a repeat that happened before the window started (as in `"abba"`) must not move the start backwards.

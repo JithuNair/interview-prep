@@ -1,0 +1,70 @@
+id: py-b4-tree-depth-cv
+type: python
+track: B
+gate: B4
+difficulty: 3
+minutes: 18
+tags:
+- scikit-learn
+- cross-validation
+- decision-tree
+- hyperparameters
+- exact-output
+title: Choose a tree depth with cross-validation
+prompt: |
+  Using `data/churn.csv`, choose the depth of a decision tree by cross-validated ROC AUC.
+
+  1. Fill missing `orders_90d` with its median over all rows (a simplification accepted for this exercise).
+  2. Features: `tenure_months`, `orders_90d`, `support_tickets`, `on_discount`, and `plan` one-hot encoded with `pd.get_dummies(..., columns=["plan"], drop_first=True, dtype=int)`. Target: `churned`.
+  3. For each `max_depth` in `[2, 3, 4, 5, 6, 8]`, compute the mean ROC AUC from `cross_val_score` with `DecisionTreeClassifier(max_depth=depth, random_state=0)` and `cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=0)`.
+  4. Print one line per depth in that order, then the depth with the highest mean AUC (the first one if tied):
+
+  ```
+  depth 2: <4 decimals>
+  ...
+  depth 8: <4 decimals>
+  best_depth: <int>
+  ```
+kind: stdout
+packages:
+- pandas
+- scikit-learn
+files:
+- data/churn.csv
+starter: |
+  import pandas as pd
+  from sklearn.model_selection import StratifiedKFold, cross_val_score
+  from sklearn.tree import DecisionTreeClassifier
+
+  df = pd.read_csv("data/churn.csv")
+solution: |
+  import pandas as pd
+  from sklearn.model_selection import StratifiedKFold, cross_val_score
+  from sklearn.tree import DecisionTreeClassifier
+
+  df = pd.read_csv("data/churn.csv")
+  df["orders_90d"] = df["orders_90d"].fillna(df["orders_90d"].median())
+  X = pd.get_dummies(df[["tenure_months", "orders_90d", "support_tickets", "on_discount", "plan"]], columns=["plan"], drop_first=True, dtype=int)
+  y = df["churned"]
+  cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+  best_depth, best_auc = None, -1.0
+  for depth in [2, 3, 4, 5, 6, 8]:
+      auc = cross_val_score(DecisionTreeClassifier(max_depth=depth, random_state=0), X, y, cv=cv, scoring="roc_auc").mean()
+      print(f"depth {depth}: {auc:.4f}")
+      if auc > best_auc:
+          best_depth, best_auc = depth, auc
+  print(f"best_depth: {best_depth}")
+expected_stdout: |
+  depth 2: 0.7061
+  depth 3: 0.7328
+  depth 4: 0.7550
+  depth 5: 0.7533
+  depth 6: 0.7413
+  depth 8: 0.6878
+  best_depth: 4
+hints:
+- Create the `StratifiedKFold` object once and pass the same one for every depth, so all depths see the same folds.
+explanation: |
+  Cross-validated AUC rises as the tree gets deep enough to capture the main interactions, then falls as deeper trees start fitting noise: the bias–variance trade-off made visible. Using the same folds for every candidate makes the comparison fair.
+
+  Two caveats worth voicing: the best CV score is optimistic once you have chosen it (nested CV or a held-out test set fixes that), and the median imputation here was fitted on all rows, which is a small leak you would remove with a pipeline in production.

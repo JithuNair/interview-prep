@@ -1,0 +1,47 @@
+id: py-b2-top-k-search-terms
+type: python
+track: B
+gate: B2
+difficulty: 2
+minutes: 10
+tags:
+- hashing
+- counting
+- heap
+- sorting
+title: Top search terms with stable ties
+prompt: |
+  Write `top_terms(terms, k)` that returns the `k` most frequent search terms in the list as a list of `(term, count)` tuples, ordered by count descending and then alphabetically for ties. Terms are compared case-insensitively and returned in lowercase. If there are fewer than `k` distinct terms, return all of them.
+kind: function
+starter: |
+  def top_terms(terms, k):
+      pass
+solution: |
+  from collections import Counter
+  import heapq
+
+  def top_terms(terms, k):
+      counts = Counter(t.lower() for t in terms)
+      return heapq.nsmallest(k, counts.items(), key=lambda kv: (-kv[1], kv[0]))
+tests:
+- name: Basic counts
+  code: |
+    out = top_terms(["shoes", "Shoes", "bag", "hat", "bag", "shoes"], 2)
+    assert out == [("shoes", 3), ("bag", 2)], out
+- name: Alphabetical ties
+  code: |
+    assert top_terms(["b", "a", "c"], 2) == [("a", 1), ("b", 1)]
+- name: Fewer terms than k
+  hidden: true
+  code: |
+    assert top_terms(["x", "X"], 5) == [("x", 2)]
+- name: Empty input
+  hidden: true
+  code: |
+    assert top_terms([], 3) == []
+hints:
+- '`collections.Counter` counts in O(n). Sorting by `(-count, term)` gives the required order.'
+explanation: |
+  Counting with a hash map is O(n). Selecting the top k with `heapq.nsmallest` on the key `(-count, term)` is O(m log k) for m distinct terms, which beats a full sort when k is small; a full `sorted(...)[:k]` is fine too and simpler to explain.
+
+  The composite key handles both the descending count and the alphabetical tie-break, a detail interviewers check.

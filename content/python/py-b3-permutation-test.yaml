@@ -1,0 +1,82 @@
+id: py-b3-permutation-test
+type: python
+track: B
+gate: B3
+difficulty: 3
+minutes: 15
+tags:
+- permutation-test
+- hypothesis-testing
+- numpy
+title: Permutation test for a difference in means
+prompt: |
+  Implement a two-sided permutation test for the difference in means between two groups.
+
+  Write `perm_test(a, b, n_perm=5000, seed=0)` that:
+
+  1. computes the observed difference `obs = mean(a) - mean(b)`;
+  2. pools the values `np.concatenate([a, b])`, creates `rng = np.random.default_rng(seed)`, and for each of `n_perm` iterations draws `perm = rng.permutation(pooled)`, computing `mean(perm[:len(a)]) - mean(perm[len(a):])`;
+  3. computes the p-value as `(count of |permuted diff| >= |obs|  + 1) / (n_perm + 1)`;
+  4. returns `(obs, p_value)` as Python floats.
+kind: function
+packages:
+- numpy
+starter: |
+  import numpy as np
+
+  def perm_test(a, b, n_perm=5000, seed=0):
+      pass
+setup: |
+  import numpy as np
+  def _ref(a, b, n_perm=5000, seed=0):
+      a = np.asarray(a, float); b = np.asarray(b, float)
+      obs = a.mean() - b.mean()
+      pooled = np.concatenate([a, b]); rng = np.random.default_rng(seed); na = len(a)
+      d = np.empty(n_perm)
+      for i in range(n_perm):
+          p = rng.permutation(pooled); d[i] = p[:na].mean() - p[na:].mean()
+      return float(obs), float((np.sum(np.abs(d) >= abs(obs)) + 1) / (n_perm + 1))
+  grp_a = np.array([12.0, 15.5, 9.0, 14.0, 13.5, 16.0, 11.0])
+  grp_b = np.array([10.0, 9.5, 11.0, 8.0, 12.0, 9.0])
+solution: |
+  import numpy as np
+
+  def perm_test(a, b, n_perm=5000, seed=0):
+      a = np.asarray(a, dtype=float)
+      b = np.asarray(b, dtype=float)
+      obs = a.mean() - b.mean()
+      pooled = np.concatenate([a, b])
+      rng = np.random.default_rng(seed)
+      na = len(a)
+      diffs = np.empty(n_perm)
+      for i in range(n_perm):
+          perm = rng.permutation(pooled)
+          diffs[i] = perm[:na].mean() - perm[na:].mean()
+      p = (np.sum(np.abs(diffs) >= abs(obs)) + 1) / (n_perm + 1)
+      return float(obs), float(p)
+tests:
+- name: Observed difference
+  code: |
+    obs, p = perm_test(grp_a, grp_b, n_perm=200)
+    assert close(obs, grp_a.mean() - grp_b.mean())
+- name: Matches the reference p-value
+  code: |
+    assert close(perm_test(grp_a, grp_b, 1000, 1), _ref(grp_a, grp_b, 1000, 1))
+- name: No difference gives a large p-value
+  hidden: true
+  code: |
+    x = np.random.default_rng(9).normal(size=60)
+    obs, p = perm_test(x[:30], x[30:], 2000, 4)
+    assert p > 0.05 and close(perm_test(x[:30], x[30:], 2000, 4), _ref(x[:30], x[30:], 2000, 4))
+- name: p-value is never zero
+  hidden: true
+  code: |
+    obs, p = perm_test([100.0, 101, 102], [0.0, 1, 2], 300, 0)
+    assert p >= 1 / 301
+hints:
+- Under the null the labels are exchangeable, so shuffling them gives draws from the null distribution of the difference.
+- The +1 in numerator and denominator counts the observed arrangement itself and avoids p = 0.
+explanation: |
+  A permutation test makes no distributional assumption: under the null hypothesis of no difference, any assignment of the pooled values to groups was equally likely. The p-value is the share of shuffled differences at least as extreme as the observed one.
+
+  Adding one to both counts gives a valid p-value that is never exactly zero, since the observed labelling is one of the permutations. For large samples, a vectorised version or a t-test will be faster; permutation tests shine on small samples and odd statistics.

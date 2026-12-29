@@ -1,0 +1,75 @@
+id: py-b1-latest-record-per-customer
+type: python
+track: B
+gate: B1
+difficulty: 3
+minutes: 10
+tags:
+- pandas
+- deduplication
+- sorting
+title: Keep the latest record per customer
+prompt: |
+  A CRM export has several rows per customer: `customer_id`, `updated_at` (ISO timestamp strings), `email`, `segment`. Some rows have a missing `segment`.
+
+  Write `latest_profiles(df)` returning one row per customer, taken from the row with the **latest** `updated_at`, with two rules:
+
+  * if several rows tie on the latest `updated_at`, keep the one that appears **last** in the input;
+  * if the latest row's `segment` is missing, use the most recent non-missing `segment` for that customer (or leave it missing if there is none).
+
+  Return columns `customer_id`, `updated_at`, `email`, `segment` sorted by `customer_id`, with a fresh index.
+kind: function
+packages:
+- pandas
+starter: |
+  import pandas as pd
+
+  def latest_profiles(df):
+      pass
+setup: |
+  import numpy as np
+  import pandas as pd
+  crm = pd.DataFrame({
+      "customer_id": [1, 1, 2, 2, 2, 3],
+      "updated_at": ["2025-01-01T10:00", "2025-02-01T09:00", "2025-01-05T00:00", "2025-03-01T00:00", "2025-03-01T00:00", "2025-01-01T00:00"],
+      "email": ["a@x.io", "a2@x.io", "b@x.io", "b2@x.io", "b3@x.io", "c@x.io"],
+      "segment": ["gold", np.nan, "silver", "bronze", np.nan, np.nan],
+  })
+solution: |
+  import pandas as pd
+
+  def latest_profiles(df):
+      d = df.copy()
+      d["_ts"] = pd.to_datetime(d["updated_at"])
+      d["_pos"] = range(len(d))
+      d = d.sort_values(["customer_id", "_ts", "_pos"])
+      d["segment"] = d.groupby("customer_id")["segment"].ffill()
+      out = d.groupby("customer_id").tail(1)
+      return out[["customer_id", "updated_at", "email", "segment"]].sort_values("customer_id").reset_index(drop=True)
+tests:
+- name: One row per customer with the latest email
+  code: |
+    out = latest_profiles(crm)
+    assert out["customer_id"].tolist() == [1, 2, 3]
+    assert out["email"].tolist() == ["a2@x.io", "b3@x.io", "c@x.io"], out["email"].tolist()
+- name: Segment falls back to the last known value
+  code: |
+    out = latest_profiles(crm).set_index("customer_id")
+    assert out.loc[1, "segment"] == "gold"
+- name: Ties keep the later input row, then backfill segment
+  hidden: true
+  code: |
+    out = latest_profiles(crm).set_index("customer_id")
+    assert out.loc[2, "email"] == "b3@x.io" and out.loc[2, "segment"] == "bronze"
+- name: Customers with no segment stay missing
+  hidden: true
+  code: |
+    out = latest_profiles(crm).set_index("customer_id")
+    assert pd.isna(out.loc[3, "segment"])
+hints:
+- Sort by customer, timestamp and original position, so the last row of each group is the one you want.
+- '`groupby(...).ffill()` carries the last known segment forward within each customer.'
+explanation: |
+  A stable ordering key (`_pos`, the original row number) turns the tie rule into a plain sort. Forward-filling within each customer before taking the last row implements "most recent non-missing value". `groupby(...).tail(1)` then keeps the latest row per customer.
+
+  Comparing ISO strings would also sort correctly here, but parsing timestamps protects against mixed formats.

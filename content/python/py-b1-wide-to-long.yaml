@@ -1,0 +1,63 @@
+id: py-b1-wide-to-long
+type: python
+track: B
+gate: B1
+difficulty: 2
+minutes: 8
+tags:
+- pandas
+- melt
+- reshape
+title: Reshape a channel report to long format
+prompt: |
+  A media agency sends a weekly report in wide format: one row per week with columns `week`, `search_spend`, `social_spend`, `tv_spend` and so on (any number of `*_spend` columns, plus possibly other columns that should be ignored).
+
+  Write `to_long(df)` returning a long DataFrame with columns `week`, `channel`, `spend`, where `channel` is the column name without the `_spend` suffix. Sort by `week`, then `channel`, and reset the index.
+kind: function
+packages:
+- pandas
+starter: |
+  import pandas as pd
+
+  def to_long(df):
+      pass
+setup: |
+  import pandas as pd
+  wide = pd.DataFrame({
+      "week": ["2025-01-06", "2025-01-13"],
+      "tv_spend": [100.0, 0.0],
+      "search_spend": [40.0, 55.0],
+      "notes": ["launch", ""],
+  })
+solution: |
+  import pandas as pd
+
+  def to_long(df):
+      spend_cols = [c for c in df.columns if c.endswith("_spend")]
+      out = df.melt(id_vars="week", value_vars=spend_cols, var_name="channel", value_name="spend")
+      out["channel"] = out["channel"].str.removesuffix("_spend")
+      return out.sort_values(["week", "channel"]).reset_index(drop=True)
+tests:
+- name: Columns and length
+  code: |
+    out = to_long(wide)
+    assert list(out.columns) == ["week", "channel", "spend"], list(out.columns)
+    assert len(out) == 4
+- name: Channel names and order
+  code: |
+    out = to_long(wide)
+    assert out["channel"].tolist() == ["search", "tv", "search", "tv"], out["channel"].tolist()
+- name: Other columns are ignored
+  hidden: true
+  code: |
+    assert "notes" not in to_long(wide)["channel"].tolist()
+- name: Works with any number of spend columns
+  hidden: true
+  code: |
+    d = pd.DataFrame({"week": ["w1"], "a_spend": [1.0], "b_spend": [2.0], "c_spend": [3.0]})
+    assert to_long(d)["spend"].tolist() == [1.0, 2.0, 3.0]
+hints:
+- '`df.melt(id_vars=..., value_vars=..., var_name=..., value_name=...)`.'
+- '`str.removesuffix(''_spend'')` strips the suffix only at the end.'
+explanation: |
+  Long ("tidy") data has one observation per row, which is what group-bys, joins and plotting libraries expect. `melt` converts wide to long; select `value_vars` explicitly so unrelated columns are not melted in. `pivot` and `pivot_table` go the other way.

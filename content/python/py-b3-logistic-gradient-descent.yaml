@@ -1,0 +1,101 @@
+id: py-b3-logistic-gradient-descent
+type: python
+track: B
+gate: B3
+difficulty: 4
+minutes: 20
+tags:
+- logistic-regression
+- gradient-descent
+- numpy
+- from-scratch
+title: Logistic regression with gradient descent
+prompt: |
+  Implement logistic regression from scratch with batch gradient descent in NumPy.
+
+  Write `fit_logistic(X, y, lr=0.1, n_iter=3000)` where `X` is an `(n, d)` array of features and `y` an array of 0/1 labels. Follow these steps exactly:
+
+  1. Add an intercept column of ones as the **first** column, giving `(n, d+1)`.
+  2. Start with all weights at zero.
+  3. Repeat `n_iter` times: `p = sigmoid(Xb @ w)`, `grad = Xb.T @ (p - y) / n`, `w = w - lr * grad`.
+  4. Return `w` as a 1-D NumPy array (intercept first).
+
+  Also write `predict_proba(X, w)` returning the predicted probabilities for new rows (adding the intercept column yourself).
+
+  Use a numerically safe sigmoid for large negative inputs, for example `0.5 * (1 + np.tanh(z / 2))`.
+kind: function
+packages:
+- numpy
+starter: |
+  import numpy as np
+
+  def sigmoid(z):
+      return 0.5 * (1 + np.tanh(z / 2))
+
+  def fit_logistic(X, y, lr=0.1, n_iter=3000):
+      pass
+
+  def predict_proba(X, w):
+      pass
+setup: |
+  import numpy as np
+  _rng = np.random.default_rng(3)
+  X_demo = _rng.normal(size=(500, 2))
+  _true = np.array([-0.5, 1.5, -2.0])
+  _p = 1 / (1 + np.exp(-(_true[0] + X_demo @ _true[1:])))
+  y_demo = (_rng.random(500) < _p).astype(float)
+
+  def _ref_fit(X, y, lr=0.1, n_iter=3000):
+      Xb = np.column_stack([np.ones(len(X)), X])
+      w = np.zeros(Xb.shape[1])
+      for _ in range(n_iter):
+          p = 0.5 * (1 + np.tanh((Xb @ w) / 2))
+          w -= lr * Xb.T @ (p - y) / len(y)
+      return w
+solution: |
+  import numpy as np
+
+  def sigmoid(z):
+      return 0.5 * (1 + np.tanh(z / 2))
+
+  def fit_logistic(X, y, lr=0.1, n_iter=3000):
+      X = np.asarray(X, dtype=float)
+      y = np.asarray(y, dtype=float)
+      Xb = np.column_stack([np.ones(len(X)), X])
+      w = np.zeros(Xb.shape[1])
+      for _ in range(n_iter):
+          p = sigmoid(Xb @ w)
+          w -= lr * Xb.T @ (p - y) / len(y)
+      return w
+
+  def predict_proba(X, w):
+      X = np.asarray(X, dtype=float)
+      return sigmoid(np.column_stack([np.ones(len(X)), X]) @ w)
+tests:
+- name: Shape and intercept first
+  code: |
+    w = fit_logistic(X_demo, y_demo, n_iter=10)
+    assert w.shape == (3,), w.shape
+- name: Matches the reference update rule
+  code: |
+    w = fit_logistic(X_demo, y_demo, lr=0.1, n_iter=200)
+    assert close(list(w), list(_ref_fit(X_demo, y_demo, 0.1, 200)), 1e-8), w
+- name: Recovers the planted coefficients approximately
+  hidden: true
+  code: |
+    w = fit_logistic(X_demo, y_demo)
+    assert abs(w[1] - 1.5) < 0.35 and abs(w[2] + 2.0) < 0.35, w
+- name: predict_proba is consistent
+  hidden: true
+  code: |
+    w = fit_logistic(X_demo, y_demo, n_iter=500)
+    p = predict_proba(X_demo[:5], w)
+    assert p.shape == (5,) and np.all((p > 0) & (p < 1))
+    assert close(list(p), list(0.5 * (1 + np.tanh((np.column_stack([np.ones(5), X_demo[:5]]) @ w) / 2))), 1e-9)
+hints:
+- '`np.column_stack([np.ones(n), X])` adds the intercept column.'
+- The gradient of the average log loss is `Xb.T @ (p - y) / n`.
+explanation: |
+  Logistic regression minimises the average log loss. Its gradient has the same elegant form as linear regression's, `Xᵀ(p − y)/n`, because the sigmoid's derivative cancels with the log in the loss. Batch gradient descent repeats `w ← w − lr·grad`.
+
+  Interview follow-ups: standardise features for faster convergence, add an L2 term (`+ λw`, usually excluding the intercept) for regularisation, and use a convergence tolerance on the gradient norm instead of a fixed iteration count. `tanh`-based sigmoid avoids overflow in `exp(-z)` for large |z|.

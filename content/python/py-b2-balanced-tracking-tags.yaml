@@ -1,0 +1,56 @@
+id: py-b2-balanced-tracking-tags
+type: python
+track: B
+gate: B2
+difficulty: 3
+minutes: 12
+tags:
+- stack
+- validation
+title: Validate nested tracking blocks
+prompt: |
+  A tag manager logs nested blocks as tokens such as `"<page"`, `"page>"`, `"<form"`, `"form>"`. A log is **valid** when every opening token `<name` is closed by `name>` in the correct nesting order and nothing is left open.
+
+  Write `first_error(tokens)` that returns:
+
+  * `-1` if the log is valid,
+  * otherwise the **index** of the first token where the log becomes invalid: a closing token that does not match the most recent open block (or has no open block). If all tokens are processed and blocks remain open, return `len(tokens)`.
+kind: function
+starter: |
+  def first_error(tokens):
+      pass
+solution: |
+  def first_error(tokens):
+      stack = []
+      for i, tok in enumerate(tokens):
+          if tok.startswith("<"):
+              stack.append(tok[1:])
+          else:
+              name = tok[:-1]
+              if not stack or stack[-1] != name:
+                  return i
+              stack.pop()
+      return -1 if not stack else len(tokens)
+tests:
+- name: Valid nesting
+  code: |
+    assert first_error(["<page", "<form", "form>", "page>"]) == -1
+- name: Crossed blocks
+  code: |
+    assert first_error(["<page", "<form", "page>", "form>"]) == 2
+- name: Close without open
+  hidden: true
+  code: |
+    assert first_error(["form>"]) == 0
+- name: Left open
+  hidden: true
+  code: |
+    assert first_error(["<page", "<modal", "modal>"]) == 3
+- name: Empty log is valid
+  hidden: true
+  code: |
+    assert first_error([]) == -1
+hints:
+- Push the name of each opening block; on a closing token, the top of the stack must have the same name.
+explanation: |
+  Nested structure means "last opened, first closed", which is exactly a stack. Each token is pushed or popped once, so the check is O(n). The end-of-input case (unclosed blocks) is separate from a mismatched close, which is why it returns `len(tokens)`.

@@ -1,0 +1,66 @@
+id: py-b3-cuped-adjustment
+type: python
+track: B
+gate: B3
+difficulty: 3
+minutes: 15
+tags:
+- cuped
+- variance-reduction
+- experiments
+title: CUPED variance reduction
+prompt: |
+  Implement CUPED. Given the experiment metric `y` and a pre-period covariate `x` for the same users (NumPy arrays), write `cuped(y, x)` that returns `(y_adj, theta)` where
+
+  * `theta = cov(x, y) / var(x)`, both computed with `ddof=1`,
+  * `y_adj = y - theta * (x - mean(x))`.
+
+  Compute `theta` on **all users pooled** (both arms), as is standard.
+kind: function
+packages:
+- numpy
+starter: |
+  import numpy as np
+
+  def cuped(y, x):
+      pass
+setup: |
+  import numpy as np
+  _r = np.random.default_rng(21)
+  pre = _r.gamma(2.0, 10.0, 4000)
+  post = 0.7 * pre + _r.normal(0, 6, 4000)
+solution: |
+  import numpy as np
+
+  def cuped(y, x):
+      y = np.asarray(y, dtype=float)
+      x = np.asarray(x, dtype=float)
+      theta = np.cov(x, y, ddof=1)[0, 1] / np.var(x, ddof=1)
+      return y - theta * (x - x.mean()), float(theta)
+tests:
+- name: Theta matches the regression slope
+  code: |
+    _, theta = cuped(post, pre)
+    assert close(theta, np.polyfit(pre, post, 1)[0], 1e-9), theta
+- name: Mean is preserved
+  code: |
+    y_adj, _ = cuped(post, pre)
+    assert close(y_adj.mean(), post.mean(), 1e-9)
+- name: Variance falls by about the squared correlation
+  hidden: true
+  code: |
+    y_adj, _ = cuped(post, pre)
+    rho = np.corrcoef(pre, post)[0, 1]
+    assert close(y_adj.var(ddof=1), post.var(ddof=1) * (1 - rho**2), 1e-6)
+- name: Uncorrelated covariate changes almost nothing
+  hidden: true
+  code: |
+    z = np.random.default_rng(2).normal(size=4000)
+    y_adj, theta = cuped(post, z)
+    assert abs(theta) < 1 and abs(y_adj.var() / post.var() - 1) < 0.01
+hints:
+- '`np.cov(x, y, ddof=1)[0, 1]` is the sample covariance.'
+explanation: |
+  CUPED subtracts the part of the metric that the pre-period covariate predicts. θ is the OLS slope of y on x, so the adjusted metric's variance is Var(y)(1 − ρ²). Centring x keeps the mean unchanged, so the treatment-effect estimate (difference in adjusted means) stays unbiased as long as x is measured before assignment.
+
+  With a pre-period correlation of 0.7, variance drops by about half, which is like doubling the sample size for free.

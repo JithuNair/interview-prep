@@ -1,0 +1,70 @@
+id: py-b1-clean-utm-sources
+type: python
+track: B
+gate: B1
+difficulty: 2
+minutes: 10
+tags:
+- pandas
+- string-cleaning
+- mapping
+title: Clean messy UTM sources
+prompt: |
+  The `utm_source` column in a sessions export is messy: inconsistent case, stray whitespace, and several spellings of the same source.
+
+  Write `clean_sources(s)` that takes a pandas Series of strings (possibly with NaN) and returns a Series of cleaned labels:
+
+  1. strip whitespace and lowercase;
+  2. map `"fb"`, `"facebook"`, `"facebook.com"` and `"meta"` to `"meta"`; map `"google"`, `"google.com"` and `"adwords"` to `"google"`;
+  3. map NaN or empty strings to `"(none)"`;
+  4. leave anything else as its cleaned (stripped, lowercased) value.
+
+  Keep the original index.
+kind: function
+packages:
+- pandas
+starter: |
+  import pandas as pd
+
+  def clean_sources(s):
+      pass
+setup: |
+  import numpy as np
+  import pandas as pd
+  raw = pd.Series([" Facebook", "fb", "GOOGLE.com ", np.nan, "", "Newsletter", "meta", "AdWords"], index=list("abcdefgh"))
+solution: |
+  import pandas as pd
+
+  ALIASES = {
+      "fb": "meta", "facebook": "meta", "facebook.com": "meta", "meta": "meta",
+      "google": "google", "google.com": "google", "adwords": "google",
+  }
+
+  def clean_sources(s):
+      cleaned = s.fillna("").astype(str).str.strip().str.lower()
+      out = cleaned.map(lambda x: ALIASES.get(x, x))
+      return out.where(out != "", "(none)")
+tests:
+- name: Aliases are merged
+  code: |
+    out = clean_sources(raw)
+    assert out["a"] == "meta" and out["b"] == "meta" and out["c"] == "google", out.tolist()
+- name: Missing and empty values
+  code: |
+    out = clean_sources(raw)
+    assert out["d"] == "(none)" and out["e"] == "(none)", out.tolist()
+- name: Other values are only normalised
+  hidden: true
+  code: |
+    out = clean_sources(raw)
+    assert out["f"] == "newsletter" and out["h"] == "google"
+- name: Index is kept
+  hidden: true
+  code: |
+    assert list(clean_sources(raw).index) == list("abcdefgh")
+hints:
+- Normalise first (`str.strip().str.lower()`), then map aliases with a dictionary.
+explanation: |
+  Normalise, then map. Doing it in that order keeps the alias table short. `fillna("")` before the string methods avoids NaN propagating through `.str` calls, and a final `where` sends empty strings to an explicit `(none)` bucket.
+
+  In real pipelines, keep the alias table in version control and report unmapped values so new spellings are caught.

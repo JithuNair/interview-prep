@@ -1,0 +1,65 @@
+id: py-b2-referral-distance
+type: python
+track: B
+gate: B2
+difficulty: 3
+minutes: 15
+tags:
+- bfs
+- graphs
+title: Degrees of referral separation
+prompt: |
+  Referral links form an **undirected** graph: `pairs` is a list of `(a, b)` user ids meaning a referred b or b referred a. A campaign wants to know how far each user is from a seed set of ambassadors.
+
+  Write `referral_distance(pairs, seeds)` returning a dict mapping every user that appears in `pairs` or `seeds` to the minimum number of referral links between it and **any** seed (seeds are at distance 0). Users not connected to any seed get `-1`.
+kind: function
+starter: |
+  from collections import deque
+
+  def referral_distance(pairs, seeds):
+      pass
+solution: |
+  from collections import defaultdict, deque
+
+  def referral_distance(pairs, seeds):
+      graph = defaultdict(set)
+      nodes = set(seeds)
+      for a, b in pairs:
+          graph[a].add(b)
+          graph[b].add(a)
+          nodes.update((a, b))
+      dist = {n: -1 for n in nodes}
+      q = deque()
+      for s in seeds:
+          dist[s] = 0
+          q.append(s)
+      while q:
+          u = q.popleft()
+          for v in graph[u]:
+              if dist[v] == -1:
+                  dist[v] = dist[u] + 1
+                  q.append(v)
+      return dist
+tests:
+- name: Chain from one seed
+  code: |
+    d = referral_distance([(1, 2), (2, 3), (3, 4)], [1])
+    assert d == {1: 0, 2: 1, 3: 2, 4: 3}, d
+- name: Several seeds
+  code: |
+    d = referral_distance([(1, 2), (2, 3), (3, 4), (4, 5)], [1, 5])
+    assert d[3] == 2 and d[4] == 1, d
+- name: Disconnected users get -1
+  hidden: true
+  code: |
+    d = referral_distance([(1, 2), (7, 8)], [1])
+    assert d[7] == -1 and d[8] == -1 and d[2] == 1
+- name: Cycles and a seed with no links
+  hidden: true
+  code: |
+    d = referral_distance([(1, 2), (2, 3), (3, 1)], [3, 9])
+    assert d == {1: 1, 2: 1, 3: 0, 9: 0}, d
+hints:
+- Start a breadth-first search from all seeds at once (multi-source BFS).
+explanation: |
+  BFS explores nodes in order of distance, so the first time a node is reached is via a shortest path (in an unweighted graph). Putting all seeds in the queue at distance 0 computes the distance to the nearest seed in one pass, O(V + E). Depth-first search would not give shortest distances without extra work.

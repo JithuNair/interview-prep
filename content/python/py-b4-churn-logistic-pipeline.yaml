@@ -1,0 +1,80 @@
+id: py-b4-churn-logistic-pipeline
+type: python
+track: B
+gate: B4
+difficulty: 3
+minutes: 20
+tags:
+- scikit-learn
+- pipeline
+- logistic-regression
+- leakage
+- exact-output
+title: Churn model with a leak-free pipeline
+prompt: |
+  `data/churn.csv` has one row per subscriber: `customer_id`, `tenure_months`, `orders_90d` (about 4% missing), `support_tickets`, `plan` (`basic`, `plus`, `pro`), `on_discount`, `cancel_reason_code` and the target `churned` (0/1).
+
+  Build a churn model that would be safe to deploy:
+
+  1. Drop `customer_id`, and drop `cancel_reason_code` because it is only filled in **after** a customer churns.
+  2. Split with `train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)`.
+  3. Build a scikit-learn `Pipeline`: a `ColumnTransformer` that applies `SimpleImputer(strategy="median")` then `StandardScaler()` to `tenure_months`, `orders_90d`, `support_tickets`, `on_discount`, and `OneHotEncoder(drop="first")` to `plan`; then `LogisticRegression(max_iter=1000)`.
+  4. Fit on the training set and evaluate on the test set, classifying with a 0.5 threshold.
+
+  Print exactly:
+
+  ```
+  train_rows: <int>
+  test_rows: <int>
+  accuracy: <3 decimals>
+  roc_auc: <3 decimals>
+  ```
+kind: stdout
+packages:
+- pandas
+- scikit-learn
+files:
+- data/churn.csv
+starter: |
+  import pandas as pd
+  from sklearn.model_selection import train_test_split
+
+  df = pd.read_csv("data/churn.csv")
+solution: |
+  import pandas as pd
+  from sklearn.compose import ColumnTransformer
+  from sklearn.impute import SimpleImputer
+  from sklearn.linear_model import LogisticRegression
+  from sklearn.metrics import accuracy_score, roc_auc_score
+  from sklearn.model_selection import train_test_split
+  from sklearn.pipeline import Pipeline, make_pipeline
+  from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+  df = pd.read_csv("data/churn.csv")
+  y = df["churned"]
+  X = df.drop(columns=["customer_id", "cancel_reason_code", "churned"])
+  num = ["tenure_months", "orders_90d", "support_tickets", "on_discount"]
+  cat = ["plan"]
+  X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
+  pre = ColumnTransformer([
+      ("num", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), num),
+      ("cat", OneHotEncoder(drop="first"), cat),
+  ])
+  model = Pipeline([("pre", pre), ("clf", LogisticRegression(max_iter=1000))]).fit(X_train, y_train)
+  proba = model.predict_proba(X_test)[:, 1]
+  print(f"train_rows: {len(X_train)}")
+  print(f"test_rows: {len(X_test)}")
+  print(f"accuracy: {accuracy_score(y_test, (proba >= 0.5).astype(int)):.3f}")
+  print(f"roc_auc: {roc_auc_score(y_test, proba):.3f}")
+expected_stdout: |
+  train_rows: 2250
+  test_rows: 750
+  accuracy: 0.827
+  roc_auc: 0.790
+hints:
+- Put the imputer and scaler inside the pipeline so they are fitted on training rows only.
+- '`roc_auc_score` needs the predicted probability of class 1: `model.predict_proba(X_test)[:, 1]`.'
+explanation: |
+  The modelling is routine; the point is hygiene. The cancellation reason is target leakage, and fitting the imputer or scaler on all rows before splitting leaks test-set information. Wrapping preprocessing in a `Pipeline` with a `ColumnTransformer` makes the leak-free version the easy version, and the same object can be cross-validated or deployed.
+
+  Stratifying the split keeps the churn rate equal in train and test, which matters when the positive class is a minority. An AUC near 0.79 is realistic for behavioural churn features; accuracy alone would hide how the model ranks risk.

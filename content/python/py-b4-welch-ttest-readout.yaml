@@ -1,0 +1,64 @@
+id: py-b4-welch-ttest-readout
+type: python
+track: B
+gate: B4
+difficulty: 2
+minutes: 12
+tags:
+- scipy
+- t-test
+- welch
+- ab-testing
+- exact-output
+title: Welch t-test on spend per user
+prompt: |
+  `data/conversions.csv` has one row per user in an A/B test: `user_id`, `variant` (`control` or `treatment`), `pre_spend`, `post_spend`, `converted`.
+
+  Compare mean `post_spend` between the arms with Welch's t-test (`scipy.stats.ttest_ind(treatment, control, equal_var=False)`), passing **treatment first**.
+
+  Print exactly:
+
+  ```
+  control_mean: <3 decimals>
+  treatment_mean: <3 decimals>
+  difference: <treatment minus control, 3 decimals>
+  t_stat: <3 decimals>
+  p_value: <4 decimals>
+  ```
+kind: stdout
+packages:
+- pandas
+- scipy
+files:
+- data/conversions.csv
+starter: |
+  import pandas as pd
+  from scipy import stats
+
+  df = pd.read_csv("data/conversions.csv")
+solution: |
+  import pandas as pd
+  from scipy import stats
+
+  df = pd.read_csv("data/conversions.csv")
+  t = df.loc[df["variant"] == "treatment", "post_spend"]
+  c = df.loc[df["variant"] == "control", "post_spend"]
+  res = stats.ttest_ind(t, c, equal_var=False)
+  print(f"control_mean: {c.mean():.3f}")
+  print(f"treatment_mean: {t.mean():.3f}")
+  print(f"difference: {t.mean() - c.mean():.3f}")
+  print(f"t_stat: {res.statistic:.3f}")
+  print(f"p_value: {res.pvalue:.4f}")
+expected_stdout: |
+  control_mean: 26.179
+  treatment_mean: 27.608
+  difference: 1.429
+  t_stat: 3.721
+  p_value: 0.0002
+hints:
+- Argument order sets the sign of the t statistic.
+- '`equal_var=False` gives Welch''s test, which does not assume equal variances.'
+explanation: |
+  Welch's t-test is the sensible default for comparing means between arms: it is nearly as powerful as Student's t when variances are equal and much safer when they are not. With thousands of users per arm the t and z tests agree.
+
+  Reading it: treatment users spend about 1.4 more on average and the difference is unlikely to be noise. The next exercise shows how the pre-period covariate makes the estimate considerably more precise.

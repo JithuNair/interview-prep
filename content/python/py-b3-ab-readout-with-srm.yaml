@@ -1,0 +1,98 @@
+id: py-b3-ab-readout-with-srm
+type: python
+track: B
+gate: B3
+difficulty: 4
+minutes: 20
+tags:
+- ab-testing
+- srm
+- z-test
+- confidence-interval
+- scipy
+title: A/B readout function with an SRM guard
+prompt: |
+  Write `ab_readout(n_c, x_c, n_t, x_t, expected_treatment_share=0.5)` for a conversion test, where `n` are users and `x` converters in control (`_c`) and treatment (`_t`). Return a dict with these keys:
+
+  * `srm_p`: p-value of a chi-square goodness-of-fit test of `[n_c, n_t]` against the expected split (use `scipy.stats.chisquare`);
+  * `srm`: `True` if `srm_p < 0.001`;
+  * `p_c`, `p_t`: conversion rates;
+  * `abs_lift`: `p_t - p_c`; `rel_lift`: `p_t / p_c - 1`;
+  * `ci_low`, `ci_high`: 95% CI for `abs_lift` with the **unpooled** SE `sqrt(p_c(1-p_c)/n_c + p_t(1-p_t)/n_t)` and z = `scipy.stats.norm.ppf(0.975)`;
+  * `p_value`: two-sided p-value of the **pooled** two-proportion z-test;
+  * `decision`: `"invalid: SRM"` if `srm` is true; otherwise `"significant"` if `p_value < 0.05`, else `"not significant"`.
+
+  All numbers should be Python floats.
+kind: function
+packages:
+- numpy
+- scipy
+starter: |
+  import numpy as np
+  from scipy import stats
+
+  def ab_readout(n_c, x_c, n_t, x_t, expected_treatment_share=0.5):
+      pass
+setup: |
+  import math
+solution: |
+  import numpy as np
+  from scipy import stats
+
+  def ab_readout(n_c, x_c, n_t, x_t, expected_treatment_share=0.5):
+      n = n_c + n_t
+      expected = [n * (1 - expected_treatment_share), n * expected_treatment_share]
+      srm_p = float(stats.chisquare([n_c, n_t], f_exp=expected).pvalue)
+      p_c, p_t = x_c / n_c, x_t / n_t
+      diff = p_t - p_c
+      se = np.sqrt(p_c * (1 - p_c) / n_c + p_t * (1 - p_t) / n_t)
+      z975 = stats.norm.ppf(0.975)
+      pooled = (x_c + x_t) / n
+      se0 = np.sqrt(pooled * (1 - pooled) * (1 / n_c + 1 / n_t))
+      p_value = float(2 * stats.norm.sf(abs(diff) / se0))
+      srm = srm_p < 0.001
+      decision = "invalid: SRM" if srm else ("significant" if p_value < 0.05 else "not significant")
+      return {
+          "srm_p": srm_p, "srm": bool(srm),
+          "p_c": float(p_c), "p_t": float(p_t),
+          "abs_lift": float(diff), "rel_lift": float(p_t / p_c - 1),
+          "ci_low": float(diff - z975 * se), "ci_high": float(diff + z975 * se),
+          "p_value": p_value, "decision": decision,
+      }
+tests:
+- name: Rates and lifts
+  code: |
+    r = ab_readout(10000, 1000, 10000, 1100)
+    assert close(r["p_c"], 0.10) and close(r["p_t"], 0.11)
+    assert close(r["abs_lift"], 0.01) and close(r["rel_lift"], 0.10)
+- name: Interval and decision
+  code: |
+    r = ab_readout(10000, 1000, 10000, 1100)
+    se = math.sqrt(0.1 * 0.9 / 10000 + 0.11 * 0.89 / 10000)
+    assert close(r["ci_low"], 0.01 - 1.959963984540054 * se, 1e-6)
+    assert r["decision"] == "significant", r
+- name: Pooled z-test p-value
+  hidden: true
+  code: |
+    r = ab_readout(5000, 400, 5000, 430)
+    pooled = 830 / 10000
+    z = 0.006 / math.sqrt(pooled * (1 - pooled) * (2 / 5000))
+    assert close(r["p_value"], math.erfc(z / math.sqrt(2)), 1e-6), r["p_value"]
+    assert r["decision"] == "not significant"
+- name: SRM overrides everything
+  hidden: true
+  code: |
+    r = ab_readout(10000, 1000, 10600, 1300)
+    assert r["srm"] is True and r["decision"] == "invalid: SRM" and r["srm_p"] < 0.001
+- name: Custom expected split
+  hidden: true
+  code: |
+    r = ab_readout(9000, 900, 1000, 100, expected_treatment_share=0.1)
+    assert r["srm"] is False and close(r["srm_p"], 1.0)
+hints:
+- '`stats.chisquare(observed, f_exp=expected)` returns an object with `.pvalue`.'
+- The pooled rate `(x_c + x_t) / (n_c + n_t)` is used for the test's standard error, the unpooled one for the interval.
+explanation: |
+  Good readout code checks validity **before** reporting effects. The SRM test compares observed allocation with the configured split; a tiny p-value (the strict 0.001 threshold is common because the test runs on every experiment) means the comparison itself is broken.
+
+  The z-test uses the pooled rate because, under the null, both arms share one conversion rate. The confidence interval describes the plausible size of the difference, where no common rate is assumed, so it uses the unpooled standard error. Mixing the two up is a classic interview probe.

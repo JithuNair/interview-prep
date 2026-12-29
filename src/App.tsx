@@ -14,6 +14,7 @@ const CaseList = lazy(() => import('./features/case-room/CaseList'));
 const CasePage = lazy(() => import('./features/case-room/CasePage'));
 const ProgressPage = lazy(() => import('./features/quest-board/ProgressPage'));
 const BrowsePage = lazy(() => import('./features/practice/BrowsePage'));
+const SelfTest = lazy(() => import('./features/selftest/SelfTest'));
 
 const NAV = [
   { to: '/', label: 'Quest Board', end: true },
@@ -101,6 +102,7 @@ export default function App() {
             <Route path="/cases" element={<CaseList />} />
             <Route path="/cases/:id" element={<CasePage />} />
             <Route path="/progress" element={<ProgressPage />} />
+            <Route path="/selftest" element={<SelfTest />} />
             <Route path="*" element={<p>Page not found.</p>} />
           </Routes>
         </Suspense>

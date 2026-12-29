@@ -1,0 +1,71 @@
+id: py-b4-ridge-alpha-cv
+type: python
+track: B
+gate: B4
+difficulty: 2
+minutes: 15
+tags:
+- scikit-learn
+- ridge
+- cross-validation
+- rmse
+- exact-output
+title: Ridge regularisation strength by CV
+prompt: |
+  Using `data/ad_sales.csv`, compare ridge regression penalties for predicting `sales` from `search`, `social`, `tv` and `promo`.
+
+  For each `alpha` in `[0.1, 1.0, 10.0, 100.0, 1000.0]`, compute the mean cross-validated RMSE with `cross_val_score(Ridge(alpha=alpha), X, y, cv=KFold(n_splits=5, shuffle=True, random_state=1), scoring="neg_root_mean_squared_error")` (remember the sign). Then report the alpha with the lowest RMSE.
+
+  Print exactly (alpha with the `:g` format, RMSE with 2 decimals):
+
+  ```
+  alpha 0.1: rmse <value>
+  alpha 1: rmse <value>
+  alpha 10: rmse <value>
+  alpha 100: rmse <value>
+  alpha 1000: rmse <value>
+  best_alpha: <value>
+  ```
+kind: stdout
+packages:
+- pandas
+- scikit-learn
+files:
+- data/ad_sales.csv
+starter: |
+  import pandas as pd
+  from sklearn.linear_model import Ridge
+  from sklearn.model_selection import KFold, cross_val_score
+
+  df = pd.read_csv("data/ad_sales.csv")
+solution: |
+  import numpy as np
+  import pandas as pd
+  from sklearn.linear_model import Ridge
+  from sklearn.model_selection import KFold, cross_val_score
+
+  df = pd.read_csv("data/ad_sales.csv")
+  X = df[["search", "social", "tv", "promo"]]
+  y = df["sales"]
+  cv = KFold(n_splits=5, shuffle=True, random_state=1)
+  results = {}
+  for alpha in [0.1, 1.0, 10.0, 100.0, 1000.0]:
+      scores = cross_val_score(Ridge(alpha=alpha), X, y, cv=cv, scoring="neg_root_mean_squared_error")
+      results[alpha] = -scores.mean()
+      print(f"alpha {alpha:g}: rmse {results[alpha]:.2f}")
+  best = min(results, key=results.get)
+  print(f"best_alpha: {best:g}")
+expected_stdout: |
+  alpha 0.1: rmse 25.06
+  alpha 1: rmse 25.05
+  alpha 10: rmse 26.09
+  alpha 100: rmse 31.86
+  alpha 1000: rmse 34.43
+  best_alpha: 1
+hints:
+- scikit-learn maximises scores, so RMSE comes back negated. Flip the sign before comparing.
+- '`f"{alpha:g}"` prints 1.0 as `1` and 0.1 as `0.1`.'
+explanation: |
+  With only four strong predictors and 104 rows, almost no shrinkage is best: the curve is flat for small alphas and worsens as heavy penalties bias the coefficients towards zero.
+
+  Things an interviewer might push on: the features are not standardised, so the penalty hits small-scale features (here `promo`, a 0/1 flag with a large coefficient) differently from spend columns; and for time series like weekly sales, shuffled K-fold can be optimistic, so forward-chaining splits are safer.

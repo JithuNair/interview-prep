@@ -1,0 +1,80 @@
+id: py-b1-weekly-spend-pivot
+type: python
+track: B
+gate: B1
+difficulty: 2
+minutes: 12
+tags:
+- pandas
+- pivot
+- resample
+- dates
+title: Weekly spend by channel, wide format
+prompt: |
+  `daily` is a DataFrame with columns `date` (strings like `"2025-03-03"`), `channel` and `spend`, one row per channel per day (some channel-days are missing).
+
+  Write `weekly_wide(daily)` returning a DataFrame with:
+
+  * one row per week, indexed by the week's **Monday** as a `pd.Timestamp`, named `week`,
+  * one column per channel, sorted alphabetically, holding that week's total spend,
+  * `0.0` where a channel had no spend in a week,
+  * rows sorted by week.
+kind: function
+packages:
+- pandas
+starter: |
+  import pandas as pd
+
+  def weekly_wide(daily):
+      pass
+setup: |
+  import pandas as pd
+  daily = pd.DataFrame({
+      "date": ["2025-03-03", "2025-03-04", "2025-03-09", "2025-03-10", "2025-03-11", "2025-03-12"],
+      "channel": ["search", "social", "search", "search", "display", "social"],
+      "spend": [10.0, 5.0, 2.0, 7.0, 3.0, 1.5],
+  })
+solution: |
+  import pandas as pd
+
+  def weekly_wide(daily):
+      df = daily.copy()
+      df["date"] = pd.to_datetime(df["date"])
+      df["week"] = df["date"] - pd.to_timedelta(df["date"].dt.weekday, unit="D")
+      out = df.pivot_table(index="week", columns="channel", values="spend", aggfunc="sum", fill_value=0.0)
+      out = out.sort_index().sort_index(axis=1).astype(float)
+      out.columns.name = None
+      out.index.name = "week"
+      return out
+tests:
+- name: Shape, index and columns
+  code: |
+    out = weekly_wide(daily)
+    assert list(out.columns) == ["display", "search", "social"], list(out.columns)
+    assert list(out.index) == [pd.Timestamp("2025-03-03"), pd.Timestamp("2025-03-10")], list(out.index)
+    assert out.index.name == "week"
+- name: Weekly totals
+  code: |
+    out = weekly_wide(daily)
+    assert close(out.loc["2025-03-03", "search"], 12.0)
+    assert close(out.loc["2025-03-10", "social"], 1.5)
+- name: Missing channel-weeks are zero
+  hidden: true
+  code: |
+    out = weekly_wide(daily)
+    assert out.loc["2025-03-03", "display"] == 0.0
+    assert not out.isna().any().any()
+- name: Sunday belongs to the week that started on Monday
+  hidden: true
+  code: |
+    d = pd.DataFrame({"date": ["2025-03-16", "2025-03-17"], "channel": ["a", "a"], "spend": [1.0, 2.0]})
+    out = weekly_wide(d)
+    assert list(out.index) == [pd.Timestamp("2025-03-10"), pd.Timestamp("2025-03-17")]
+    assert list(out["a"]) == [1.0, 2.0]
+hints:
+- Monday of a date's week is `date - weekday` days, where Monday has `weekday == 0`.
+- '`pivot_table(..., aggfunc=''sum'', fill_value=0)` sums and fills gaps in one step.'
+explanation: |
+  Two steps: map each date to its week start, then pivot. Subtracting `dt.weekday` days gives the Monday. `resample('W-MON')` is tempting but its default labels and closed sides catch people out (it labels weeks by their **end**), so the explicit arithmetic is clearer.
+
+  `pivot_table` handles duplicate (week, channel) pairs by summing, while `pivot` would raise on duplicates.

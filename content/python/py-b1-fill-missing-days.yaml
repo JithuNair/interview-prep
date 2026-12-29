@@ -1,0 +1,55 @@
+id: py-b1-fill-missing-days
+type: python
+track: B
+gate: B1
+difficulty: 2
+minutes: 10
+tags:
+- pandas
+- reindex
+- time-series
+title: Fill the missing days in a daily series
+prompt: |
+  `s` is a pandas Series of daily conversions indexed by `pd.Timestamp`, but days with zero conversions are simply missing.
+
+  Write `complete_days(s, start, end)` that returns a Series covering every day from `start` to `end` inclusive (strings like `"2025-01-01"`), with missing days filled with `0`, integer dtype, and the index named `date`. Days in `s` outside the range are dropped.
+kind: function
+packages:
+- pandas
+starter: |
+  import pandas as pd
+
+  def complete_days(s, start, end):
+      pass
+setup: |
+  import pandas as pd
+  s = pd.Series([5, 2, 7], index=pd.to_datetime(["2025-01-01", "2025-01-03", "2025-01-06"]))
+solution: |
+  import pandas as pd
+
+  def complete_days(s, start, end):
+      idx = pd.date_range(start, end, freq="D", name="date")
+      return s.reindex(idx, fill_value=0).astype("int64")
+tests:
+- name: Every day is present
+  code: |
+    out = complete_days(s, "2025-01-01", "2025-01-06")
+    assert len(out) == 6 and out.index.name == "date"
+    assert out.tolist() == [5, 0, 2, 0, 0, 7], out.tolist()
+- name: Integer dtype
+  code: |
+    assert str(complete_days(s, "2025-01-01", "2025-01-06").dtype) == "int64"
+- name: Range clips data outside it
+  hidden: true
+  code: |
+    out = complete_days(s, "2025-01-02", "2025-01-04")
+    assert out.tolist() == [0, 2, 0]
+- name: Range can extend past the data
+  hidden: true
+  code: |
+    out = complete_days(s, "2024-12-30", "2025-01-01")
+    assert out.tolist() == [0, 0, 5]
+hints:
+- Build the full calendar with `pd.date_range`, then `reindex` onto it.
+explanation: |
+  Missing rows for zero-activity days break moving averages, lags and seasonality models, which all assume a regular series. `reindex` onto a complete `date_range` fixes the grid; `fill_value=0` states what a missing day means. Filling with 0 is only right when absence means "none happened", not "not measured".

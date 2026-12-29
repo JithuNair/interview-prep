@@ -1,0 +1,50 @@
+id: py-b2-first-day-over-budget
+type: python
+track: B
+gate: B2
+difficulty: 3
+minutes: 12
+tags:
+- binary-search
+- prefix-sum
+title: First day the budget runs out
+prompt: |
+  `cumulative` is a list of cumulative spend by day (non-decreasing floats): `cumulative[d]` is total spend from day 0 through day d. For many different budgets, finance asks: "on which day does cumulative spend first **exceed** the budget?"
+
+  Write `first_day_over(cumulative, budget)` returning the smallest index `d` with `cumulative[d] > budget`, or `-1` if spend never exceeds it. It will be called many times on long lists, so use binary search (O(log n) per call). You may use the `bisect` module.
+kind: function
+starter: |
+  def first_day_over(cumulative, budget):
+      pass
+solution: |
+  from bisect import bisect_right
+
+  def first_day_over(cumulative, budget):
+      d = bisect_right(cumulative, budget)
+      return d if d < len(cumulative) else -1
+tests:
+- name: Basic
+  code: |
+    assert first_day_over([10, 25, 25, 40, 70], 25) == 3
+- name: Never exceeded
+  code: |
+    assert first_day_over([10, 20], 20) == -1
+- name: Exceeded on day 0
+  hidden: true
+  code: |
+    assert first_day_over([5.0, 6.0], 1.0) == 0
+- name: Many queries are fast
+  hidden: true
+  code: |
+    import time
+    cum = [i * 1.5 for i in range(1_000_000)]
+    t = time.time()
+    res = [first_day_over(cum, b) for b in range(0, 100000, 7)]
+    assert time.time() - t < 2
+    assert res[1] == 5
+hints:
+- 'You want the first element strictly greater than the budget: that is `bisect_right`.'
+explanation: |
+  On sorted data, "first element greater than x" is a binary search. `bisect_right` returns the insertion point after any elements equal to x, which is exactly the first index with a value greater than x. A linear scan per query would be O(n) and too slow for many queries on long lists.
+
+  Writing the loop by hand is also common in interviews: keep `lo, hi` with the invariant that the answer is in `[lo, hi]`, and be careful with `>` versus `>=`.

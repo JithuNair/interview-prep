@@ -1,0 +1,106 @@
+id: py-b3-adstock-hill-fit
+type: python
+track: B
+gate: B3
+difficulty: 5
+minutes: 25
+tags:
+- adstock
+- hill-function
+- curve-fit
+- scipy
+- mmm
+title: Fit adstock and Hill saturation with SciPy
+prompt: |
+  `data/media_daily.csv` has 200 days of `spend` and `conversions` for one channel. Conversions follow `base + beta · hill(adstock(spend))` plus noise.
+
+  Write three functions:
+
+  1. `adstock(x, decay)`: geometric adstock, `a[0] = x[0]` and `a[t] = x[t] + decay · a[t-1]`; return a NumPy array.
+  2. `hill(x, half, slope)`: `x**slope / (x**slope + half**slope)`.
+  3. `fit_response(df)`: fit the five parameters with `scipy.optimize.curve_fit` and return a dict with keys `base`, `beta`, `decay`, `half`, `slope` (floats).
+
+  Starting values and bounds matter for this non-linear fit. Good choices are `p0 = [min(y), max(y) - min(y), 0.5, median(spend), 1.0]` and bounds `decay` in [0, 0.99], `slope` in [0.3, 5], `half` ≥ 1, `base` and `beta` ≥ 0.
+kind: function
+packages:
+- numpy
+- pandas
+- scipy
+files:
+- data/media_daily.csv
+starter: |
+  import numpy as np
+  import pandas as pd
+  from scipy.optimize import curve_fit
+
+  def adstock(x, decay):
+      pass
+
+  def hill(x, half, slope):
+      pass
+
+  def fit_response(df):
+      pass
+setup: |
+  import numpy as np
+  import pandas as pd
+  media = pd.read_csv("data/media_daily.csv")
+solution: |
+  import numpy as np
+  import pandas as pd
+  from scipy.optimize import curve_fit
+
+  def adstock(x, decay):
+      x = np.asarray(x, dtype=float)
+      out = np.empty_like(x)
+      carry = 0.0
+      for t, v in enumerate(x):
+          carry = v + decay * carry
+          out[t] = carry
+      return out
+
+  def hill(x, half, slope):
+      x = np.asarray(x, dtype=float)
+      return x**slope / (x**slope + half**slope)
+
+  def fit_response(df):
+      x = df["spend"].to_numpy(dtype=float)
+      y = df["conversions"].to_numpy(dtype=float)
+
+      def model(x, base, beta, decay, half, slope):
+          return base + beta * hill(adstock(x, decay), half, slope)
+
+      p0 = [y.min(), y.max() - y.min(), 0.5, np.median(x), 1.0]
+      lower = [0, 0, 0, 1, 0.3]
+      upper = [np.inf, np.inf, 0.99, np.inf, 5]
+      params, _ = curve_fit(model, x, y, p0=p0, bounds=(lower, upper), maxfev=20000)
+      return dict(zip(["base", "beta", "decay", "half", "slope"], map(float, params)))
+tests:
+- name: Adstock recursion
+  code: |
+    a = adstock([100, 0, 0, 50], 0.5)
+    assert close(list(a), [100, 50, 25, 62.5]), a
+- name: Hill curve
+  code: |
+    assert close(hill(np.array([0.0, 900.0]), 900, 1.6).tolist(), [0.0, 0.5])
+- name: Recovers the planted decay and shape
+  hidden: true
+  code: |
+    p = fit_response(media)
+    assert abs(p["decay"] - 0.55) < 0.06, p
+    assert 0.75 * 900 < p["half"] < 1.25 * 900, p
+    assert abs(p["slope"] - 1.6) < 0.35, p
+- name: Fit explains the data
+  hidden: true
+  code: |
+    p = fit_response(media)
+    pred = p["base"] + p["beta"] * hill(adstock(media["spend"], p["decay"]), p["half"], p["slope"])
+    r2 = 1 - ((media["conversions"] - pred) ** 2).sum() / ((media["conversions"] - media["conversions"].mean()) ** 2).sum()
+    assert r2 > 0.95, r2
+hints:
+- Write the model as one function of `(x, base, beta, decay, half, slope)` and hand it to `curve_fit` with `p0` and `bounds`.
+- Adstock is a running recursion; a short Python loop is fine for 200 days.
+explanation: |
+  Adstock (carryover) and saturation (diminishing returns) are the two transformations at the heart of marketing mix models. Fitting them jointly is a small non-linear least squares problem; bounds keep the optimiser in a meaningful region and good starting values stop it from wandering into a flat corner.
+
+  Things to say in an interview: decay and half-saturation trade off against each other (more carryover looks like a later saturation point), so parameter uncertainty can be large even when the fit is good. Real MMMs fit many channels at once and use Bayesian priors and lift tests to keep such trade-offs in check.

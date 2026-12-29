@@ -1,0 +1,82 @@
+id: py-b1-cohort-retention-matrix
+type: python
+track: B
+gate: B1
+difficulty: 4
+minutes: 18
+tags:
+- pandas
+- cohort
+- retention
+- pivot
+title: Cohort retention matrix in pandas
+prompt: |
+  `orders` has columns `user_id` and `order_date` (strings `YYYY-MM-DD`). A user's **cohort** is the calendar month of their first order. `period` is the number of whole calendar months between the cohort month and the order month (0 for the cohort month).
+
+  Write `retention_matrix(orders)` returning a DataFrame where:
+
+  * rows are cohorts as strings `"YYYY-MM"`, sorted ascending (index name `cohort`),
+  * columns are integer periods 0, 1, 2, … up to the largest observed period (columns name `period`),
+  * values are the share of the cohort's users who ordered in that period, as floats, with `0.0` where nobody did.
+
+  Period 0 is always 1.0.
+kind: function
+packages:
+- pandas
+starter: |
+  import pandas as pd
+
+  def retention_matrix(orders):
+      pass
+setup: |
+  import pandas as pd
+  orders = pd.DataFrame({
+      "user_id": [1, 1, 1, 2, 2, 3, 4, 4],
+      "order_date": ["2025-01-05", "2025-02-10", "2025-04-01", "2025-01-20", "2025-01-25", "2025-02-02", "2025-02-14", "2025-03-03"],
+  })
+solution: |
+  import pandas as pd
+
+  def retention_matrix(orders):
+      d = orders.copy()
+      month = pd.to_datetime(d["order_date"]).dt.to_period("M")
+      d["month"] = month
+      d["cohort"] = d.groupby("user_id")["month"].transform("min")
+      d["period"] = (d["month"] - d["cohort"]).apply(lambda x: x.n)
+      active = d.drop_duplicates(["user_id", "period"]).groupby(["cohort", "period"])["user_id"].nunique()
+      sizes = d.groupby("cohort")["user_id"].nunique()
+      mat = active.unstack("period", fill_value=0).div(sizes, axis=0)
+      full = range(0, int(d["period"].max()) + 1)
+      mat = mat.reindex(columns=full, fill_value=0.0).astype(float)
+      mat.index = mat.index.astype(str)
+      mat.index.name = "cohort"
+      mat.columns.name = "period"
+      return mat.sort_index()
+tests:
+- name: Shape and labels
+  code: |
+    m = retention_matrix(orders)
+    assert m.index.tolist() == ["2025-01", "2025-02"], m.index.tolist()
+    assert m.columns.tolist() == [0, 1, 2, 3], m.columns.tolist()
+- name: January cohort
+  code: |
+    m = retention_matrix(orders)
+    assert m.loc["2025-01"].tolist() == [1.0, 0.5, 0.0, 0.5], m.loc["2025-01"].tolist()
+- name: February cohort and zero filling
+  hidden: true
+  code: |
+    m = retention_matrix(orders)
+    assert m.loc["2025-02"].tolist() == [1.0, 0.5, 0.0, 0.0], m.loc["2025-02"].tolist()
+- name: Repeat orders in a month count once
+  hidden: true
+  code: |
+    d = pd.DataFrame({"user_id": [1, 1, 1, 2], "order_date": ["2025-05-01", "2025-05-02", "2025-06-30", "2025-05-09"]})
+    m = retention_matrix(d)
+    assert m.loc["2025-05"].tolist() == [1.0, 0.5]
+hints:
+- '`dt.to_period(''M'')` gives calendar months; subtracting two periods gives a month offset whose `.n` is the integer difference.'
+- Count distinct users per (cohort, period) and divide by the cohort size.
+explanation: |
+  Monthly periods make calendar arithmetic exact, avoiding the "30 days ≠ a month" trap. The rest is a group-by of distinct users per cell, an `unstack` into a matrix and a row-wise division by cohort size.
+
+  Read a retention matrix along diagonals as well as rows: a diagonal is a calendar month, so a dip across cohorts on the same diagonal points to an event (an outage, a price change) rather than to cohort quality.
