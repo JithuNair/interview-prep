@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-ink-950: #070b16;
+  --color-ink-900: #0b1020;
+  --color-ink-850: #10172b;
+  --color-ink-800: #151d35;
+  --color-ink-700: #222c4a;
+  --color-ink-600: #36426a;
+}
+
+html { color-scheme: dark; }
+html:not(.dark) { color-scheme: light; }
+
+body {
+  @apply bg-slate-50 text-slate-900 dark:bg-ink-900 dark:text-slate-100 antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+@utility card {
+  @apply rounded-xl border border-slate-200 bg-white dark:border-ink-700 dark:bg-ink-850;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary { @apply btn bg-emerald-600 text-white hover:bg-emerald-500; }
+@utility btn-secondary { @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-ink-600 dark:bg-ink-800 dark:text-slate-100 dark:hover:bg-ink-700; }
+@utility btn-ghost { @apply btn text-slate-700 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-ink-700; }
+
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-slate-300 px-2 py-0.5 text-xs text-slate-600 dark:border-ink-600 dark:text-slate-300;
+}
+
+.prose-ml { @apply text-[15px] leading-relaxed; }
+.prose-ml p { @apply my-2.5; }
+.prose-ml h1, .prose-ml h2, .prose-ml h3 { @apply mt-4 mb-2 font-semibold; }
+.prose-ml h2 { @apply text-lg; }
+.prose-ml h3 { @apply text-base; }
+.prose-ml ul { @apply my-2 list-disc pl-6; }
+.prose-ml ol { @apply my-2 list-decimal pl-6; }
+.prose-ml li { @apply my-0.5; }
+.prose-ml code { @apply rounded bg-slate-200/70 px-1 py-0.5 font-mono text-[13px] dark:bg-ink-700; }
+.prose-ml pre { @apply my-3 overflow-x-auto rounded-lg bg-slate-100 p-3 text-[13px] dark:bg-ink-950; }
+.prose-ml pre code { @apply bg-transparent p-0; }
+.prose-ml table { @apply my-3 w-full border-collapse text-sm; }
+.prose-ml th, .prose-ml td { @apply border border-slate-300 px-2 py-1 text-left dark:border-ink-600; }
+.prose-ml th { @apply bg-slate-100 dark:bg-ink-800; }
+.prose-ml a { @apply text-emerald-700 underline dark:text-emerald-400; }
+.prose-ml blockquote { @apply my-3 border-l-4 border-emerald-500/60 pl-3 text-slate-600 dark:text-slate-300; }
+
+.sr-only-focusable:not(:focus) {
+  @apply sr-only;
+}
