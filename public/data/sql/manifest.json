@@ -1,0 +1,195 @@
+{
+  "description": "Fictional marketing warehouse. Columns and types shared by visible and hidden copies.",
+  "tables": {
+    "geo_markets": [
+      {
+        "name": "market_id",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "country",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "city",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "region",
+        "type": "VARCHAR"
+      }
+    ],
+    "users": [
+      {
+        "name": "user_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "signup_date",
+        "type": "DATE"
+      },
+      {
+        "name": "country",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "city",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "acquisition_channel",
+        "type": "VARCHAR"
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "campaign_id",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "channel",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "country",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "start_date",
+        "type": "DATE"
+      },
+      {
+        "name": "end_date",
+        "type": "DATE"
+      },
+      {
+        "name": "objective",
+        "type": "VARCHAR"
+      }
+    ],
+    "ad_spend": [
+      {
+        "name": "date",
+        "type": "DATE"
+      },
+      {
+        "name": "campaign_id",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "impressions",
+        "type": "INTEGER"
+      },
+      {
+        "name": "clicks",
+        "type": "INTEGER"
+      },
+      {
+        "name": "spend",
+        "type": "DOUBLE"
+      }
+    ],
+    "touchpoints": [
+      {
+        "name": "user_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "ts",
+        "type": "TIMESTAMP"
+      },
+      {
+        "name": "channel",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "campaign_id",
+        "type": "VARCHAR"
+      }
+    ],
+    "orders": [
+      {
+        "name": "order_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "ts",
+        "type": "TIMESTAMP"
+      },
+      {
+        "name": "vertical",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "gmv",
+        "type": "DOUBLE"
+      },
+      {
+        "name": "promo_code",
+        "type": "VARCHAR"
+      }
+    ],
+    "experiments": [
+      {
+        "name": "experiment_id",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "start_date",
+        "type": "DATE"
+      },
+      {
+        "name": "end_date",
+        "type": "DATE"
+      },
+      {
+        "name": "unit",
+        "type": "VARCHAR"
+      }
+    ],
+    "assignments": [
+      {
+        "name": "experiment_id",
+        "type": "VARCHAR"
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "variant",
+        "type": "VARCHAR"
+      }
+    ]
+  },
+  "rows": {
+    "visible": {
+      "geo_markets": 20,
+      "users": 2500,
+      "campaigns": 45,
+      "ad_spend": 4181,
+      "touchpoints": 14946,
+      "orders": 11641,
+      "experiments": 4,
+      "assignments": 4141
+    },
+    "hidden": {
+      "geo_markets": 20,
+      "users": 1200,
+      "campaigns": 46,
+      "ad_spend": 4266,
+      "touchpoints": 7135,
+      "orders": 5583,
+      "experiments": 4,
+      "assignments": 1963
+    }
+  }
+}
