@@ -74,7 +74,7 @@ jobs:
       - name: Lighthouse accessibility (90 or higher on every main page)
         run: |
           npx vite preview --port 4173 --strictPort &
-          npx wait-on -t 60000 http://localhost:4173/interview-prep/
+          npx --yes wait-on -t 60000 http://localhost:4173/interview-prep/
           export CHROME_PATH=$(node -e "console.log(require('playwright-core').chromium.executablePath())")
           node scripts/a11y-check.mjs http://localhost:4173/interview-prep/
 
