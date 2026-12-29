@@ -27,7 +27,9 @@ jobs:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: scripts/requirements.txt
-      - run: pip install -r scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt pytest
+      - name: Harness unit tests
+        run: python -m pytest -q scripts/test_harness.py
       - name: Data generators are reproducible
         run: |
           python scripts/generate_data.py
