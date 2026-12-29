@@ -1,0 +1,91 @@
+id: case-d2-geo-lift-synthetic-control
+type: case
+track: D
+gate: D2
+difficulty: 4
+minutes: 50
+tags:
+- geo-lift
+- synthetic-control
+- incrementality
+title: Geo-lift across 20 markets with synthetic control
+prompt: |
+  **Situation.** A streaming audio campaign ran for 8 weeks in four markets (`treated = 1`). The other 16 markets had no campaign. The media team reports the campaign "worked" because treated markets grew. You are asked for the incremental sales.
+
+  **Data.** `data/case_geo_sales.csv`: weekly `sales` for 20 markets over 60 weeks, with `period` = `pre` (weeks 1–52) or `test` (weeks 53–60) and the `treated` flag.
+
+  **Method.** Build a synthetic control for the **sum** of the four treated markets: find non-negative weights on the 16 untreated markets that best reproduce the treated total in the pre-period (non-negative least squares, `scipy.optimize.nnls`, without an intercept). Use the weighted donors as the counterfactual in the test weeks.
+packages:
+- numpy
+- pandas
+- scipy
+files:
+- data/case_geo_sales.csv
+simulator: sim_geo_lift
+starter: |
+  import numpy as np
+  import pandas as pd
+  from scipy.optimize import nnls
+
+  df = pd.read_csv("data/case_geo_sales.csv")
+  wide = df.pivot(index="week", columns="market", values="sales")
+  print(wide.shape)
+questions:
+- id: pre_mape
+  prompt: Mean absolute percentage error of the synthetic control against the treated total in the **pre** period (as a fraction, e.g. 0.01 for 1%).
+  answer: 0.007339
+  tolerance: 0.05
+  relative: true
+- id: incremental_sales
+  prompt: Total incremental sales over the 8 test weeks (treated total minus synthetic control). Accepted within 20% of the planted truth.
+  answer: 266055.2869
+  tolerance: 0.2
+  relative: true
+  unit: $
+- id: lift_pct
+  prompt: Lift as a fraction of the counterfactual in the test weeks. Accepted within ±0.015 of the planted truth.
+  answer: 0.06
+  tolerance: 0.015
+written_task: Summarise the result for the media team (150–250 words). Include how good the pre-period fit was, the estimated lift with your level of confidence, one robustness check you would run, and how you would turn the lift into iROAS.
+rubric:
+- criterion: Correct counterfactual logic
+  points: 3
+  guidance: Explains that treated markets' growth alone is not the effect; the synthetic control nets out shared trends and seasonality.
+- criterion: Checks validity
+  points: 2
+  guidance: Reports pre-period fit and proposes placebo tests (pretend each donor was treated, or a fake launch date).
+- criterion: Translates to business terms
+  points: 2
+  guidance: Divides incremental sales (or margin) by campaign spend to get iROAS, and states uncertainty.
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import numpy as np
+  import pandas as pd
+  from scipy.optimize import nnls
+
+  df = pd.read_csv("data/case_geo_sales.csv")
+  wide = df.pivot(index="week", columns="market", values="sales")
+  treated = sorted(df.loc[df["treated"] == 1, "market"].unique())
+  donors = [m for m in wide.columns if m not in treated]
+  pre = df.loc[df["period"] == "pre", "week"].unique()
+  test = df.loc[df["period"] == "test", "week"].unique()
+  y = wide[treated].sum(axis=1)
+  X = wide[donors]
+  w, _ = nnls(X.loc[pre].to_numpy(), y.loc[pre].to_numpy())
+  synth = X @ w
+  pre_mape = float((abs(y.loc[pre] - synth.loc[pre]) / y.loc[pre]).mean())
+  incr = float((y.loc[test] - synth.loc[test]).sum())
+  lift = incr / float(synth.loc[test].sum())
+  print(json.dumps({"incremental_sales": incr, "lift_pct": lift, "pre_mape": pre_mape, "donors_used": int((w > 1e-6).sum())}))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** Pivot to a week × market matrix, sum the treated markets, and solve NNLS on the pre-period rows. The fit is tight (about 0.7% average error) using a handful of donors. In the test weeks the gap between actual and synthetic is the incremental sales.
+
+  **What the simulator planted.** A 6% lift in the four treated markets, about $266k over 8 weeks. The synthetic control recovers roughly $287k and a 6.5% lift, within normal estimation error.
+
+  **Lessons.** Treated markets grew partly because everything grew (seasonality and trend). Synthetic control separates that from the campaign. Placebo runs on donor markets give a sense of how large a "gap" can appear by chance, which is your uncertainty statement.

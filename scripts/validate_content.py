@@ -178,9 +178,10 @@ def check_case(item: dict) -> list[str]:
             errs.append(f"missing data file {f}")
     if errs:
         return errs
-    sim = ROOT / "scripts" / "sims" / f"{item['simulator']}.py"
-    if not sim.exists():
-        errs.append(f"missing simulator scripts/sims/{item['simulator']}.py")
+    from sims import labs
+
+    if not callable(getattr(labs, item["simulator"], None)):
+        errs.append(f"missing simulator {item['simulator']} in scripts/sims/labs.py")
     spec = {"code": item["reference_solution"], "kind": "stdout", "expected_stdout": "", "grade": False}
     try:
         res = run_harness(spec, item["files"])

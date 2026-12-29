@@ -1,0 +1,122 @@
+{
+  "case-d3-mmm-recovery": {
+    "simulator": "sim_mmm_recovery",
+    "files": [
+      "case_mmm_weekly.csv"
+    ],
+    "roi_tv": 5.90689064715918,
+    "roi_search": 4.985533119455024,
+    "roi_social": 3.714222099925582,
+    "roi_display": 1.7153455054005566,
+    "roi_radio": 3.1164925504821523,
+    "media_share": 0.425709448569206,
+    "params": {
+      "tv": {
+        "decay": 0.7,
+        "half": 60000,
+        "beta": 260000
+      },
+      "search": {
+        "decay": 0.2,
+        "half": 25000,
+        "beta": 210000
+      },
+      "social": {
+        "decay": 0.4,
+        "half": 30000,
+        "beta": 140000
+      },
+      "display": {
+        "decay": 0.3,
+        "half": 20000,
+        "beta": 45000
+      },
+      "radio": {
+        "decay": 0.5,
+        "half": 15000,
+        "beta": 40000
+      }
+    }
+  },
+  "case-d3-collinear-channels": {
+    "simulator": "sim_collinear",
+    "files": [
+      "case_collinear_lift_test.csv",
+      "case_collinear_weekly.csv"
+    ],
+    "b_search": 2.2,
+    "b_shopping": 1.6,
+    "b_video": 0.9,
+    "combined_per_dollar": 1.9749489025601938
+  },
+  "case-d2-cuped-holdout": {
+    "simulator": "sim_cuped_holdout",
+    "files": [
+      "case_cuped_users.csv"
+    ],
+    "true_lift_per_user": 2.0
+  },
+  "case-d2-geo-lift-synthetic-control": {
+    "simulator": "sim_geo_lift",
+    "files": [
+      "case_geo_sales.csv"
+    ],
+    "lift_pct": 0.06,
+    "incremental_sales": 266055.2869000306,
+    "treated": [
+      "G03",
+      "G08",
+      "G14",
+      "G19"
+    ]
+  },
+  "case-d3-mmm-lift-calibration": {
+    "simulator": "sim_calibration",
+    "files": [
+      "case_calibration_lift_test.csv",
+      "case_calibration_weekly.csv"
+    ],
+    "b_social": 1.5,
+    "b_search": 2.4
+  },
+  "case-d2-platform-vs-incremental-roas": {
+    "simulator": "sim_platform_vs_incremental",
+    "files": [
+      "case_platform_spend.csv",
+      "case_platform_users.csv"
+    ],
+    "true_iroas": 0.8944479999999999
+  },
+  "case-d4-budget-reallocation": {
+    "simulator": "sim_budget",
+    "files": [
+      "case_budget_curves.csv"
+    ],
+    "total_budget": 140000.0
+  },
+  "case-d4-uplift-targeting": {
+    "simulator": "sim_uplift",
+    "files": [
+      "case_uplift_customers.csv"
+    ],
+    "uplift_new": 0.025,
+    "uplift_lapsed": 0.04,
+    "uplift_loyal": 0.0,
+    "uplift_deal_seeker": -0.01
+  },
+  "case-d4-funnel-root-cause": {
+    "simulator": "sim_funnel",
+    "files": [
+      "case_funnel_daily.csv"
+    ],
+    "break_day": 24,
+    "lost_orders_per_day": 131.25789473684216
+  },
+  "case-d4-multi-country-test-design": {
+    "simulator": "sim_test_design",
+    "files": [
+      "case_design_countries.csv"
+    ],
+    "note": "answers are computed from the inputs"
+  }
+}

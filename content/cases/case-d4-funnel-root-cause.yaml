@@ -1,0 +1,86 @@
+id: case-d4-funnel-root-cause
+type: case
+track: D
+gate: D4
+difficulty: 3
+minutes: 40
+tags:
+- funnel
+- root-cause
+- segmentation
+- monitoring
+title: Find the cause of a funnel drop
+prompt: |
+  **Situation.** Orders fell noticeably in late April while traffic held up. Marketing worries about campaign quality; engineering says nothing changed. You have six weeks of daily funnel counts.
+
+  **Data.** `data/case_funnel_daily.csv`: `date`, `day_number` (1–42), `platform`, `app_version`, and funnel counts `sessions`, `product_views`, `add_to_carts`, `checkouts`, `orders`.
+
+  **Your job.** Locate the drop: which funnel step, which segment and from which day. Then size the damage. A useful approach is to compute step-to-step conversion rates by segment and day, and compare each segment with its own earlier baseline.
+packages:
+- pandas
+files:
+- data/case_funnel_daily.csv
+simulator: sim_funnel
+starter: |
+  import pandas as pd
+
+  df = pd.read_csv("data/case_funnel_daily.csv")
+  df["segment"] = df["platform"] + " " + df["app_version"]
+  print(df.groupby("segment")[["sessions", "orders"]].sum())
+questions:
+- id: drop_day
+  prompt: On which `day_number` did the affected segment's checkout-to-order rate first drop sharply?
+  answer: 24.0
+  tolerance: 0.5
+- id: rate_after
+  prompt: The affected segment's checkout-to-order rate from that day on (orders / checkouts, pooled over the days).
+  answer: 0.481294
+  tolerance: 0.01
+  relative: true
+- id: lost_orders_per_day
+  prompt: 'Orders lost per day since the drop: (rate before − rate after) × checkouts after, averaged over the affected days. Accepted within 10% of the planted truth.'
+  answer: 131.257895
+  tolerance: 0.1
+  relative: true
+written_task: 'Write the incident summary (120–200 words) for marketing and engineering: what broke, since when, how many orders per day it costs, and what evidence rules out a traffic-quality problem.'
+rubric:
+- criterion: Pinpoints step, segment and timing
+  points: 3
+  guidance: Checkout → order on Android app version 5.2, starting on the identified day, other segments unaffected.
+- criterion: Rules out the marketing hypothesis
+  points: 2
+  guidance: Upper-funnel rates are stable and other segments convert normally, so traffic quality did not change.
+- criterion: Sizes the impact
+  points: 2
+  guidance: Lost orders per day, and the cumulative loss so far.
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import pandas as pd
+
+  df = pd.read_csv("data/case_funnel_daily.csv")
+  df["seg"] = df["platform"] + " " + df["app_version"]
+  df["checkout_to_order"] = df["orders"] / df["checkouts"]
+  daily = df.groupby("day_number")[["checkouts", "orders"]].sum()
+  daily["rate"] = daily["orders"] / daily["checkouts"]
+  seg = df[df["seg"] == "android 5.2"].set_index("day_number")
+  base = seg.loc[seg.index < 20, "checkout_to_order"].median()
+  # First day where the affected segment's rate drops well below its own baseline.
+  drop_day = int(seg.index[(seg["checkout_to_order"] < base - 0.15)].min())
+  before = seg.loc[seg.index < drop_day]
+  after = seg.loc[seg.index >= drop_day]
+  rate_before = before["orders"].sum() / before["checkouts"].sum()
+  rate_after = after["orders"].sum() / after["checkouts"].sum()
+  lost_per_day = float(((rate_before - rate_after) * after["checkouts"]).sum() / len(after))
+  print(json.dumps({"drop_day": drop_day, "rate_before": rate_before, "rate_after": rate_after, "lost_orders_per_day": lost_per_day}))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** Overall orders fall but sessions, views and carts do not, so the problem is late in the funnel. Splitting by segment shows Android 5.2's checkout-to-order rate falling from about 78% to about 48% from day 24, while web, iOS and Android 5.1 are unchanged. That pattern points to a bug in that app version's payment step, not to marketing.
+
+  **What the simulator planted.** Version 5.2 rolled out on day 15 and its checkout broke on day 24, costing about 131 orders a day.
+
+  **Lessons.** Decompose funnels step by step and segment by the things that change independently (platform, version, country, channel). Compare each segment with its own baseline so mix shifts (like the 5.1 → 5.2 migration) do not masquerade as conversion changes.

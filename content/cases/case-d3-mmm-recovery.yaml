@@ -1,0 +1,127 @@
+id: case-d3-mmm-recovery
+type: case
+track: D
+gate: D3
+difficulty: 4
+minutes: 60
+tags:
+- mmm
+- adstock
+- saturation
+- seasonality
+- roi
+title: Recover channel ROI from a marketing mix
+prompt: |
+  **Situation.** You join the analytics team of a home-goods retailer. Finance asks a simple question: *what did each media channel return over the last three years?* The previous analyst regressed weekly sales on raw weekly spend and reported a TV coefficient below 1, which led to a proposal to cut TV.
+
+  **Data.** `data/case_mmm_weekly.csv`: 156 weeks with `week`, spend in `tv`, `search`, `social`, `display`, `radio`, and `sales` (all in dollars).
+
+  **What you know.** A previous adstock study estimated each channel's response shape. Use these as fixed: geometric adstock decay and half-saturation point (with shape 1, so response = a / (a + half) where a is adstocked spend).
+
+  | channel | decay | half |
+  |---|---|---|
+  | tv | 0.70 | 60,000 |
+  | search | 0.20 | 25,000 |
+  | social | 0.40 | 30,000 |
+  | display | 0.30 | 20,000 |
+  | radio | 0.50 | 15,000 |
+
+  Sales also have a yearly seasonal cycle and a gentle upward trend.
+
+  **Your job.** Build the transformed regression (intercept, linear trend, yearly and half-yearly sine and cosine terms, and the five transformed media variables), then compute each channel's ROI as its total modelled contribution divided by its total spend.
+
+  The simulator behind this dataset planted the true response curves, so your estimates are checked against the truth.
+packages:
+- numpy
+- pandas
+files:
+- data/case_mmm_weekly.csv
+simulator: sim_mmm_recovery
+starter: |
+  import numpy as np
+  import pandas as pd
+
+  df = pd.read_csv("data/case_mmm_weekly.csv")
+  print(df.head())
+
+  def adstock(x, decay):
+      out, carry = np.empty(len(x)), 0.0
+      for i, v in enumerate(x):
+          carry = v + decay * carry
+          out[i] = carry
+      return out
+questions:
+- id: naive_tv_coef
+  prompt: 'First reproduce the old analysis: OLS of `sales` on an intercept and the five **raw** spend columns. What is the coefficient on `tv`?'
+  answer: 0.722615
+  tolerance: 0.02
+  relative: true
+  unit: sales per $
+- id: roi_tv
+  prompt: Using the transformed model, what is TV's ROI (modelled TV contribution / TV spend)? Accepted within 15% of the planted truth.
+  answer: 5.906891
+  tolerance: 0.15
+  relative: true
+  unit: sales per $
+- id: roi_search
+  prompt: What is search's ROI? Accepted within 15% of the planted truth.
+  answer: 4.985533
+  tolerance: 0.15
+  relative: true
+  unit: sales per $
+- id: media_share
+  prompt: What share of total sales do the five channels together contribute (0 to 1)? Accepted within ±0.03.
+  answer: 0.425709
+  tolerance: 0.03
+  unit: share
+written_task: Write a short note (150–250 words) to the CFO explaining why the earlier analysis understated TV, what your model says about each channel's return, and what you would do next to make the numbers more trustworthy.
+rubric:
+- criterion: Explains why raw-spend regression understates TV
+  points: 3
+  guidance: Mentions carryover (TV's effect lasts weeks, so same-week spend misses most of it) and diminishing returns; notes seasonality as a confounder.
+- criterion: Reports ROI by channel with appropriate caveats
+  points: 3
+  guidance: Gives TV and search ROI, flags that small channels (display, radio) are estimated less precisely, and that ROI is average, not marginal.
+- criterion: Proposes validation
+  points: 2
+  guidance: Suggests a geo test or lift test for a large channel, and checking sensitivity to the assumed decay and half-saturation values.
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import numpy as np
+  import pandas as pd
+
+  df = pd.read_csv("data/case_mmm_weekly.csv")
+  shapes = {"tv": (0.70, 60000), "search": (0.20, 25000), "social": (0.40, 30000), "display": (0.30, 20000), "radio": (0.50, 15000)}
+
+  def adstock(x, decay):
+      out, carry = np.empty(len(x)), 0.0
+      for i, v in enumerate(x):
+          carry = v + decay * carry
+          out[i] = carry
+      return out
+
+  t = np.arange(len(df))
+  X = {"const": np.ones(len(df)), "trend": t, "sin52": np.sin(2 * np.pi * t / 52), "cos52": np.cos(2 * np.pi * t / 52),
+       "sin26": np.sin(4 * np.pi * t / 52), "cos26": np.cos(4 * np.pi * t / 52)}
+  for ch, (decay, half) in shapes.items():
+      a = adstock(df[ch].to_numpy(float), decay)
+      X[ch] = a / (a + half)
+  Xm = np.column_stack(list(X.values()))
+  coef, *_ = np.linalg.lstsq(Xm, df["sales"].to_numpy(float), rcond=None)
+  beta = dict(zip(X, coef))
+  roi = {ch: beta[ch] * X[ch].sum() / df[ch].sum() for ch in shapes}
+  media = sum(beta[ch] * X[ch].sum() for ch in shapes)
+  naive, *_ = np.linalg.lstsq(np.column_stack([np.ones(len(df))] + [df[c] for c in shapes]), df["sales"], rcond=None)
+  print(json.dumps({"naive_tv_coef": float(naive[1]), "roi_tv": roi["tv"], "roi_search": roi["search"], "roi_display": roi["display"], "media_share": media / df["sales"].sum()}))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** Adstock each channel with its decay, apply the saturation `a / (a + half)`, and regress sales on those five features plus trend and seasonal terms. Because the transformations are fixed, the model is linear and OLS estimates each channel's scale (beta). Contribution = beta × transformed series; ROI = contribution / spend.
+
+  **What the simulator planted.** True ROIs were roughly: TV 5.9, search 5.0, social 3.7, radio 3.1, display 1.7, and media drove about 43% of sales. The raw-spend regression put TV below 1 because most of TV's effect lands in later weeks and because spend timing overlapped with seasonal peaks.
+
+  **Lessons.** Model structure matters more than the regression engine: carryover and saturation change the answer by a factor of six for TV. Small channels are noisy (display's estimate is off by about 25%), which is why real MMMs use priors and why the decay and half values themselves should be estimated or validated, not just assumed.

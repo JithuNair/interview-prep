@@ -1,0 +1,99 @@
+id: case-d4-budget-reallocation
+type: case
+track: D
+gate: D4
+difficulty: 4
+minutes: 40
+tags:
+- budget-allocation
+- marginal-roi
+- saturation
+- optimisation
+title: Reallocate a fixed budget with marginal ROI
+prompt: |
+  **Situation.** Next quarter's media budget is fixed at the current total. Your calibrated MMM gives a response curve for each channel: incremental sales = beta × spend / (spend + half), with spend per quarter. The CMO asks: *how should we split the same money?*
+
+  **Data.** `data/case_budget_curves.csv`: `channel`, `current_spend`, `beta`, `half`.
+
+  **Your job.** Compute each channel's marginal ROI at current spend, then find the allocation of the same total budget that maximises total incremental sales. At the optimum every funded channel has the same marginal ROI λ, which gives spend = √(beta × half / λ) − half (floored at 0); search for the λ that uses exactly the budget (`scipy.optimize.brentq` works well).
+packages:
+- numpy
+- pandas
+- scipy
+files:
+- data/case_budget_curves.csv
+simulator: sim_budget
+starter: |
+  import numpy as np
+  import pandas as pd
+  from scipy.optimize import brentq
+
+  c = pd.read_csv("data/case_budget_curves.csv")
+  print(c)
+questions:
+- id: mroi_search
+  prompt: Marginal ROI of search at current spend (beta × half / (spend + half)²).
+  answer: 0.768166
+  tolerance: 0.01
+  relative: true
+- id: mroi_display
+  prompt: Marginal ROI of display at current spend.
+  answer: 0.393195
+  tolerance: 0.01
+  relative: true
+- id: opt_video
+  prompt: Optimal video spend.
+  answer: 49724.155018
+  tolerance: 0.02
+  relative: true
+  unit: $
+- id: response_gain
+  prompt: Gain in total incremental sales from moving to the optimal split.
+  answer: 12972.28182
+  tolerance: 0.03
+  relative: true
+  unit: $
+written_task: 'Write the recommendation for the CMO (150–250 words): which channels gain and lose budget, why average ROI would have pointed the wrong way, the expected gain, and the main risks of trusting the curves.'
+rubric:
+- criterion: Uses marginal, not average, returns
+  points: 3
+  guidance: Explains that money should move from channels whose next dollar returns least to those whose next dollar returns most.
+- criterion: Gives a concrete reallocation
+  points: 2
+  guidance: States spend changes by channel and the expected gain.
+- criterion: Names the risks
+  points: 2
+  guidance: Curve uncertainty (especially beyond observed spend levels), interactions between channels, minimum presence needs; proposes a staged move with a test.
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import numpy as np
+  import pandas as pd
+  from scipy.optimize import brentq
+
+  c = pd.read_csv("data/case_budget_curves.csv")
+  beta, half, x0 = c["beta"].to_numpy(float), c["half"].to_numpy(float), c["current_spend"].to_numpy(float)
+  budget = x0.sum()
+  resp = lambda x: beta * x / (x + half)
+  mroi = beta * half / (x0 + half) ** 2
+
+  def alloc(lam):
+      return np.maximum(np.sqrt(beta * half / lam) - half, 0.0)
+
+  lam = brentq(lambda l: alloc(l).sum() - budget, 1e-6, 1e3)
+  x_opt = alloc(lam)
+  out = {f"mroi_{ch}": float(m) for ch, m in zip(c["channel"], mroi)}
+  out.update({f"opt_{ch}": float(v) for ch, v in zip(c["channel"], x_opt)})
+  out["current_response"] = float(resp(x0).sum())
+  out["response_gain"] = float(resp(x_opt).sum() - resp(x0).sum())
+  out["mroi_at_optimum"] = float(lam)
+  print(json.dumps(out))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** Marginal ROI at current spend ranges from about 0.39 (display) to about 1.39 (video). Search, the biggest budget, sits at about 0.77. Equalising marginal ROI at λ ≈ 1.02 moves money out of search and display into social and video, raising incremental sales by about $13k on the same budget.
+
+  **Lessons.** Search has the highest *average* ROI because its early dollars are very productive, but it is saturated at current spend. Optimal allocation equalises the slope of the response curves, not their averages. Because curves are uncertain, especially outside the observed spend range, move in steps and validate with experiments.

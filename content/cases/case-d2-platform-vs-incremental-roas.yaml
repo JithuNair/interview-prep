@@ -1,0 +1,87 @@
+id: case-d2-platform-vs-incremental-roas
+type: case
+track: D
+gate: D2
+difficulty: 3
+minutes: 40
+tags:
+- iroas
+- roas
+- holdout
+- attribution
+title: Platform ROAS versus incremental ROAS
+prompt: |
+  **Situation.** A social prospecting campaign reports a strong ROAS in the ad platform's dashboard. The CFO wants to double its budget. Luckily the campaign ran with a random 30% user holdout that was never eligible to see the ads.
+
+  **Data.**
+
+  * `data/case_platform_users.csv`: one row per user with `group` (`exposed` = eligible, `holdout`), `saw_ad`, `purchased`, `revenue` during the campaign, and `platform_attributed` (1 if the platform claims the purchase).
+  * `data/case_platform_spend.csv`: total campaign spend.
+
+  **Your job.** Compare the platform's ROAS with the incremental ROAS from the holdout. Analyse by **assignment** (exposed vs holdout), not by `saw_ad`.
+packages:
+- numpy
+- pandas
+files:
+- data/case_platform_users.csv
+- data/case_platform_spend.csv
+simulator: sim_platform_vs_incremental
+starter: |
+  import pandas as pd
+
+  users = pd.read_csv("data/case_platform_users.csv")
+  spend = pd.read_csv("data/case_platform_spend.csv")
+  print(users.groupby("group")[["saw_ad", "purchased", "revenue"]].mean())
+questions:
+- id: platform_roas
+  prompt: 'Platform ROAS: revenue of platform-attributed purchases / spend.'
+  answer: 5.724488
+  tolerance: 0.01
+  relative: true
+- id: iroas
+  prompt: 'Incremental ROAS: (mean revenue per exposed user − mean revenue per holdout user) × number of exposed users / spend. Accepted within ±0.35 of the planted truth.'
+  answer: 0.894448
+  tolerance: 0.35
+- id: incremental_share
+  prompt: What fraction of the platform-attributed revenue is incremental (your incremental revenue / attributed revenue)?
+  answer: 0.170433
+  tolerance: 0.03
+  relative: true
+written_task: 'Answer the CFO (120–200 words): should the budget double? Explain the gap between the two ROAS numbers in plain language and suggest how to keep measuring.'
+rubric:
+- criterion: Explains the attribution gap
+  points: 3
+  guidance: Ads are shown more to high-intent users who would buy anyway; the platform counts their purchases.
+- criterion: Uses the right comparison
+  points: 2
+  guidance: Compares by random assignment (intent-to-treat), not by saw_ad, and explains why saw_ad comparisons are biased.
+- criterion: Makes a margin-aware decision
+  points: 2
+  guidance: An iROAS near 1 loses money after product costs unless LTV is high; recommends not doubling, or testing a smaller increase.
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import pandas as pd
+
+  users = pd.read_csv("data/case_platform_users.csv")
+  spend = float(pd.read_csv("data/case_platform_spend.csv")["spend"].sum())
+  platform_rev = users.loc[users["platform_attributed"] == 1, "revenue"].sum()
+  exp = users[users["group"] == "exposed"]
+  hold = users[users["group"] == "holdout"]
+  rpu_diff = exp["revenue"].mean() - hold["revenue"].mean()
+  incr = rpu_diff * len(exp)
+  se = (exp["revenue"].var() / len(exp) + hold["revenue"].var() / len(hold)) ** 0.5 * len(exp)
+  print(json.dumps({"platform_roas": platform_rev / spend, "incremental_revenue": incr, "iroas": incr / spend,
+                    "iroas_ci_low": (incr - 1.96 * se) / spend, "iroas_ci_high": (incr + 1.96 * se) / spend,
+                    "incremental_share": incr / platform_rev}))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** Platform ROAS is about 5.7. The holdout shows exposed users spent about $0.52 more per head than holdout users; scaled to the exposed group and divided by spend, iROAS is about 1.0 (95% interval roughly 0.5–1.4). Only about 17% of the attributed revenue was incremental.
+
+  **What the simulator planted.** A true iROAS of about 0.9. The platform's targeting showed ads more often to high-intent users, so attribution captured purchases that would have happened anyway.
+
+  **Lessons.** Platform ROAS measures association with exposure; a randomised holdout measures causation. Comparing users who saw ads with users who did not would repeat the platform's selection bias.

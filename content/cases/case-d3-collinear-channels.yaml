@@ -1,0 +1,102 @@
+id: case-d3-collinear-channels
+type: case
+track: D
+gate: D3
+difficulty: 4
+minutes: 45
+tags:
+- mmm
+- collinearity
+- vif
+- calibration
+title: When search and shopping move together
+prompt: |
+  **Situation.** A marketplace runs search ads and shopping ads from one shared plan: whenever the plan's budget rises, both rise together. The head of performance wants to know whether to move budget from shopping to search, and asks for each channel's return.
+
+  **Data.**
+
+  * `data/case_collinear_weekly.csv`: 104 weeks of `search`, `shopping` and `video` spend and `sales`. Effects are linear within this spend range (no carryover to worry about here).
+  * `data/case_collinear_lift_test.csv`: a recent 6-week geo-lift test on **search only**, with its estimated incremental sales per dollar and 90% interval.
+
+  **Your job.** Fit the obvious regression, diagnose why it cannot answer the question, then use the lift test to calibrate.
+packages:
+- numpy
+- pandas
+- statsmodels
+files:
+- data/case_collinear_weekly.csv
+- data/case_collinear_lift_test.csv
+simulator: sim_collinear
+starter: |
+  import numpy as np
+  import pandas as pd
+  import statsmodels.api as sm
+
+  df = pd.read_csv("data/case_collinear_weekly.csv")
+  lift = pd.read_csv("data/case_collinear_lift_test.csv")
+  print(df[["search", "shopping", "video"]].corr())
+questions:
+- id: vif_search
+  prompt: Compute the variance inflation factor (VIF) of `search` given `shopping` and `video` (regress search on an intercept, shopping and video; VIF = 1 / (1 − R²)).
+  answer: 74.41263
+  tolerance: 0.02
+  relative: true
+- id: ols_search_se
+  prompt: In the OLS of `sales` on an intercept, `search`, `shopping` and `video`, what is the **standard error** of the search coefficient?
+  answer: 0.832543
+  tolerance: 0.02
+  relative: true
+- id: combined_per_dollar
+  prompt: Even if the split is unclear, the combined effect is identifiable. Using the OLS coefficients, compute (b_search × total search spend + b_shopping × total shopping spend) / (total search + shopping spend). Accepted within ±0.2 of the planted truth.
+  answer: 1.974949
+  tolerance: 0.2
+- id: calibrated_shopping
+  prompt: 'Calibrate: fix search''s effect at the lift test''s point estimate (subtract it times search spend from sales), then regress the remainder on an intercept, shopping and video. What is the shopping coefficient? Accepted within ±0.35 of the planted truth.'
+  answer: 1.6
+  tolerance: 0.35
+written_task: 'Reply to the head of performance (150–250 words): can this data say whether search beats shopping? What does the calibrated model suggest, how confident are you, and what test would you run next?'
+rubric:
+- criterion: Diagnoses collinearity correctly
+  points: 3
+  guidance: Cites the high correlation or VIF and the wide standard errors; explains that the data cannot separate two channels that always move together.
+- criterion: Separates what is and is not identifiable
+  points: 2
+  guidance: Notes the combined effect is well estimated even though the split is not.
+- criterion: Uses the lift test sensibly
+  points: 2
+  guidance: Calibrates with it, mentions its interval, and the assumption that test conditions match the modelled period.
+- criterion: Recommends a design that creates independent variation
+  points: 2
+  guidance: For example vary shopping alone in some regions or weeks, or a dedicated shopping lift test.
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import numpy as np
+  import pandas as pd
+  import statsmodels.api as sm
+
+  df = pd.read_csv("data/case_collinear_weekly.csv")
+  X = sm.add_constant(df[["search", "shopping", "video"]])
+  ols = sm.OLS(df["sales"], X).fit()
+  aux = sm.OLS(df["search"], sm.add_constant(df[["shopping", "video"]])).fit()
+  vif_search = 1 / (1 - aux.rsquared)
+  combined = (ols.params["search"] * df["search"].sum() + ols.params["shopping"] * df["shopping"].sum()) / (df["search"].sum() + df["shopping"].sum())
+  lift = pd.read_csv("data/case_collinear_lift_test.csv")
+  b_search = float(lift.loc[lift["channel"] == "search", "incremental_sales_per_dollar"].iloc[0])
+  y_adj = df["sales"] - b_search * df["search"]
+  cal = sm.OLS(y_adj, sm.add_constant(df[["shopping", "video"]])).fit()
+  print(json.dumps({"vif_search": vif_search, "ols_search": float(ols.params["search"]), "ols_search_se": float(ols.bse["search"]),
+                    "combined_per_dollar": float(combined), "calibrated_shopping": float(cal.params["shopping"])}))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** Search and shopping correlate above 0.98, so the VIF of search is around 75 and its OLS standard error is large: the regression can trade credit between the two almost freely. Their weighted combined effect, however, is pinned down well.
+
+  Calibrating with the search lift test fixes one degree of freedom: subtract 2.2 × search spend from sales and the shopping coefficient becomes estimable from the remaining variation.
+
+  **What the simulator planted.** Search 2.2, shopping 1.6 and video 0.9 incremental sales per dollar. The calibrated shopping estimate lands near 1.5.
+
+  **Lessons.** When channels are planned together, no amount of extra history fixes the problem. You need independent variation (experiments, staggered flighting) or external evidence (priors from lift tests).

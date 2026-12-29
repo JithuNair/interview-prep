@@ -15,7 +15,7 @@ prompt: |
   Write `clean_sources(s)` that takes a pandas Series of strings (possibly with NaN) and returns a Series of cleaned labels:
 
   1. strip whitespace and lowercase;
-  2. map `"fb"`, `"facebook"`, `"facebook.com"` and `"meta"` to `"meta"`; map `"google"`, `"google.com"` and `"adwords"` to `"google"`;
+  2. map `"fl"`, `"flock"`, `"flock.social"` and `"flockads"` to `"flock"` (a social network); map `"pinpoint"`, `"pinpoint.com"` and `"pp-ads"` to `"pinpoint"` (a search engine);
   3. map NaN or empty strings to `"(none)"`;
   4. leave anything else as its cleaned (stripped, lowercased) value.
 
@@ -31,13 +31,13 @@ starter: |
 setup: |
   import numpy as np
   import pandas as pd
-  raw = pd.Series([" Facebook", "fb", "GOOGLE.com ", np.nan, "", "Newsletter", "meta", "AdWords"], index=list("abcdefgh"))
+  raw = pd.Series([" Flock", "fl", "PINPOINT.com ", np.nan, "", "Newsletter", "flockads", "PP-Ads"], index=list("abcdefgh"))
 solution: |
   import pandas as pd
 
   ALIASES = {
-      "fb": "meta", "facebook": "meta", "facebook.com": "meta", "meta": "meta",
-      "google": "google", "google.com": "google", "adwords": "google",
+      "fl": "flock", "flock": "flock", "flock.social": "flock", "flockads": "flock",
+      "pinpoint": "pinpoint", "pinpoint.com": "pinpoint", "pp-ads": "pinpoint",
   }
 
   def clean_sources(s):
@@ -48,7 +48,7 @@ tests:
 - name: Aliases are merged
   code: |
     out = clean_sources(raw)
-    assert out["a"] == "meta" and out["b"] == "meta" and out["c"] == "google", out.tolist()
+    assert out["a"] == "flock" and out["b"] == "flock" and out["c"] == "pinpoint", out.tolist()
 - name: Missing and empty values
   code: |
     out = clean_sources(raw)
@@ -57,7 +57,7 @@ tests:
   hidden: true
   code: |
     out = clean_sources(raw)
-    assert out["f"] == "newsletter" and out["h"] == "google"
+    assert out["f"] == "newsletter" and out["g"] == "flock" and out["h"] == "pinpoint"
 - name: Index is kept
   hidden: true
   code: |

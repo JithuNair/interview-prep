@@ -1,0 +1,86 @@
+id: case-d4-uplift-targeting
+type: case
+track: D
+gate: D4
+difficulty: 3
+minutes: 40
+tags:
+- uplift
+- targeting
+- heterogeneous-effects
+title: Target the persuadables
+prompt: |
+  **Situation.** A grocery app tested a 15%-off voucher on a random half of 60,000 customers across four segments. The CRM team wants to send it to the segment with the **highest conversion rate** next time. You suspect that is the wrong rule.
+
+  **Data.** `data/case_uplift_customers.csv`: `customer_id`, `segment` (`new`, `lapsed`, `loyal`, `deal_seeker`), `treated` (1 = got the voucher, randomised), `converted`.
+
+  **Your job.** Estimate the uplift (treated conversion rate − control conversion rate) for each segment, and the value of targeting only segments with clearly positive uplift (above 1 percentage point).
+packages:
+- pandas
+files:
+- data/case_uplift_customers.csv
+simulator: sim_uplift
+starter: |
+  import pandas as pd
+
+  df = pd.read_csv("data/case_uplift_customers.csv")
+  print(df.groupby(["segment", "treated"])["converted"].agg(["mean", "size"]))
+questions:
+- id: uplift_lapsed
+  prompt: Uplift for `lapsed` customers (difference in conversion rates). Accepted within ±0.012 of the planted truth.
+  answer: 0.04
+  tolerance: 0.012
+- id: uplift_deal_seeker
+  prompt: Uplift for `deal_seeker` customers. Accepted within ±0.012 of the planted truth.
+  answer: -0.01
+  tolerance: 0.012
+- id: targeted_share
+  prompt: Share of all customers that belong to the segments you would target (uplift above 0.01).
+  answer: 0.549017
+  tolerance: 0.01
+  relative: true
+- id: incr_per_100k_targeted
+  prompt: Expected incremental conversions per 100,000 customers (with this segment mix) if you send the voucher only to the targeted segments.
+  answer: 1824.351808
+  tolerance: 0.05
+  relative: true
+written_task: Explain to the CRM team (120–200 words) why "highest conversion rate" is the wrong targeting rule, which segments should get the voucher, and what you would monitor.
+rubric:
+- criterion: Distinguishes response from uplift
+  points: 3
+  guidance: Loyal customers convert most but would convert anyway; uplift measures what the voucher changes.
+- criterion: Spots the harmed segment
+  points: 2
+  guidance: Deal seekers show negative or zero uplift (sleeping dogs or subsidised behaviour); excluding them saves cost.
+- criterion: Quantifies the targeted plan
+  points: 2
+  guidance: Similar incremental conversions with roughly half the vouchers, so far lower cost per incremental conversion.
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import pandas as pd
+
+  df = pd.read_csv("data/case_uplift_customers.csv")
+  rates = df.groupby(["segment", "treated"])["converted"].mean().unstack()
+  uplift = (rates[1] - rates[0]).to_dict()
+  sizes = df["segment"].value_counts()
+  # Target segments with positive uplift; expected incremental conversions per 100,000 customers like this base.
+  share = sizes / sizes.sum()
+  targets = [s for s, u in uplift.items() if u > 0.01]
+  incr_target = sum(uplift[s] * share[s] for s in targets) * 100_000
+  incr_all = sum(uplift[s] * share[s] for s in uplift) * 100_000
+  resp_rank = rates[1].sort_values(ascending=False).index[0]
+  out = {f"uplift_{s}": float(u) for s, u in uplift.items()}
+  out.update({"incr_per_100k_targeted": float(incr_target), "incr_per_100k_everyone": float(incr_all), "targeted_share": float(sum(share[s] for s in targets))})
+  print(json.dumps(out))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** Loyal customers convert most (about 20%) but uplift for them is about zero. Lapsed (about +3.8 points) and new (about +2.9 points) customers respond; deal seekers are slightly negative. Targeting lapsed and new customers (about 55% of the base) yields about the same incremental conversions as mailing everyone, with roughly half the vouchers.
+
+  **What the simulator planted.** Uplift of +4.0 (lapsed), +2.5 (new), 0 (loyal) and −1.0 (deal seekers) percentage points.
+
+  **Lessons.** Target on predicted uplift, not predicted response. Randomised data are needed to estimate uplift; segment-level differences are the simplest uplift model, and two-model or causal forest approaches extend it to individuals.

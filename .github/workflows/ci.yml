@@ -34,9 +34,10 @@ jobs:
         run: |
           python scripts/generate_data.py
           python scripts/generate_py_data.py
-          git diff --exit-code -- public/data
+          python scripts/generate_cases.py
+          git diff --exit-code -- public/data content/cases/truth.json
       - name: Validate every item and reference solution
-        run: python scripts/validate_content.py
+        run: python scripts/validate_content.py --min
 
   e2e:
     runs-on: ubuntu-latest

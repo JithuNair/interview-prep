@@ -1,0 +1,90 @@
+id: case-d3-mmm-lift-calibration
+type: case
+track: D
+gate: D3
+difficulty: 4
+minutes: 45
+tags:
+- mmm
+- calibration
+- lift-test
+- confounding
+title: Calibrate an MMM with a lift test
+prompt: |
+  **Situation.** A food-delivery brand's planners raise social spend whenever they expect strong demand (holidays, sports events, bad weather). The MMM says social returns far more per dollar than search, and the social team wants a bigger budget. A recent social conversion-lift test disagrees.
+
+  **Data.**
+
+  * `data/case_calibration_weekly.csv`: 130 weeks with `quarter` (1–4), `social` and `search` spend and `sales`. Demand shocks that drive both social spend and sales are **not** in the data.
+  * `data/case_calibration_lift_test.csv`: the social lift test's incremental sales per dollar and its 90% interval.
+
+  **Your job.** Fit the naive model `sales ~ social + search + C(quarter)` with statsmodels OLS, then calibrate it by fixing social's effect at the lift-test estimate and re-estimating the rest.
+packages:
+- pandas
+- statsmodels
+files:
+- data/case_calibration_weekly.csv
+- data/case_calibration_lift_test.csv
+simulator: sim_calibration
+starter: |
+  import pandas as pd
+  import statsmodels.formula.api as smf
+
+  df = pd.read_csv("data/case_calibration_weekly.csv")
+  lift = pd.read_csv("data/case_calibration_lift_test.csv")
+  print(df.head(), lift, sep="\n")
+questions:
+- id: naive_social
+  prompt: 'Naive model: coefficient on `social`.'
+  answer: 2.827214
+  tolerance: 0.02
+  relative: true
+  unit: sales per $
+- id: share_naive
+  prompt: Social's share of total sales implied by the naive model (coefficient × total social spend / total sales).
+  answer: 0.22255
+  tolerance: 0.02
+  relative: true
+- id: calibrated_search
+  prompt: 'Calibrated model: regress `sales − 1.5 × social` on `search + C(quarter)`. What is the search coefficient? Accepted within ±0.3 of the planted truth.'
+  answer: 2.4
+  tolerance: 0.3
+  unit: sales per $
+written_task: Write a short recommendation (150–250 words) on the social budget request. Explain why the MMM and the lift test disagree, which number you trust and why, and how the calibrated model changes the picture for search.
+rubric:
+- criterion: Identifies the confounding mechanism
+  points: 3
+  guidance: Spend follows expected demand, so the naive model credits social with demand it did not cause; quarter dummies are too coarse to absorb it.
+- criterion: Justifies trusting the experiment
+  points: 2
+  guidance: Randomisation breaks the link between spend and demand; mentions the test's interval and representativeness.
+- criterion: Draws the budget conclusion
+  points: 2
+  guidance: Social's real return is roughly half what the MMM says; does not reallocate on the naive numbers.
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import pandas as pd
+  import statsmodels.formula.api as smf
+
+  df = pd.read_csv("data/case_calibration_weekly.csv")
+  lift = pd.read_csv("data/case_calibration_lift_test.csv")
+  b_social = float(lift["incremental_sales_per_dollar"].iloc[0])
+  naive = smf.ols("sales ~ social + search + C(quarter)", data=df).fit()
+  df["sales_net"] = df["sales"] - b_social * df["social"]
+  cal = smf.ols("sales_net ~ search + C(quarter)", data=df).fit()
+  print(json.dumps({"naive_social": float(naive.params["social"]), "naive_search": float(naive.params["search"]),
+                    "calibrated_search": float(cal.params["search"]),
+                    "share_naive": float(naive.params["social"] * df["social"].sum() / df["sales"].sum()),
+                    "social_contribution_share_calibrated": float(b_social * df["social"].sum() / df["sales"].sum())}))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** The naive model gives social about 2.8 sales per dollar, implying it drives about 22% of sales. The lift test says 1.5. Subtracting 1.5 × social from sales and refitting gives search about 2.3.
+
+  **What the simulator planted.** Social 1.5, search 2.4. The naive social estimate was inflated by unobserved demand: planners spent more on social exactly when sales would be high anyway.
+
+  **Lessons.** Observational models cannot tell spend effects from the demand that drove the spend decision. Experiments provide causal anchors; calibration (as a fixed offset here, or as a Bayesian prior in practice) carries that evidence into the full model.

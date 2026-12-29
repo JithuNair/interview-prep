@@ -1,0 +1,91 @@
+id: case-d2-cuped-holdout
+type: case
+track: D
+gate: D2
+difficulty: 3
+minutes: 40
+tags:
+- holdout
+- cuped
+- variance-reduction
+- incrementality
+title: A user-level holdout with CUPED
+prompt: |
+  **Situation.** The loyalty team ran a 4-week personalised offer programme with a random 50% holdout. They want to know the incremental spend per user, and whether the result is precise enough to scale the programme.
+
+  **Data.** `data/case_cuped_users.csv`: one row per user with `group` (`treatment` or `holdout`), `pre_spend` (spend in the 4 weeks **before** the programme) and `post_spend` (spend during the programme).
+
+  **Your job.** Estimate the effect with a plain difference in means, then with CUPED using `pre_spend`, and compare precision. Use sample variances (`ddof=1`) and Welch-style standard errors (√(s₁²/n₁ + s₀²/n₀)).
+packages:
+- numpy
+- pandas
+files:
+- data/case_cuped_users.csv
+simulator: sim_cuped_holdout
+starter: |
+  import numpy as np
+  import pandas as pd
+
+  df = pd.read_csv("data/case_cuped_users.csv")
+  print(df.groupby("group")[["pre_spend", "post_spend"]].mean())
+questions:
+- id: naive_lift
+  prompt: Difference in mean `post_spend`, treatment minus holdout.
+  answer: 2.565788
+  tolerance: 0.01
+  relative: true
+  unit: $ per user
+- id: theta
+  prompt: CUPED θ = Cov(pre, post) / Var(pre), computed on all users pooled.
+  answer: 0.771989
+  tolerance: 0.01
+  relative: true
+- id: cuped_se
+  prompt: Standard error of the CUPED-adjusted difference in means.
+  answer: 0.239607
+  tolerance: 0.02
+  relative: true
+  unit: $
+- id: true_lift
+  prompt: Your best estimate of the true incremental spend per user (use CUPED). Accepted within ±0.5 of the planted truth.
+  answer: 2.0
+  tolerance: 0.5
+  unit: $ per user
+written_task: 'Write the readout for the loyalty lead (120–200 words): the effect, its uncertainty before and after adjustment, why the two point estimates differ, and whether the programme should scale.'
+rubric:
+- criterion: Correct effect and interval
+  points: 3
+  guidance: Reports the CUPED estimate with a 95% interval (about ±1.96 SE).
+- criterion: Explains why CUPED is valid and why estimates differ
+  points: 3
+  guidance: Pre-period data cannot be affected by the treatment; the naive estimate includes chance imbalance in pre-period spend, which CUPED removes.
+- criterion: Connects to a decision
+  points: 2
+  guidance: Compares incremental spend with programme cost or margin before recommending scale.
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import numpy as np
+  import pandas as pd
+
+  df = pd.read_csv("data/case_cuped_users.csv")
+  t = df["group"] == "treatment"
+  naive = df.loc[t, "post_spend"].mean() - df.loc[~t, "post_spend"].mean()
+  se_naive = np.sqrt(df.loc[t, "post_spend"].var() / t.sum() + df.loc[~t, "post_spend"].var() / (~t).sum())
+  theta = np.cov(df["pre_spend"], df["post_spend"])[0, 1] / df["pre_spend"].var()
+  adj = df["post_spend"] - theta * (df["pre_spend"] - df["pre_spend"].mean())
+  cuped = adj[t].mean() - adj[~t].mean()
+  se_cuped = np.sqrt(adj[t].var() / t.sum() + adj[~t].var() / (~t).sum())
+  print(json.dumps({"naive_lift": naive, "naive_se": se_naive, "theta": theta, "cuped_lift": cuped, "cuped_se": se_cuped,
+                    "variance_reduction": 1 - adj.var() / df["post_spend"].var(), "true_lift": cuped}))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** The naive difference is about $2.57 with an SE near $0.42. Pre-period spend explains a lot of post-period spend (θ ≈ 0.77), so CUPED cuts variance by about two-thirds and the SE to about $0.24. The CUPED estimate is about $2.09.
+
+  **Why they differ.** By chance the treatment group spent a little more before the programme. The naive estimate counts that as programme effect; CUPED subtracts it.
+
+  **What the simulator planted.** A true lift of $2.00 per user. The adjusted estimate is both closer and more precise, which is the case for always using pre-period covariates when you have them.

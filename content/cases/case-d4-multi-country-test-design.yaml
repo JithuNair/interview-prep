@@ -1,0 +1,101 @@
+id: case-d4-multi-country-test-design
+type: case
+track: D
+gate: D4
+difficulty: 3
+minutes: 35
+tags:
+- test-design
+- power
+- sample-size
+- multi-country
+title: Design a multi-country rollout test
+prompt: |
+  **Situation.** A new checkout flow will launch in six countries. Leadership wants a separate read for each country before rolling out there, but also wants the test to finish quickly.
+
+  **Data.** `data/case_design_countries.csv`: `country`, `daily_eligible_users` (new eligible users per day, split 50/50 between arms) and `baseline_conversion`.
+
+  **Design parameters.** Two-sided α = 0.05, power 80%, minimum detectable effect = **3% relative** lift in conversion, 50/50 split. Per arm:
+
+  n = ( z₀.₉₇₅ · √(2·p̄(1−p̄)) + z₀.₈ · √(p0(1−p0) + p1(1−p1)) )² / (p1 − p0)², with p1 = p0 × 1.03 and p̄ = (p0 + p1) / 2, rounded up.
+
+  Days needed = ⌈2n / daily eligible users⌉.
+packages:
+- pandas
+- scipy
+files:
+- data/case_design_countries.csv
+simulator: sim_test_design
+starter: |
+  import math
+  import pandas as pd
+  from scipy.stats import norm
+
+  c = pd.read_csv("data/case_design_countries.csv")
+  print(c)
+questions:
+- id: n_mx
+  prompt: Users needed per arm in MX.
+  answer: 471079.0
+  tolerance: 0.002
+  relative: true
+  unit: users
+- id: days_mx
+  prompt: Days needed in MX.
+  answer: 30.0
+  tolerance: 0.5
+  unit: days
+- id: days_de
+  prompt: Days needed in DE.
+  answer: 22.0
+  tolerance: 0.5
+  unit: days
+- id: max_days
+  prompt: If every country must reach its own sample size, how many days does the whole test take?
+  answer: 30.0
+  tolerance: 0.5
+  unit: days
+written_task: 'Propose the test plan (150–250 words): duration per country, why you would round up to whole weeks, how you would report a pooled result, and what you would do if leadership refuses to wait for the slowest country.'
+rubric:
+- criterion: Correct sizing logic
+  points: 3
+  guidance: Low-baseline countries need more users; duration depends on both traffic and baseline.
+- criterion: Practical design choices
+  points: 2
+  guidance: Rounds to full weeks for weekly cycles, randomises within country, pre-registers metrics and the pooling method.
+- criterion: Handles the trade-off
+  points: 2
+  guidance: 'Options: accept a larger MDE in slow countries, report pooled results earlier, or use sequential testing; explains the cost of each.'
+- criterion: Communicates the result for a decision-maker
+  points: 2
+  guidance: Leads with the answer and the decision it supports, states uncertainty plainly, avoids jargon.
+reference_solution: |
+  import json
+  import math
+  import pandas as pd
+  from scipy.stats import norm
+
+  c = pd.read_csv("data/case_design_countries.csv")
+  alpha, power, rel_mde = 0.05, 0.8, 0.03
+  za, zb = norm.ppf(1 - alpha / 2), norm.ppf(power)
+
+  def n_per_arm(p0):
+      p1 = p0 * (1 + rel_mde)
+      pb = (p0 + p1) / 2
+      return math.ceil((za * math.sqrt(2 * pb * (1 - pb)) + zb * math.sqrt(p0 * (1 - p0) + p1 * (1 - p1))) ** 2 / (p1 - p0) ** 2)
+
+  c["n_per_arm"] = c["baseline_conversion"].map(n_per_arm)
+  c["days"] = (2 * c["n_per_arm"] / c["daily_eligible_users"]).map(math.ceil)
+  pooled_p = (c["baseline_conversion"] * c["daily_eligible_users"]).sum() / c["daily_eligible_users"].sum()
+  pooled_days = math.ceil(2 * n_per_arm(pooled_p) / c["daily_eligible_users"].sum())
+  out = {f"n_{r.country.lower()}": int(r.n_per_arm) for r in c.itertuples()}
+  out.update({f"days_{r.country.lower()}": int(r.days) for r in c.itertuples()})
+  out.update({"max_days": int(c["days"].max()), "pooled_days": int(pooled_days)})
+  print(json.dumps(out))
+hints:
+- 'Start by looking at the data: shapes, group means and a quick plot or table.'
+- Answer the numeric questions with code in the scratchpad, then write the note.
+explanation: |
+  **Walkthrough.** Apply the formula per country. Low baselines need many users: MX (3.6% baseline) needs about 470k per arm and about 30 days, while BR (10.9%) needs about 145k and 8 days. The whole test takes as long as the slowest country unless you change its MDE or pool.
+
+  **Lessons.** A 3% relative MDE is demanding; showing leadership the duration for 3%, 5% and 10% MDEs turns a statistics question into a business trade-off. Round durations up to whole weeks so every weekday is represented equally, and decide the pooling method (for example inverse-variance weighting) before seeing results.
