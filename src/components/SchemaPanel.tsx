@@ -25,7 +25,7 @@ export default function SchemaPanel({ tables }: { tables: string[] }) {
   };
   return (
     <section aria-label="Tables for this problem" className="space-y-2">
-      <h3 className="text-sm font-semibold">Tables</h3>
+      <h2 className="text-sm font-semibold">Tables</h2>
       <div className="grid gap-2 sm:grid-cols-2">
         {tables.map((t) => (
           <div key={t} className="rounded-lg border border-slate-200 p-2 text-xs dark:border-ink-700">

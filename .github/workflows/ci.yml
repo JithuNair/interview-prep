@@ -92,8 +92,15 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: SCREENSHOTS=1 npx playwright test tests/e2e/screens.spec.ts
+      - name: Build the README GIF
+        run: |
+          pip install pillow
+          python scripts/make_gif.py docs/screens docs/measure-lab.gif
+          echo "GIF-BASE64-BEGIN"; base64 -w 0 docs/measure-lab.gif | fold -w 30000; echo; echo "GIF-BASE64-END"
       - uses: actions/upload-artifact@v4
         with:
           name: screens
-          path: docs/screens
+          path: |
+            docs/screens
+            docs/measure-lab.gif
           retention-days: 7

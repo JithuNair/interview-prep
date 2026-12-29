@@ -46,7 +46,7 @@ export default function PyResultView({ result, graded }: { result: PyRunResult; 
         </div>
       )}
       <div>
-        <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Output</h3>
+        <h2 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Output</h2>
         <pre className="max-h-72 overflow-auto rounded-lg bg-slate-100 p-3 font-mono text-[12.5px] dark:bg-ink-950">
           {result.stdout || <span className="text-slate-400">(no output)</span>}
         </pre>
