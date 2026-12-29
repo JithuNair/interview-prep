@@ -57,7 +57,7 @@ export interface MockAttempt {
 
 export interface CaseState {
   answers: Record<string, string>;
-  checked?: Record<string, boolean>;
+  checked?: Record<string, boolean | null>;
   written?: string;
   rubric?: Record<number, number>;
   code?: string;

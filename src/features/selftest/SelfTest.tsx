@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useBank, type PythonItem, type SqlItem } from '../../lib/content';
+import { useBank, dataUrl, type CaseItem, type PythonItem, type SqlItem } from '../../lib/content';
+import { runPython } from '../../engines/pyodide';
 import { gradePython, gradeSql } from '../../graders/grade';
 
 interface Row {
@@ -19,18 +20,29 @@ export default function SelfTest() {
   const [running, setRunning] = useState(false);
   const [done, setDone] = useState(false);
 
-  const run = async (only?: 'sql' | 'python') => {
+  const run = async (only?: 'sql' | 'python' | 'case') => {
     if (!bank) return;
     setRunning(true);
     setDone(false);
     setRows([]);
-    const items = bank.items.filter((i) => (only ? i.type === only : i.type === 'sql' || i.type === 'python'));
+    const items = bank.items.filter((i) => (only ? i.type === only : i.type === 'sql' || i.type === 'python' || i.type === 'case'));
     for (const it of items) {
       let row: Row;
       try {
         if (it.type === 'sql') {
           const g = await gradeSql(it as SqlItem, (it as SqlItem).solution);
           row = { id: it.id, type: 'sql', score: g.score, note: g.error ?? (g.pass ? '' : g.visible?.summary ?? '') };
+        } else if (it.type === 'case') {
+          const c = it as CaseItem;
+          const r = await runPython({ code: c.reference_solution, kind: 'stdout', grade: false }, { packages: c.packages ?? [], files: c.files.map((f) => ({ path: f, url: dataUrl(f) })) });
+          const last = r.stdout.trim().split('\n').pop() ?? '{}';
+          const ans = r.error ? {} : (JSON.parse(last) as Record<string, number>);
+          const bad = c.questions.filter((q) => {
+            const v = ans[q.id];
+            const tol = q.relative ? q.tolerance * Math.abs(q.answer) : q.tolerance;
+            return typeof v !== 'number' || Math.abs(v - q.answer) > tol + 1e-12;
+          });
+          row = { id: it.id, type: 'case', score: r.error ? 0 : 1 - bad.length / c.questions.length, note: r.error ?? bad.map((q) => `${q.id}=${ans[q.id]}`).join(', ') };
         } else {
           const r = await gradePython(it as PythonItem, (it as PythonItem).solution);
           const failed = r.tests.filter((t) => !t.passed).map((t) => t.name);
@@ -56,12 +68,13 @@ export default function SelfTest() {
     <div className="mx-auto max-w-4xl space-y-4">
       <h1 className="text-2xl font-semibold">Content self-test</h1>
       <p className="text-slate-600 dark:text-slate-300">
-        Runs every reference solution through the in-browser SQL and Python engines and graders. Every row should score 100%.
+        Runs every reference solution (SQL, Python and case labs) through the in-browser engines and graders. Every row should score 100%.
       </p>
       <div className="flex gap-2">
         <button type="button" className="btn-primary" disabled={!bank || running} onClick={() => run()}>Run all</button>
         <button type="button" className="btn-secondary" disabled={!bank || running} onClick={() => run('sql')}>SQL only</button>
         <button type="button" className="btn-secondary" disabled={!bank || running} onClick={() => run('python')}>Python only</button>
+        <button type="button" className="btn-secondary" disabled={!bank || running} onClick={() => run('case')}>Cases only</button>
       </div>
       <p role="status" data-testid="selftest-status">
         {running ? `Running… ${rows.length} done` : done ? `Finished: ${rows.length} checked, ${failures.length} failed` : 'Not started'}
