@@ -1,0 +1,23 @@
+id: mcq-c1-one-sided-test
+type: mcq
+track: C
+gate: C1
+difficulty: 3
+minutes: 2
+tags:
+- one-sided-test
+- hypothesis-testing
+title: Switching to a one-sided test after the fact
+prompt: |
+  A two-sided test of a new checkout flow gives p = 0.08. A colleague suggests reporting a one-sided test instead "because we only care whether it is better", which would give p = 0.04. What is the main problem?
+options:
+- One-sided tests are never valid.
+- Choosing the direction after seeing the data inflates the false positive rate; the hypothesis and sidedness must be fixed before the test.
+- The one-sided p-value would actually be 0.16.
+- One-sided tests need a larger sample size.
+answer:
+- 1
+explanation: |
+  A one-sided test can be legitimate when it is pre-registered, for example a non-inferiority check. Switching after seeing which way the data point effectively doubles your α. It is a form of p-hacking.
+
+  Also note that a one-sided test ignores harm in the other direction, which matters for checkout changes.

@@ -1,0 +1,24 @@
+id: mcq-c2-triggering-dilution
+type: mcq
+track: C
+gate: C2
+difficulty: 3
+minutes: 2
+tags:
+- triggering
+- dilution
+- power
+title: A change most users never see
+prompt: |
+  A test changes the payment page, which only 8% of assigned users reach. The analyst measures the effect on all assigned users. What is the main issue, and the usual fix?
+options:
+- Bias; analyse only users who completed payment.
+- 'Dilution: 92% of users contribute only noise, cutting power. Analyse users who reached the payment page (triggered users) in both arms, using the same trigger condition for control.'
+- There is no issue because randomisation was done on all users.
+- Increase α to 0.10.
+answer:
+- 1
+explanation: |
+  Users who never reach the changed page cannot be affected, so including them dilutes the effect and inflates required sample size. Triggered analysis counts only users who would have seen the change, using a counterfactual trigger in control (logging "would have seen it").
+
+  Conditioning on a **post-treatment** outcome such as "completed payment" would introduce bias; the trigger must be unaffected by the treatment.

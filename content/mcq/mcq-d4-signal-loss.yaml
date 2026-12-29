@@ -1,0 +1,25 @@
+id: mcq-d4-signal-loss
+type: mcq
+track: D
+gate: D4
+difficulty: 2
+minutes: 1.5
+tags:
+- signal-loss
+- privacy
+- measurement
+title: Measuring after signal loss
+prompt: |
+  Consent rules and mobile tracking restrictions mean you now observe only about 55% of ad-driven conversions at the user level. Select **all** measurement approaches that remain robust.
+options:
+- Geo experiments and other aggregate incrementality tests
+- Marketing mix models on aggregate spend and sales
+- First-party data from logged-in users, used with consent
+- Last-click attribution on the remaining tracked conversions, treated as complete
+answer:
+- 0
+- 1
+- 2
+multi: true
+explanation: |
+  Aggregate methods do not depend on linking individuals across sites and devices, and consented first-party data stays available. Attribution on the tracked subset is biased in unknown ways (for example, platforms with logged-in users look better), so it cannot be treated as complete.

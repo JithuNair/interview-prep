@@ -1,0 +1,25 @@
+id: mcq-c1-bootstrap-when
+type: mcq
+track: C
+gate: C1
+difficulty: 3
+minutes: 2
+tags:
+- bootstrap
+- confidence-interval
+title: When the bootstrap helps
+prompt: |
+  Select **all** situations where a bootstrap confidence interval is a sensible choice.
+options:
+- The median order value of a skewed sample, where no simple standard-error formula is handy
+- The ratio of total revenue to total sessions per variant, measured on users
+- A sample of 8 observations, where the bootstrap will fix the small sample
+- A time series of daily sales with strong autocorrelation, resampling individual days independently
+answer:
+- 0
+- 1
+multi: true
+explanation: |
+  The bootstrap shines when the statistic is awkward (medians, ratios, quantiles) and the data are independent and reasonably plentiful. For a ratio metric, resample **users** so the dependence between numerator and denominator is kept.
+
+  It does not rescue tiny samples: with 8 points, resamples can only recombine those 8 values. Resampling single days from autocorrelated data breaks the dependence and understates uncertainty; use a block bootstrap instead.

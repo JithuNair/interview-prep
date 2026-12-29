@@ -1,0 +1,22 @@
+id: mcq-c3-tree-ensembles
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 1.5
+tags:
+- random-forest
+- gradient-boosting
+- ensembles
+title: Bagging versus boosting
+prompt: |
+  Which statement correctly contrasts a random forest with gradient boosting?
+options:
+- A random forest builds trees sequentially, each fixing the previous errors; boosting averages independent trees.
+- A random forest averages many decorrelated deep trees to reduce variance; gradient boosting adds shallow trees sequentially to reduce bias, and is more sensitive to its learning rate and number of trees.
+- Both reduce bias only.
+- Gradient boosting cannot overfit.
+answer:
+- 1
+explanation: |
+  Bagging (random forests) trains trees independently on bootstrap samples with random feature subsets and averages them, mainly cutting variance. Boosting fits each new tree to the residual errors of the current ensemble, mainly cutting bias, which is why it needs tuning (learning rate, depth, early stopping) to avoid overfitting.

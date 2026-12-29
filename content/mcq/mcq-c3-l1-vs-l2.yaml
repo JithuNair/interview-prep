@@ -1,0 +1,22 @@
+id: mcq-c3-l1-vs-l2
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 1.5
+tags:
+- regularisation
+- lasso
+- ridge
+title: Lasso or ridge for 500 sparse features
+prompt: |
+  You have 500 candidate features for a conversion model and believe only a handful matter. Which regularisation is the natural first choice, and why?
+options:
+- L2 (ridge), because it sets many coefficients exactly to zero.
+- L1 (lasso), because its penalty can set coefficients exactly to zero and performs feature selection.
+- Neither; regularisation only helps neural networks.
+- L2, because it handles correlated features by picking one of them.
+answer:
+- 1
+explanation: |
+  The L1 penalty's corners push weak coefficients to exactly zero, producing sparse models. L2 shrinks all coefficients smoothly towards zero but rarely to zero, and it spreads weight across correlated features. When features are both many and correlated, elastic net combines the two.

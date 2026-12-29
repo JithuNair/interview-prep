@@ -1,0 +1,22 @@
+id: mcq-d3-data-driven-attribution
+type: mcq
+track: D
+gate: D3
+difficulty: 3
+minutes: 2
+tags:
+- data-driven-attribution
+- shapley
+- mta
+title: Data-driven attribution
+prompt: |
+  A data-driven attribution model assigns credit using Shapley values over observed paths. Which statement is fair?
+options:
+- It measures the incremental impact of each channel.
+- It splits credit more sensibly than last touch, but it still learns from observed (non-randomised) paths, so it can credit channels that reach people who would have converted anyway.
+- It does not need user-level data.
+- It is unaffected by tracking loss.
+answer:
+- 1
+explanation: |
+  Shapley-based or Markov-chain attribution compares conversion rates of paths with and without a channel. Those comparisons are observational, so targeting bias remains. They also depend on user-level tracking, which consent and cookie changes erode.

@@ -1,0 +1,22 @@
+id: mcq-d4-multi-country-test-design
+type: mcq
+track: D
+gate: D4
+difficulty: 4
+minutes: 2.5
+tags:
+- test-design
+- rollout
+- multi-country
+title: Rolling out across countries
+prompt: |
+  You will launch a loyalty programme in 6 countries and want a causal estimate in each, plus a pooled estimate. Users interact across country borders only rarely. Which design is strongest?
+options:
+- Launch everywhere and compare with last year.
+- Randomise users within each country into programme and holdout, stratified by country, with country-level power calculations; analyse per country and pool with a pre-registered method.
+- Launch in the 3 biggest countries and compare with the other 3.
+- Launch in one country and extrapolate.
+answer:
+- 1
+explanation: |
+  Within-country randomisation gives each country its own unbiased comparison and avoids confounding programme effect with country differences. Stratification guarantees balance per country, and power analysis per country tells you whether small markets need longer tests or wider intervals. Pooling (for example inverse-variance weighting or a hierarchical model) should be specified up front.

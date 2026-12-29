@@ -1,0 +1,23 @@
+id: mcq-c1-multiple-metrics
+type: mcq
+track: C
+gate: C1
+difficulty: 3
+minutes: 2
+tags:
+- multiple-testing
+- false-positives
+title: Twenty metrics on one test
+prompt: |
+  An experiment readout checks 20 independent metrics at α = 0.05, and the change truly affects none of them. What is the probability that **at least one** metric shows a "significant" result?
+options:
+- 5%
+- About 36%
+- About 64%
+- 100%
+answer:
+- 2
+explanation: |
+  P(no false positives) = 0.95²⁰ ≈ 0.36, so P(at least one) ≈ 0.64.
+
+  This is the family-wise error rate. Remedies: name one primary metric up front, treat the rest as guardrails or diagnostics, and use a correction such as Bonferroni (α/m) or Benjamini–Hochberg (controls the false discovery rate) when you genuinely test many hypotheses.

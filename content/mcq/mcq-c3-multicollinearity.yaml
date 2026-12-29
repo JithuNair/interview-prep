@@ -1,0 +1,24 @@
+id: mcq-c3-multicollinearity
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- multicollinearity
+- regression
+- vif
+title: Two nearly identical spend columns
+prompt: |
+  In a linear regression of sales on media spend, search and shopping spend have correlation 0.97. Which statement is correct?
+options:
+- Predictions on similar data become unreliable.
+- The individual coefficients for search and shopping become unstable with large standard errors, even if the model's predictions are fine.
+- The model's R² will drop sharply.
+- The coefficients are biased towards zero.
+answer:
+- 1
+explanation: |
+  Multicollinearity makes it hard to split credit between correlated predictors: small data changes swing the coefficients, and their standard errors (and VIFs) balloon. Joint effects and predictions can still be well estimated.
+
+  For budget questions you need the separate effects, so collinear channels are a major problem in marketing mix models. Remedies: priors, combining channels, or experiments that vary one channel.

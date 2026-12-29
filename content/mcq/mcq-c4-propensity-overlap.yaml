@@ -1,0 +1,22 @@
+id: mcq-c4-propensity-overlap
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- propensity-score
+- overlap
+- positivity
+title: Propensity scores near 0 and 1
+prompt: |
+  You estimate propensity scores for who received a sales call. Many treated accounts have scores above 0.98 and many control accounts below 0.02. What does this indicate?
+options:
+- An excellent propensity model, so the estimate will be precise.
+- Poor overlap (a positivity violation). Comparable treated and control units do not exist for much of the data, so weighting estimates will be unstable and rely on extrapolation.
+- The outcome model is wrong.
+- The treatment was randomised.
+answer:
+- 1
+explanation: |
+  Propensity methods need overlap: for each type of unit, some chance of being treated and some of not. Extreme scores produce huge inverse-probability weights and estimates driven by a few units. Options include trimming to the region of common support (and changing the estimand accordingly), overlap weights, or admitting the data cannot answer the question.

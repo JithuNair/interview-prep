@@ -1,0 +1,24 @@
+id: mcq-c3-precision-recall
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 1.5
+tags:
+- precision
+- recall
+- metrics
+title: Precision and recall for a retention offer
+prompt: |
+  A model flags 1,000 customers as likely to churn. 300 of them actually churn. In total, 600 customers churn. What are precision and recall?
+options:
+- Precision 30%, recall 50%
+- Precision 50%, recall 30%
+- Precision 30%, recall 60%
+- Precision 60%, recall 50%
+answer:
+- 0
+explanation: |
+  Precision = true positives / flagged = 300 / 1,000 = 30%. Recall = true positives / actual positives = 300 / 600 = 50%.
+
+  For a costly retention offer, precision tells you how much is wasted on people who would not churn; recall tells you how many churners you reach. (And whether the offer changes their behaviour is an uplift question, not a churn-prediction one.)

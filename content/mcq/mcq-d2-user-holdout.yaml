@@ -1,0 +1,22 @@
+id: mcq-d2-user-holdout
+type: mcq
+track: D
+gate: D2
+difficulty: 2
+minutes: 1.5
+tags:
+- holdout
+- incrementality
+- crm
+title: Measuring an email programme
+prompt: |
+  What is the cleanest way to measure the incremental orders driven by a weekly promotional email?
+options:
+- Compare openers with non-openers.
+- Randomly hold out a share of eligible users who receive no emails and compare orders per user between the holdout and the emailed group, counting everyone assigned regardless of opens.
+- Count orders with the email's UTM tag.
+- Compare this month with last month.
+answer:
+- 1
+explanation: |
+  A randomised holdout gives a clean counterfactual. Comparing openers with non-openers is confounded by engagement, and UTM tags credit orders that would have happened anyway. Analyse by assignment (intent-to-treat) so the comparison stays randomised.

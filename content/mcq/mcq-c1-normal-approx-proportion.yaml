@@ -1,0 +1,24 @@
+id: mcq-c1-normal-approx-proportion
+type: mcq
+track: C
+gate: C1
+difficulty: 3
+minutes: 2
+tags:
+- normal-approximation
+- proportion
+- confidence-interval
+title: A tiny conversion rate
+prompt: |
+  A new affiliate sent 300 clicks with 2 conversions (0.67%). An analyst computes a 95% Wald interval p̂ ± 1.96·√(p̂(1−p̂)/n) and gets roughly [−0.25%, 1.6%]. What is the best fix?
+options:
+- Report the interval as is; negative values are fine.
+- Use an interval designed for small counts, such as Wilson or exact (Clopper–Pearson).
+- Drop the lower bound and report only the upper bound.
+- Increase the confidence level to 99%.
+answer:
+- 1
+explanation: |
+  The normal (Wald) approximation fails when n·p̂ is small (here about 2). It can produce impossible negative rates and covers poorly. Wilson and Clopper–Pearson intervals stay within [0, 1] and behave well with few successes.
+
+  With only two conversions, the bigger message for the business is that you know very little yet.

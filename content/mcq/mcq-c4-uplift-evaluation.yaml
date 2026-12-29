@@ -1,0 +1,22 @@
+id: mcq-c4-uplift-evaluation
+type: mcq
+track: C
+gate: C4
+difficulty: 4
+minutes: 2
+tags:
+- uplift
+- qini
+- evaluation
+title: Evaluating an uplift model
+prompt: |
+  Why cannot an uplift model be evaluated with ordinary accuracy or AUC against observed outcomes?
+options:
+- Uplift models do not produce scores.
+- Each customer is observed either treated or untreated, never both, so individual uplift is never observed. Evaluation compares treated and control outcomes within score bands, for example with Qini or uplift curves on randomised data.
+- AUC only works for regression.
+- Because uplift models always overfit.
+answer:
+- 1
+explanation: |
+  This is the fundamental problem of causal inference. Uplift is evaluated at the group level: rank customers by predicted uplift, then in each top-k% bucket compare the treated and control response rates from a randomised test. A good model shows large positive differences in the top buckets.

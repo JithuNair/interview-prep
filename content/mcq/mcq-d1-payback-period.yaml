@@ -1,0 +1,24 @@
+id: mcq-d1-payback-period
+type: mcq
+track: D
+gate: D1
+difficulty: 2
+minutes: 1.5
+tags:
+- payback
+- cac
+- cash-flow
+title: CAC payback
+prompt: |
+  CAC is $90. A new customer generates $15 contribution margin per month, before churn. What is the simple (undiscounted, no-churn) payback period?
+options:
+- 3 months
+- 6 months
+- 9 months
+- 15 months
+answer:
+- 1
+explanation: |
+  Payback = CAC / monthly contribution = 90 / 15 = 6 months. Including churn lengthens it, because some customers leave before repaying.
+
+  Payback matters for cash: a business with LTV:CAC of 4 but a 30-month payback may still run out of money growing.

@@ -1,0 +1,23 @@
+id: mcq-c1-t-vs-z
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 1.5
+tags:
+- t-test
+- z-test
+title: When a t-test instead of a z-test
+prompt: |
+  When is a t-test preferred to a z-test for comparing two means?
+options:
+- When the outcome is binary
+- When the population standard deviation is unknown and estimated from the sample, especially with small samples
+- When the sample is very large
+- When the data are paired
+answer:
+- 1
+explanation: |
+  The t-distribution accounts for the extra uncertainty of estimating the standard deviation from the data. Its heavier tails matter for small samples; as n grows the t-distribution converges to the normal, so with thousands of users per arm the two tests give practically identical answers.
+
+  Pairing changes **which** t-test you use (paired vs two-sample) but does not decide t vs z.

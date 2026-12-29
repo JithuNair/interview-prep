@@ -1,0 +1,24 @@
+id: mcq-c3-linear-regression-assumptions
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 2
+tags:
+- linear-regression
+- assumptions
+- residuals
+title: A funnel-shaped residual plot
+prompt: |
+  The residuals from a regression of revenue on visits fan out: they are small for small stores and large for big stores. Which assumption is violated, and what does it affect?
+options:
+- Linearity; the coefficients are biased.
+- Homoscedasticity; the OLS coefficients remain unbiased, but the usual standard errors and p-values are unreliable.
+- Normality of the features.
+- Independence; the model must be discarded.
+answer:
+- 1
+explanation: |
+  Non-constant error variance (heteroscedasticity) does not bias OLS estimates but makes the classical standard errors wrong. Use heteroscedasticity-robust (HC) standard errors, model a transformed outcome such as log revenue, or use weighted least squares.
+
+  Note that OLS assumes nothing about the distribution of the features.

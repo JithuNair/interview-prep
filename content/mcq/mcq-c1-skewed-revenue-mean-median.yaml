@@ -1,0 +1,25 @@
+id: mcq-c1-skewed-revenue-mean-median
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 1.5
+tags:
+- skew
+- mean
+- median
+- descriptive-statistics
+title: Mean versus median basket value
+prompt: |
+  Basket values on an electronics vertical are heavily right-skewed: most baskets are small and a few are very large. Which statement is most likely true?
+options:
+- The mean is below the median.
+- The mean is above the median, and the mean is more sensitive to a few huge baskets.
+- Mean and median are equal because n is large.
+- The median is more sensitive to outliers than the mean.
+answer:
+- 1
+explanation: |
+  A long right tail pulls the mean up, so mean > median, and a single large order can move the mean noticeably while barely moving the median.
+
+  For experiments on revenue, this skew inflates variance. Common responses are winsorising or capping per-user revenue, log transforms (which change the estimand), or bootstrapping the confidence interval.

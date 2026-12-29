@@ -1,0 +1,21 @@
+id: mcq-c2-ratio-of-means-metric
+type: mcq
+track: C
+gate: C2
+difficulty: 3
+minutes: 2
+tags:
+- metric-design
+- ratio-metric
+title: Average order value as a test metric
+prompt: |
+  A treatment raises the number of orders but lowers average order value (AOV = revenue / orders). Why can AOV be misleading as a success metric here?
+options:
+- AOV is always noisier than conversion.
+- Its denominator is affected by the treatment. Extra small orders from marginal buyers lower AOV even if every user spends more, so revenue per user is the cleaner metric.
+- AOV cannot be computed per user.
+- AOV ignores refunds.
+answer:
+- 1
+explanation: |
+  Ratio metrics whose denominator changes with treatment can move in confusing directions. If treatment converts extra, lower-value orders, AOV drops while total and per-user revenue rise. Prefer per-randomisation-unit metrics (revenue per user) as decision metrics and use ratios as diagnostics.

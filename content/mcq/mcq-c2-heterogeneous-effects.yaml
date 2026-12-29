@@ -1,0 +1,22 @@
+id: mcq-c2-heterogeneous-effects
+type: mcq
+track: C
+gate: C2
+difficulty: 3
+minutes: 2
+tags:
+- heterogeneous-effects
+- segmentation
+- multiple-testing
+title: Slicing results by 30 segments
+prompt: |
+  An overall flat test is sliced into 30 segments; two segments show significant positive effects at α = 0.05. What is the most appropriate conclusion?
+options:
+- Launch to those two segments.
+- Treat them as hypotheses. With 30 slices you expect about 1.5 false positives, so confirm in a new test or with a correction before acting.
+- The overall test was wrong.
+- Segments can never have different effects.
+answer:
+- 1
+explanation: |
+  Post-hoc slicing is a multiple-comparison exercise. Real heterogeneity exists, but it should be pre-specified, corrected for, or validated in a follow-up test. Interaction tests (does the effect differ between segments?) are also more appropriate than checking each segment's significance separately.

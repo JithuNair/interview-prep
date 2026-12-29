@@ -1,0 +1,22 @@
+id: mcq-c4-sutva-spillover
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- sutva
+- spillover
+- referral
+title: A referral bonus test
+prompt: |
+  A test gives treatment users a bonus for referring friends. Many referred friends are in the control group. Which statement is most accurate?
+options:
+- The estimate of the effect on treated users' own orders is unaffected.
+- Control users are contaminated by treatment (they receive referrals), so the treatment-control difference no longer measures the full effect of launching the bonus.
+- The test should be analysed with a one-sided test.
+- The effect is overestimated in all cases.
+answer:
+- 1
+explanation: |
+  Spillovers violate SUTVA. Depending on the mechanism they can bias the difference either way. Designs that contain the network (cluster randomisation by social graph or geography) or measure spillovers explicitly are needed for features that spread between users.

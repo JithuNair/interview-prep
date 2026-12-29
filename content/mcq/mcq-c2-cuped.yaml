@@ -1,0 +1,23 @@
+id: mcq-c2-cuped
+type: mcq
+track: C
+gate: C2
+difficulty: 3
+minutes: 2
+tags:
+- cuped
+- variance-reduction
+title: What CUPED does
+prompt: |
+  You apply CUPED to an experiment on spend per user, using each user's spend in the 30 days **before** the test as the covariate. Which statement is correct?
+options:
+- It removes bias caused by imbalanced arms.
+- It reduces the variance of the treatment effect estimate in proportion to the squared correlation between pre- and post-period spend, without biasing it, because the covariate cannot be affected by treatment.
+- It increases the effect size.
+- It requires the covariate to be measured after assignment.
+answer:
+- 1
+explanation: |
+  CUPED adjusts each user's metric: Y − θ(X − X̄), with θ = Cov(X, Y) / Var(X). The variance falls by a factor of (1 − ρ²). Because X is measured before assignment, it is independent of treatment and the adjustment adds no bias.
+
+  Using a post-assignment covariate would be a mistake, since treatment could change it.

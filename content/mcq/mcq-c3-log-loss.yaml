@@ -1,0 +1,22 @@
+id: mcq-c3-log-loss
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- log-loss
+- probability
+- metrics
+title: Confidently wrong predictions
+prompt: |
+  Two churn models have the same accuracy. Model A sometimes predicts 0.99 for customers who do not churn; model B's wrong predictions are near 0.6. Which metric will clearly prefer model B?
+options:
+- Accuracy
+- Log loss (cross-entropy), which heavily penalises confident wrong probabilities
+- ROC-AUC
+- Recall at threshold 0.5
+answer:
+- 1
+explanation: |
+  Log loss is −[y·log p + (1 − y)·log(1 − p)]. A 0.99 prediction for a negative case costs −log(0.01) ≈ 4.6, while 0.6 costs −log(0.4) ≈ 0.92. Accuracy and threshold metrics only see which side of the threshold a prediction lands on.

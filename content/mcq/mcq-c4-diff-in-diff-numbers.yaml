@@ -1,0 +1,23 @@
+id: mcq-c4-diff-in-diff-numbers
+type: mcq
+track: C
+gate: C4
+difficulty: 2
+minutes: 2
+tags:
+- difference-in-differences
+- calculation
+title: Computing a DiD estimate
+prompt: |
+  Weekly orders per store: treated region 400 before and 460 after a promotion; comparison region 300 before and 330 after. What is the difference-in-differences estimate of the promotion's effect per store?
+options:
+- '+60'
+- '+30'
+- '+130'
+- +20%
+answer:
+- 1
+explanation: |
+  Treated change: 460 − 400 = +60. Comparison change: 330 − 300 = +30. DiD = 60 − 30 = +30 orders per store per week, assuming the treated region would otherwise have grown like the comparison region.
+
+  If trends are expected to be proportional rather than additive, a DiD on log orders (percentage changes) may be the better specification: +15% vs +10% here.

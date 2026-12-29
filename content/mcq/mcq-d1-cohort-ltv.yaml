@@ -1,0 +1,22 @@
+id: mcq-d1-cohort-ltv
+type: mcq
+track: D
+gate: D1
+difficulty: 3
+minutes: 2
+tags:
+- cohort
+- ltv
+- retention
+title: Why cohort curves beat averages
+prompt: |
+  Average monthly revenue per active customer has stayed flat at $30 for a year, while total actives grew. Why should LTV be estimated from acquisition cohorts instead?
+options:
+- Cohorts are easier to compute.
+- The active base mixes customers of different ages. Older, loyal customers mask newer cohorts that may churn faster or spend less, which only cohort curves reveal.
+- Averages always overstate LTV by exactly 2×.
+- Cohort analysis removes seasonality.
+answer:
+- 1
+explanation: |
+  Survivorship in the active base hides changes in new customer quality. Plotting cumulative revenue (or retention) by months since acquisition for each monthly cohort shows whether newer cohorts behave like older ones, which is what forward-looking LTV needs.

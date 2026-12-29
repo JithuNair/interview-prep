@@ -1,0 +1,21 @@
+id: mcq-c3-r-squared
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 1.5
+tags:
+- r-squared
+- model-evaluation
+title: Adding features to raise R²
+prompt: |
+  An analyst keeps adding features to a linear model and training R² rises each time, from 0.62 to 0.81. Which statement is true?
+options:
+- The model is getting better at predicting new data.
+- Training R² never decreases when you add features, even random ones; judge improvements with held-out performance or adjusted R².
+- R² above 0.8 proves the features are causal.
+- R² can only be computed for single-feature models.
+answer:
+- 1
+explanation: |
+  OLS can always set a new coefficient to zero, so training fit cannot get worse. Out-of-sample error, cross-validation or penalised criteria (adjusted R², AIC, BIC) reveal whether added complexity helps.

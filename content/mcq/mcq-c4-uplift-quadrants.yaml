@@ -1,0 +1,24 @@
+id: mcq-c4-uplift-quadrants
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- uplift
+- targeting
+- heterogeneous-effects
+title: Whom to target with a discount
+prompt: |
+  Uplift modelling groups customers by how a discount changes their behaviour. Which group should a discount campaign target?
+options:
+- 'Sure things: they buy with or without the discount.'
+- 'Persuadables: they buy only if they get the discount.'
+- 'Lost causes: they do not buy either way.'
+- 'Sleeping dogs: they are less likely to buy if contacted.'
+answer:
+- 1
+explanation: |
+  Uplift models estimate the **difference** in outcome with and without treatment for each customer. Response models that predict purchase probability tend to target sure things, which wastes the discount. Sleeping dogs are actively harmed by contact (for example, a reminder prompts a cancellation).
+
+  Uplift models need randomised training data and are evaluated with uplift (Qini) curves.

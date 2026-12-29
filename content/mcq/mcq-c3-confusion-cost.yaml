@@ -1,0 +1,23 @@
+id: mcq-c3-confusion-cost
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- confusion-matrix
+- cost-sensitive
+title: Which model to deploy
+prompt: |
+  A false negative (missed fraud) costs $200 and a false positive (blocked good order) costs $10. On the same 10,000 orders, model A has 40 FN and 300 FP; model B has 25 FN and 900 FP. Which model has the lower total cost?
+options:
+- Model A ($11,000 vs $14,000)
+- Model B ($14,000 vs $11,000)
+- They cost the same.
+- It cannot be determined without accuracy.
+answer:
+- 0
+explanation: |
+  Model A: 40 × 200 + 300 × 10 = 8,000 + 3,000 = $11,000. Model B: 25 × 200 + 900 × 10 = 5,000 + 9,000 = $14,000.
+
+  B catches more fraud but blocks far more good customers. Cost-weighted evaluation often disagrees with headline recall.

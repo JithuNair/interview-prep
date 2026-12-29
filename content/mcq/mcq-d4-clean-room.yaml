@@ -1,0 +1,22 @@
+id: mcq-d4-clean-room
+type: mcq
+track: D
+gate: D4
+difficulty: 3
+minutes: 2
+tags:
+- clean-room
+- privacy
+- first-party-data
+title: What a data clean room is for
+prompt: |
+  What is the main purpose of a data clean room in marketing measurement?
+options:
+- To store backups of the marketing warehouse.
+- To let two parties (for example an advertiser and a publisher) match and analyse their data in aggregate under privacy controls, without either side seeing the other's user-level records.
+- To remove bots from traffic.
+- To replace randomised experiments.
+answer:
+- 1
+explanation: |
+  Clean rooms allow joint analysis, such as reach overlap or conversion lift on matched audiences, while enforcing rules like minimum aggregation thresholds. They help measurement in a privacy-constrained world, but the analysis inside still needs a valid design (ideally randomised) to be causal.

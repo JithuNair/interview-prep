@@ -1,0 +1,24 @@
+id: mcq-d2-iroas-calc
+type: mcq
+track: D
+gate: D2
+difficulty: 3
+minutes: 2
+tags:
+- iroas
+- geo-lift
+- calculation
+title: iROAS from a geo test
+prompt: |
+  In a 6-week geo test, treated markets spent an extra $80,000 on display. Against the synthetic control, they produced $140,000 extra revenue at a 30% contribution margin. What are iROAS and incremental profit?
+options:
+- iROAS 1.75; incremental profit −$38,000
+- iROAS 1.75; incremental profit +$60,000
+- iROAS 0.53; incremental profit +$42,000
+- iROAS 1.75; incremental profit +$42,000
+answer:
+- 0
+explanation: |
+  iROAS = 140,000 / 80,000 = 1.75. Incremental contribution = 0.30 × 140,000 = $42,000, minus the $80,000 spend = −$38,000 over the test window.
+
+  An iROAS above 1 can still lose money once margin is applied, unless the acquired customers repeat (LTV) enough to cover the gap.

@@ -1,0 +1,21 @@
+id: mcq-c4-natural-experiment
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- natural-experiment
+- difference-in-differences
+title: A competitor exits one city
+prompt: |
+  A competitor abruptly left Recife but stayed in other Brazilian cities. You want the effect on your order volume. Which approach is most credible?
+options:
+- Compare Recife orders after the exit with Recife orders a year earlier.
+- DiD or synthetic control using comparable cities where the competitor stayed, after checking pre-exit trends.
+- Correlate the competitor's ad spend with your orders.
+- Survey customers about why they switched.
+answer:
+- 1
+explanation: |
+  An unexpected exit acts like a natural experiment. Before-and-after in Recife alone mixes the exit with seasonality and company-wide growth; comparison cities net those out under parallel trends. Check that the exit was not caused by something that also affects your demand (for example a local economic shock).

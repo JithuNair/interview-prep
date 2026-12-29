@@ -1,0 +1,24 @@
+id: mcq-c2-aa-test
+type: mcq
+track: C
+gate: C2
+difficulty: 2
+minutes: 1.5
+tags:
+- aa-test
+- experiment-platform
+title: Why run an A/A test
+prompt: |
+  Select **all** good reasons to run A/A tests on an experimentation platform.
+options:
+- To check that about 5% of A/A comparisons are significant at α = 0.05, validating the variance calculations
+- To detect sample ratio mismatches and logging bugs in the assignment pipeline
+- To measure the novelty effect of the new feature
+- To estimate metric variance for power calculations
+answer:
+- 0
+- 1
+- 3
+multi: true
+explanation: |
+  Running many A/A tests (or replaying historical data with random splits) validates that p-values are uniform under the null, catches assignment and logging bugs, and gives realistic variance for sizing. An A/A test has no new feature, so it cannot measure a novelty effect.

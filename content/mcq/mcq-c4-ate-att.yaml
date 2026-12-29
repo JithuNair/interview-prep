@@ -1,0 +1,22 @@
+id: mcq-c4-ate-att
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- ate
+- att
+- estimands
+title: ATE or ATT for a retargeting programme
+prompt: |
+  Finance asks: "Was last quarter's retargeting programme worth it for the users we actually retargeted?" Which estimand answers this?
+options:
+- The average treatment effect (ATE) across all users
+- The average treatment effect on the treated (ATT)
+- The local average treatment effect for compliers
+- The intent-to-treat effect on all eligible users
+answer:
+- 1
+explanation: |
+  The ATT is the average effect among units that received treatment, which is the right quantity for evaluating a programme as it was run. The ATE averages over everyone and matters for a decision to expand to all users. If treatment effects vary, the two can differ a lot.

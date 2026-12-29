@@ -1,0 +1,22 @@
+id: mcq-c4-collider-bias
+type: mcq
+track: C
+gate: C4
+difficulty: 4
+minutes: 2.5
+tags:
+- collider-bias
+- selection-bias
+- dag
+title: Controlling for a collider
+prompt: |
+  In a study of whether discount depth affects product rating, the analyst restricts to products that made the "featured" shelf, which requires either a deep discount or a high rating. Among featured products, deeper discounts correlate with lower ratings. What explains this?
+options:
+- Deep discounts cause low ratings.
+- Collider bias. Featured status depends on both variables, so conditioning on it creates a negative association even if discount and rating are unrelated.
+- Confounding by product category.
+- Reverse causation.
+answer:
+- 1
+explanation: |
+  A collider is a variable caused by two others. Conditioning on it (by filtering or by adding it as a control) opens a non-causal path between its causes. Among featured products, a product without a deep discount must have a high rating to be there, and vice versa, which manufactures the negative correlation.

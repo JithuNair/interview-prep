@@ -1,0 +1,22 @@
+id: mcq-d3-adstock-half-life
+type: mcq
+track: D
+gate: D3
+difficulty: 3
+minutes: 2
+tags:
+- adstock
+- half-life
+- calculation
+title: Adstock half-life
+prompt: |
+  A geometric adstock has weekly decay λ = 0.5. After how many weeks does an advertising pulse retain half its initial effect, and how many weeks until it drops below 10%?
+options:
+- Half-life 1 week; below 10% after 4 weeks
+- Half-life 2 weeks; below 10% after 10 weeks
+- Half-life 0.5 weeks; below 10% after 2 weeks
+- Half-life 1 week; below 10% after 10 weeks
+answer:
+- 0
+explanation: |
+  The effect after t weeks is 0.5ᵗ. Half-life = ln 0.5 / ln 0.5 = 1 week. 0.5³ = 0.125 and 0.5⁴ = 0.0625, so it falls below 10% at week 4.

@@ -1,0 +1,24 @@
+id: mcq-c2-randomisation-unit
+type: mcq
+track: C
+gate: C2
+difficulty: 3
+minutes: 2
+tags:
+- randomisation-unit
+- analysis-unit
+- variance
+title: Randomised by user, analysed by session
+prompt: |
+  A test randomises **users**, but the analyst computes conversion per **session** and uses a standard two-proportion z-test that treats each session as independent. What is the likely consequence?
+options:
+- The standard error is too large, so the test is conservative.
+- Sessions from the same user are correlated, so the naive standard error is too small and the false positive rate is too high.
+- Nothing, because sessions are randomised too.
+- The point estimate is biased but the standard error is fine.
+answer:
+- 1
+explanation: |
+  When the analysis unit is finer than the randomisation unit, observations are clustered. Treating them as independent understates variance.
+
+  Options: analyse at the user level, use the delta method for the ratio metric (sessions converting / sessions), or use cluster-robust standard errors or a user-level bootstrap.

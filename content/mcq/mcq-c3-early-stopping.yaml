@@ -1,0 +1,22 @@
+id: mcq-c3-early-stopping
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 1.5
+tags:
+- early-stopping
+- gradient-boosting
+- overfitting
+title: Early stopping in gradient boosting
+prompt: |
+  Why does early stopping on a validation set work as regularisation in gradient boosting?
+options:
+- It increases the learning rate.
+- It stops adding trees once validation loss stops improving, which limits model complexity before the ensemble fits noise.
+- It removes features with low importance.
+- It balances the classes.
+answer:
+- 1
+explanation: |
+  Each boosting round adds capacity. Validation loss typically falls, then rises once new trees start fitting noise. Stopping at the minimum picks the number of trees by data. Keep a separate test set, because the validation set is now part of model selection.

@@ -1,0 +1,23 @@
+id: mcq-c4-synthetic-control
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- synthetic-control
+- geo-experiments
+title: When synthetic control fits
+prompt: |
+  A brand campaign ran only in Singapore. You have weekly sales for Singapore and 15 other markets for two years. Why is synthetic control a good fit?
+options:
+- It needs no pre-period data.
+- It builds a weighted combination of untreated markets that tracks Singapore closely before the campaign, and uses that combination as the counterfactual afterwards.
+- It requires many treated units.
+- It is the same as comparing Singapore with the average of the other 15 markets.
+answer:
+- 1
+explanation: |
+  Synthetic control chooses non-negative weights on donor markets to match the treated unit's pre-period outcome path (and possibly covariates). With one treated unit and a long pre-period it is often more credible than a simple average or a single comparison market.
+
+  Check pre-period fit, run placebo tests by pretending each donor was treated, and be wary if no combination of donors resembles the treated market.

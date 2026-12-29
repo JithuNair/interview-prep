@@ -1,0 +1,22 @@
+id: mcq-c4-matching-unobservables
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- matching
+- unobserved-confounding
+- propensity-score
+title: What matching cannot fix
+prompt: |
+  You match customers who joined a premium plan to similar non-members on 40 observed covariates. Balance is excellent. Which problem remains?
+options:
+- None; good balance guarantees a causal estimate.
+- Unobserved confounders, such as motivation or an upcoming life event, may still differ between members and non-members.
+- The estimate is biased because matching discards data.
+- Matching only works with randomised data.
+answer:
+- 1
+explanation: |
+  Matching and propensity methods assume selection on observables (conditional ignorability). Balance on measured covariates says nothing about unmeasured ones. Sensitivity analyses (how strong would hidden confounding need to be to explain the effect away?) and designs that exploit external variation help.

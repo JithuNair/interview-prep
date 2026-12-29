@@ -1,0 +1,23 @@
+id: mcq-d1-blended-vs-paid-cac
+type: mcq
+track: D
+gate: D1
+difficulty: 2
+minutes: 1.5
+tags:
+- cac
+- unit-economics
+title: Blended CAC versus paid CAC
+prompt: |
+  Last month: $300,000 paid media spend, 6,000 new customers in total, of whom 2,500 came through paid channels by last-click attribution. Which statement is right?
+options:
+- Blended CAC is $120 and paid CAC is $50.
+- Blended CAC is $50 and paid CAC (by last click) is $120. Neither is incremental CAC.
+- Both CACs are $50.
+- Paid CAC must be lower than blended CAC.
+answer:
+- 1
+explanation: |
+  Blended CAC = total spend / all new customers = 300,000 / 6,000 = $50. Paid CAC = spend / paid-attributed customers = 300,000 / 2,500 = $120.
+
+  Blended CAC flatters paid media by crediting organic customers; last-click paid CAC is closer but still includes customers who would have joined anyway. Incremental CAC (spend / incremental customers from a holdout or geo test) is the number for budget decisions.

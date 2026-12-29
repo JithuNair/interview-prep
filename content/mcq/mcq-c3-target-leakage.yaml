@@ -1,0 +1,21 @@
+id: mcq-c3-target-leakage
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- leakage
+- feature-engineering
+title: A suspiciously good churn feature
+prompt: |
+  A churn model's most important feature is `cancel_reason_code`, and validation AUC is 0.998. What is the most likely problem?
+options:
+- The model needs more regularisation.
+- 'Target leakage: the reason code is only filled in once a customer has churned, so it will not exist at prediction time.'
+- The feature should be one-hot encoded.
+- The validation set is too small.
+answer:
+- 1
+explanation: |
+  Leakage happens when a feature encodes information that is only available after (or because of) the outcome. Always ask "would I know this value at the moment I need the prediction?" Build features with an as-of date before the prediction point.

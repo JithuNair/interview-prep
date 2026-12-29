@@ -1,0 +1,21 @@
+id: mcq-d2-holdout-cost
+type: mcq
+track: D
+gate: D2
+difficulty: 3
+minutes: 2
+tags:
+- holdout
+- opportunity-cost
+title: The cost of a holdout
+prompt: |
+  A 10% user holdout from all paid social campaigns costs revenue each month. Which argument best justifies keeping it?
+options:
+- Holdouts are free.
+- The cost of the holdout is usually small relative to the value of knowing true incrementality, which can reallocate a much larger budget. Size it with a power calculation instead of guessing.
+- It is required by law.
+- It always increases ROAS.
+answer:
+- 1
+explanation: |
+  The expected value of information is the point: if the holdout shows half the attributed revenue is not incremental, the budget shift is worth far more than the revenue lost from the held-out users. Power analysis keeps the holdout no larger than needed.

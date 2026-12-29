@@ -1,0 +1,22 @@
+id: mcq-d2-ghost-ads
+type: mcq
+track: D
+gate: D2
+difficulty: 4
+minutes: 2.5
+tags:
+- ghost-ads
+- conversion-lift
+- intent-to-treat
+title: Why ghost ads
+prompt: |
+  In a platform conversion-lift study, why is comparing **exposed** treatment users with the whole control group biased, and what do ghost-ad methods fix?
+options:
+- Exposure is random, so there is no bias.
+- The ad auction decides who in treatment is exposed, and exposed users differ from average users. Ghost ads log which control users *would* have been shown the ad, giving a like-for-like comparison group.
+- Ghost ads increase the number of impressions.
+- Ghost ads replace randomisation.
+answer:
+- 1
+explanation: |
+  Exposure is selected by targeting and auctions. Comparing exposed treatment users with all controls confounds the ad effect with who wins auctions. Intent-to-treat on all assigned users is unbiased but diluted; ghost ads (or PSA ads) identify the would-be-exposed controls so the exposed comparison is fair and more powerful.

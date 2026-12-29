@@ -1,0 +1,24 @@
+id: mcq-c3-feature-scaling
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 1.5
+tags:
+- feature-scaling
+- regularisation
+title: When scaling matters
+prompt: |
+  Select **all** models where standardising features usually matters.
+options:
+- Lasso or ridge regression
+- k-nearest neighbours
+- A single decision tree
+- Logistic regression trained with gradient descent
+answer:
+- 0
+- 1
+- 3
+multi: true
+explanation: |
+  Penalties treat all coefficients equally, so feature scale decides who gets shrunk. Distance-based methods (kNN, k-means) are dominated by large-scale features. Gradient descent converges much faster on standardised inputs. Trees split on thresholds and are invariant to monotonic rescaling.

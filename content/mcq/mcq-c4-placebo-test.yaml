@@ -1,0 +1,21 @@
+id: mcq-c4-placebo-test
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- placebo-test
+- robustness
+title: A placebo check for a geo study
+prompt: |
+  After estimating a large effect of a TV campaign with synthetic control in one market, which check most directly tests whether the effect could be a fluke of the method?
+options:
+- Increase the number of donor markets until the effect is significant.
+- Run the same procedure for each donor market as if it had been treated (an in-space placebo) and see whether the real market's effect stands out from the placebo distribution.
+- Report a 99% interval instead of 95%.
+- Fit a linear trend to the treated market only.
+answer:
+- 1
+explanation: |
+  Placebo tests ask: how often does the method find an effect this large where none exists? Permuting the treated unit across donors (or the treatment date across time) gives a reference distribution and a permutation-style p-value. If many placebos show similar gaps, the result is not convincing.

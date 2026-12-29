@@ -1,0 +1,22 @@
+id: mcq-d3-saturation
+type: mcq
+track: D
+gate: D3
+difficulty: 3
+minutes: 2
+tags:
+- saturation
+- hill-function
+- diminishing-returns
+title: The Hill saturation curve
+prompt: |
+  A channel's response follows a Hill curve with half-saturation point K = $50,000 per week and shape 1. Current spend is $150,000 per week. What does this imply about the next $10,000?
+options:
+- It returns the same as the average dollar.
+- It returns much less than the average dollar, because spend is three times K and the curve is flattening (diminishing returns).
+- It returns more than the average dollar.
+- Saturation curves only apply to TV.
+answer:
+- 1
+explanation: |
+  With shape 1, the response is x / (x + K). At x = 3K the curve has reached 75% of its maximum, and the marginal response there is K / (x + K)² = 1/16 of the slope at zero. Average ROI (total response / total spend) stays much higher than marginal ROI, which is why budget decisions must use marginal returns.

@@ -1,0 +1,23 @@
+id: mcq-c1-sampling-bias-survey
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 1.5
+tags:
+- sampling-bias
+- survey
+title: An in-app satisfaction survey
+prompt: |
+  An in-app survey shown only to users who opened the app this week finds 85% are satisfied. The team wants to report "85% of our customers are satisfied". What is the main problem?
+options:
+- The sample size is unknown.
+- 'Selection bias: active users differ from customers who stopped using the app, who are more likely to be dissatisfied.'
+- The survey should have used a 10-point scale.
+- The result should be reported as a median.
+answer:
+- 1
+explanation: |
+  The sampling frame (users who opened the app) excludes the people most likely to be unhappy. A bigger sample from the same frame would not fix this; the estimate would just be precisely biased.
+
+  Fixes include sampling from the full customer list, following up with lapsed users, or reporting the result honestly as "85% of weekly active users".

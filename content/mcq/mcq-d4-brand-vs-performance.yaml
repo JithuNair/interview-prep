@@ -1,0 +1,22 @@
+id: mcq-d4-brand-vs-performance
+type: mcq
+track: D
+gate: D4
+difficulty: 3
+minutes: 2
+tags:
+- brand
+- long-term-effects
+- measurement
+title: Cutting brand spend
+prompt: |
+  A CFO proposes cutting all brand video spend because attribution shows almost no conversions from it. What is the strongest counter-argument?
+options:
+- Brand video always has the highest ROI.
+- Attribution cannot see effects that work through memory and later searches. Brand effects are slow and indirect, so test the cut (for example a geo holdout over a long enough window) and look at search volume and baseline sales, not just click-based conversions.
+- Brand spend cannot be measured.
+- Cutting any channel reduces sales by the same percentage.
+answer:
+- 1
+explanation: |
+  Brand media often lifts the baseline and the efficiency of performance channels (more branded searches, higher click-through). Click-based attribution misses this. A measured cut, in a subset of markets and long enough to see slow effects, answers the question with evidence instead of attribution artefacts.

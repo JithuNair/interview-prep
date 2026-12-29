@@ -1,0 +1,22 @@
+id: mcq-d4-incrementality-vs-attribution-decision
+type: mcq
+track: D
+gate: D4
+difficulty: 3
+minutes: 2
+tags:
+- incrementality
+- decision-making
+- budget
+title: Retargeting looks amazing
+prompt: |
+  Retargeting shows last-click ROAS of 15 while prospecting shows 2. A user-level holdout finds retargeting's iROAS is 0.9 and prospecting's is 2.4. What should the budget recommendation be?
+options:
+- Shift budget to retargeting.
+- Shift budget from retargeting towards prospecting (checking prospecting's saturation), because incrementality, not attribution, measures what the spend causes.
+- Keep budgets unchanged.
+- Stop all paid media.
+answer:
+- 1
+explanation: |
+  Retargeting reaches people who already intend to buy, so it collects last-click credit for purchases that would mostly happen anyway. Incremental returns favour prospecting here. Before moving a large amount, check marginal returns on prospecting, since its iROAS will fall as spend grows.

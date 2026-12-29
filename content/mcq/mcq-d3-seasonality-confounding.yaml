@@ -1,0 +1,22 @@
+id: mcq-d3-seasonality-confounding
+type: mcq
+track: D
+gate: D3
+difficulty: 3
+minutes: 2
+tags:
+- mmm
+- seasonality
+- confounding
+title: Spending more when demand is high
+prompt: |
+  The team raises TV spend every November because demand is high. An MMM without seasonality controls will most likely:
+options:
+- underestimate TV's effect.
+- overestimate TV's effect, because November's natural demand surge is credited to the extra TV spend.
+- estimate TV correctly.
+- give TV a zero coefficient.
+answer:
+- 1
+explanation: |
+  When spend follows expected demand, spend and the baseline are confounded. MMMs include trend, seasonality and holiday terms (and other demand drivers such as price and promotions) to separate them, and experiments help further.

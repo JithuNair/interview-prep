@@ -1,0 +1,21 @@
+id: mcq-c4-ols-controls-causal
+type: mcq
+track: C
+gate: C4
+difficulty: 2
+minutes: 1.5
+tags:
+- regression
+- causal-inference
+title: When a regression coefficient is causal
+prompt: |
+  When can the coefficient on `discount_used` in a regression of next-month spend be read as the causal effect of discounts?
+options:
+- When the coefficient is statistically significant.
+- When R² is high.
+- When all confounders of discount use and spend are included (and no colliders or mediators are), or when discount use was randomised.
+- When the sample has more than 10,000 rows.
+answer:
+- 2
+explanation: |
+  Significance and fit describe estimation precision and prediction, not causality. The coefficient is causal under conditional ignorability with a correctly specified model, which is guaranteed only by randomisation and otherwise argued with a causal diagram.

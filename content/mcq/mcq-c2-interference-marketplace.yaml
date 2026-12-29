@@ -1,0 +1,25 @@
+id: mcq-c2-interference-marketplace
+type: mcq
+track: C
+gate: C2
+difficulty: 4
+minutes: 2.5
+tags:
+- interference
+- sutva
+- marketplace
+- cluster-randomisation
+title: Randomising riders in a delivery marketplace
+prompt: |
+  A delivery marketplace tests a discount by randomising **customers**. Couriers are shared across all customers in a city. Treatment customers order more, which slows delivery for everyone. What is the problem with the naive treatment-versus-control comparison?
+options:
+- It underestimates the effect because control users are less engaged.
+- Interference violates SUTVA. Control customers are affected by the treatment through shared couriers, so the comparison does not estimate the effect of launching to everyone.
+- There is no problem because assignment was random.
+- The test has too much power.
+answer:
+- 1
+explanation: |
+  The stable unit treatment value assumption (SUTVA) says one unit's outcome does not depend on others' assignments. In two-sided marketplaces, treatment units compete with control units for shared supply, so the measured difference can overstate (or distort) the global effect.
+
+  Fixes randomise at a level that contains the spillover: city or region (geo experiments), time (switchback designs), or clusters of the network.

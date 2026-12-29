@@ -1,0 +1,21 @@
+id: mcq-c3-calibration
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- calibration
+- probability
+title: Using scores as probabilities
+prompt: |
+  A gradient-boosted model ranks leads well (AUC 0.85), but among leads scored 0.8 only 45% convert. The sales team uses the scores to compute expected revenue. What is the issue and a fix?
+options:
+- The model has poor discrimination; retrain with more trees.
+- The model is poorly calibrated. Fit a calibration map (isotonic or Platt scaling) on held-out data and check a reliability curve.
+- AUC must be above 0.9 for probabilities to be valid.
+- Multiply all scores by 0.45.
+answer:
+- 1
+explanation: |
+  Discrimination (ranking) and calibration (scores matching observed frequencies) are different properties. Expected-value calculations need calibration. Isotonic regression or Platt scaling, fitted on data the model did not train on, fixes the mapping without changing the ranking; the Brier score and reliability diagrams measure it.

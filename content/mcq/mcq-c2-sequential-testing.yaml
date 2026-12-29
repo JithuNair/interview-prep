@@ -1,0 +1,21 @@
+id: mcq-c2-sequential-testing
+type: mcq
+track: C
+gate: C2
+difficulty: 4
+minutes: 2
+tags:
+- sequential-testing
+- alpha-spending
+title: Planned interim looks
+prompt: |
+  You plan a test with three interim analyses and a final one, using an O'Brien–Fleming alpha-spending function at overall α = 0.05. Which statement is correct?
+options:
+- Each look uses α = 0.05.
+- Early looks use very strict thresholds and the final look uses a threshold close to 0.05, keeping the overall false positive rate at 5%.
+- The final look uses α = 0.0125.
+- Interim looks increase the false positive rate above 5%.
+answer:
+- 1
+explanation: |
+  Alpha spending distributes the 5% error budget across looks. O'Brien–Fleming spends very little early (only huge effects stop the test), so the final boundary stays close to the fixed-horizon one. The price is a slightly larger maximum sample size than a single-look test.

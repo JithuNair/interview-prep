@@ -1,0 +1,23 @@
+id: mcq-c2-novelty-effect
+type: mcq
+track: C
+gate: C2
+difficulty: 2
+minutes: 1.5
+tags:
+- novelty-effect
+- time-effects
+title: A lift that fades
+prompt: |
+  A redesigned home feed shows a 6% lift in clicks in week 1, 3% in week 2 and 1% in week 3. What is the most likely explanation, and the right check?
+options:
+- Seasonality; compare with last year.
+- A novelty effect; existing users click the new design out of curiosity. Compare new users with existing users and look at the trend by days since first exposure.
+- A sample ratio mismatch; run a chi-square test.
+- Regression to the mean; ignore weeks 1 and 2.
+answer:
+- 1
+explanation: |
+  Novelty effects inflate early results for returning users who notice the change. New users never saw the old design, so their effect is a cleaner read of the steady state. Plotting the effect by **days since first exposure** separates novelty from calendar effects.
+
+  The opposite pattern, a change aversion dip that recovers, is also common for big UI changes.

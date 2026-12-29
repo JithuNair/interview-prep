@@ -1,0 +1,23 @@
+id: mcq-c2-srm-what-to-do
+type: mcq
+track: C
+gate: C2
+difficulty: 2
+minutes: 2
+tags:
+- srm
+- experiment-validity
+title: A 50/50 test that came out 52/48
+prompt: |
+  An experiment configured as 50/50 has 520,000 users in treatment and 480,000 in control. A chi-square test against the 50/50 split gives p < 0.0001. Treatment shows a 2% lift in orders per user. What should you do first?
+options:
+- Ship it; the lift is significant.
+- Re-weight the arms to 50/50 and recompute the lift.
+- Treat the result as untrustworthy and investigate the cause of the sample ratio mismatch before reading any metric.
+- Extend the test until the split evens out.
+answer:
+- 2
+explanation: |
+  A sample ratio mismatch (SRM) means assignment or logging differs between arms, for example a redirect that loses some control users, a bot filter that hits one arm, or a crash in the treatment app before logging. The missing users are rarely random, so every metric is suspect and re-weighting does not remove the bias.
+
+  Find the cause (by platform, browser, day, entry point), fix it, and rerun.

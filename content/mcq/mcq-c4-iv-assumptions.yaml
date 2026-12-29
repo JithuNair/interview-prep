@@ -1,0 +1,26 @@
+id: mcq-c4-iv-assumptions
+type: mcq
+track: C
+gate: C4
+difficulty: 4
+minutes: 2.5
+tags:
+- instrumental-variables
+- exclusion-restriction
+title: Server outages as an instrument
+prompt: |
+  You want the effect of push notifications on weekly orders. Random server outages blocked notifications for some users on some days. Select **all** conditions the outage must satisfy to be a valid instrument for receiving notifications.
+options:
+- 'Relevance: outages substantially change whether users receive notifications.'
+- 'Exclusion: outages affect orders only through notifications, not directly (for example, the outage must not also break the ordering app).'
+- 'Independence: outage timing is unrelated to other drivers of orders.'
+- The outage must be more common for high-value users.
+answer:
+- 0
+- 1
+- 2
+multi: true
+explanation: |
+  An instrument must shift the treatment (relevance, checkable with the first stage), be as good as random (independence), and affect the outcome only through the treatment (exclusion, not testable, argued from knowledge). If outages also slowed the app itself, exclusion fails.
+
+  IV then estimates a local average treatment effect for users whose notification receipt was changed by outages (compliers).

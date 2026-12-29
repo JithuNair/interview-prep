@@ -1,0 +1,23 @@
+id: mcq-c1-variance-of-sum
+type: mcq
+track: C
+gate: C1
+difficulty: 3
+minutes: 2
+tags:
+- variance
+- covariance
+title: Variance of total spend across two channels
+prompt: |
+  Daily spend in search has variance 100 and daily spend in social has variance 64. Their correlation is 0.5. What is the variance of total daily spend (search + social)?
+options:
+- '164'
+- '244'
+- '82'
+- '18'
+answer:
+- 1
+explanation: |
+  Var(X + Y) = Var(X) + Var(Y) + 2·Cov(X, Y), and Cov = ρ·σx·σy = 0.5 × 10 × 8 = 40.
+
+  So Var = 100 + 64 + 80 = 244. Ignoring the covariance gives 164, which is only correct for uncorrelated variables. Positive correlation adds risk; negative correlation (hedging) reduces it.

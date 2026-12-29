@@ -1,0 +1,24 @@
+id: mcq-c1-prediction-vs-confidence
+type: mcq
+track: C
+gate: C1
+difficulty: 3
+minutes: 2
+tags:
+- prediction-interval
+- confidence-interval
+- regression
+title: Forecasting next Monday's orders
+prompt: |
+  From a regression of daily orders on weekday and promotions, you want a range that will contain **next Monday's actual order count** 95% of the time. Which interval do you need?
+options:
+- The 95% confidence interval for the mean of Monday orders
+- The 95% prediction interval for a new Monday observation
+- The standard error of the Monday coefficient
+- Either; they are the same width
+answer:
+- 1
+explanation: |
+  A confidence interval covers the **expected value** of orders on Mondays; it shrinks towards zero width as data grows. A prediction interval covers a **single future observation**, so it adds the irreducible day-to-day noise and stays wide no matter how much data you have.
+
+  Using a confidence interval for a forecast is a classic way to be overconfident in operations planning.

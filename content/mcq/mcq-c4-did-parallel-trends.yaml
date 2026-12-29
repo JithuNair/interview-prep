@@ -1,0 +1,21 @@
+id: mcq-c4-did-parallel-trends
+type: mcq
+track: C
+gate: C4
+difficulty: 2
+minutes: 2
+tags:
+- difference-in-differences
+- parallel-trends
+title: The key DiD assumption
+prompt: |
+  A loyalty programme launched in Pune in April but not in Indore. You compare the change in orders per user from March to May in Pune with the change in Indore. What must hold for this difference-in-differences estimate to be causal?
+options:
+- Pune and Indore had the same order levels before April.
+- Without the programme, orders in Pune would have changed by the same amount as in Indore over the period (parallel trends).
+- Users were randomly assigned to cities.
+- Orders are normally distributed.
+answer:
+- 1
+explanation: |
+  DiD allows the levels to differ; it needs the **trends** to match in the counterfactual. You cannot test that directly, but you can check pre-period trends (an event-study plot with several pre-periods), look for other events that hit only one city, and run placebo tests on fake launch dates.

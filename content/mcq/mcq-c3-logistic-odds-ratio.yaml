@@ -1,0 +1,24 @@
+id: mcq-c3-logistic-odds-ratio
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- logistic-regression
+- odds-ratio
+- interpretation
+title: Interpreting a logistic coefficient
+prompt: |
+  In a logistic regression for conversion, the coefficient on `received_coupon` (0/1) is 0.4. Which interpretation is correct?
+options:
+- The coupon raises conversion probability by 40 percentage points.
+- The coupon multiplies the odds of converting by about e^0.4 ≈ 1.49, holding the other features fixed.
+- The coupon raises conversion probability by 40%.
+- The coupon raises the log of the probability by 0.4.
+answer:
+- 1
+explanation: |
+  Logistic coefficients act on the log-odds. Exponentiating gives an odds ratio: e^0.4 ≈ 1.49. The change in probability depends on the baseline; at a 10% baseline, odds rise from 0.111 to 0.166, so probability rises to about 14.2%.
+
+  As always, a regression coefficient is causal only if coupon receipt was randomised or confounders are controlled.

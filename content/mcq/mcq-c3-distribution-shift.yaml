@@ -1,0 +1,21 @@
+id: mcq-c3-distribution-shift
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- distribution-shift
+- monitoring
+title: A model that worked last quarter
+prompt: |
+  A lead-scoring model's precision fell from 40% to 22% after the company started buying leads from a new partner. Validation on last quarter's data still looks fine. What is the most likely cause?
+options:
+- The model has a coding bug.
+- 'Covariate shift: the new leads come from a different population than the training data, so the learned relationships no longer hold for them.'
+- The validation set is too small.
+- Precision always decays linearly.
+answer:
+- 1
+explanation: |
+  The model has not changed; the inputs have. Monitor feature distributions and performance by source, retrain with data that represent the new population, and consider source as a feature or a separate model.

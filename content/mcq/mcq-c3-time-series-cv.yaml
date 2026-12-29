@@ -1,0 +1,22 @@
+id: mcq-c3-time-series-cv
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- time-series
+- cross-validation
+- leakage
+title: Validating a demand forecast
+prompt: |
+  You build a daily demand forecast from two years of data. Which validation scheme is appropriate?
+options:
+- Shuffled 10-fold cross-validation
+- 'Rolling-origin (forward-chaining) validation: train on data up to a date, validate on the following period, and repeat'
+- Leave-one-day-out cross-validation chosen at random
+- Validate on the training data with an R² above 0.9
+answer:
+- 1
+explanation: |
+  Shuffling lets the model train on the future and validate on the past, and lagged features then leak information. Forward-chaining splits (for example `TimeSeriesSplit`) mimic how the model will be used. Leave a gap between train and validation if features use rolling windows.

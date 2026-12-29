@@ -1,0 +1,23 @@
+id: mcq-c4-rdd
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- regression-discontinuity
+- sharp-rdd
+title: A free-delivery threshold
+prompt: |
+  Customers whose 90-day spend is at least $500 get automatic gold status. You want the effect of gold status on next-quarter spend. Which approach and check fit best?
+options:
+- Compare all gold with all non-gold customers.
+- 'A regression discontinuity: compare customers just above and just below $500, and check that customers cannot precisely manipulate their spend around the cutoff (for example, a density test).'
+- An IV using total spend as the instrument.
+- A t-test on customers above $1,000 versus below $100.
+answer:
+- 1
+explanation: |
+  Near the threshold, customers are similar except for status, so the jump in outcomes at $500 estimates the local effect. The design fails if people sort themselves across the cutoff (bunching just above $500), so check the density of the running variable and balance of pre-period covariates at the threshold.
+
+  The estimate is local to customers near $500.

@@ -1,0 +1,25 @@
+id: mcq-d3-mmm-vs-mta
+type: mcq
+track: D
+gate: D3
+difficulty: 2
+minutes: 1.5
+tags:
+- mmm
+- mta
+- measurement
+title: MMM or MTA
+prompt: |
+  Select **all** strengths of marketing mix modelling compared with multi-touch attribution.
+options:
+- It covers offline channels such as TV and outdoor.
+- It works on aggregate data, so it does not need user-level tracking or cookies.
+- It gives daily, user-level optimisation signals for bidding.
+- It can include non-media drivers such as price, distribution and seasonality.
+answer:
+- 0
+- 1
+- 3
+multi: true
+explanation: |
+  MMMs are aggregate, top-down models suited to strategic budget allocation across all channels and to environments with signal loss. They are slow, coarse and need several years of weekly data or strong priors, so they do not replace platform-level signals for daily bidding.

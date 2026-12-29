@@ -1,0 +1,22 @@
+id: mcq-c3-roc-vs-pr-auc
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- roc-auc
+- pr-auc
+- class-imbalance
+title: AUC on a rare purchase event
+prompt: |
+  A purchase-propensity model is trained where only 0.3% of sessions convert. ROC-AUC is 0.92. Why might PR-AUC be more informative here?
+options:
+- ROC-AUC cannot be computed with imbalanced data.
+- With very few positives, the false positive rate stays small even when false positives vastly outnumber true positives, so ROC-AUC can look strong while precision is poor. PR-AUC focuses on the positive class.
+- PR-AUC is always higher than ROC-AUC.
+- PR-AUC does not depend on the base rate.
+answer:
+- 1
+explanation: |
+  ROC curves plot TPR against FPR; with 99.7% negatives, thousands of false positives are still a small FPR. Precision–recall curves expose that cost directly. Note that PR-AUC does depend on the base rate (a random model's PR-AUC equals the positive rate), so compare it with that baseline.

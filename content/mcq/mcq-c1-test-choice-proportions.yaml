@@ -1,0 +1,24 @@
+id: mcq-c1-test-choice-proportions
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 1.5
+tags:
+- chi-square
+- hypothesis-testing
+- test-selection
+title: Comparing signup rates across four landing pages
+prompt: |
+  You show four landing page variants to randomly assigned visitors and record whether each visitor signs up. You want to test whether signup rate differs across the four variants. Which test fits best?
+options:
+- A two-sample t-test between the best and worst variant
+- A chi-square test of independence on the 4 × 2 table of variant by signed-up
+- A paired t-test
+- A one-sample z-test on the overall signup rate
+answer:
+- 1
+explanation: |
+  The outcome is categorical (signed up or not) and there are four groups, so a chi-square test of independence on the 4 × 2 contingency table tests whether signup rate depends on variant.
+
+  Picking the best and worst variant after seeing the data and testing just those two inflates the false positive rate (a hidden multiple comparison). If the omnibus test is significant, follow up with pairwise tests and a multiple-comparison correction.

@@ -1,0 +1,24 @@
+id: mcq-c2-holdout-percentage
+type: mcq
+track: C
+gate: C2
+difficulty: 3
+minutes: 2
+tags:
+- unequal-allocation
+- power
+- holdout
+title: A 95/5 split
+prompt: |
+  Marketing wants a 95% exposed / 5% holdout split for an email programme to keep revenue high. Compared with 50/50 on the same total traffic, what happens to the precision of the lift estimate?
+options:
+- It is the same; only total sample size matters.
+- It is much worse. The variance of the difference is driven by the smaller group, so precision drops sharply.
+- It is better because more users are exposed.
+- It depends only on the baseline conversion rate.
+answer:
+- 1
+explanation: |
+  The variance of a difference in means is σ²(1/n₁ + 1/n₂). With a fixed total N, it is minimised at 50/50. At 95/5 the 1/n₂ term dominates: you need roughly 5.3 times the total traffic to match the precision of a 50/50 split.
+
+  Small holdouts can still be right when exposure is valuable; size the test (or its duration) accordingly.

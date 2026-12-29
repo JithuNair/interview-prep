@@ -1,0 +1,22 @@
+id: mcq-c3-nested-cv
+type: mcq
+track: C
+gate: C3
+difficulty: 4
+minutes: 2
+tags:
+- cross-validation
+- hyperparameter-tuning
+- optimism
+title: Reporting the tuned model's score
+prompt: |
+  You tune 200 hyperparameter combinations with 5-fold CV and report the best mean CV score as the expected performance. What is the issue?
+options:
+- None; CV scores are unbiased.
+- The best of 200 noisy estimates is optimistically biased. Use a separate test set or nested cross-validation to estimate performance of the whole tuning procedure.
+- 5 folds are too few to tune anything.
+- The score should be computed on training folds.
+answer:
+- 1
+explanation: |
+  Selecting the maximum over many candidates captures noise as well as signal. Nested CV (an inner loop to tune, an outer loop to evaluate) or an untouched test set gives an honest estimate.

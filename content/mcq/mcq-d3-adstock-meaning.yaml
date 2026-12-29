@@ -1,0 +1,22 @@
+id: mcq-d3-adstock-meaning
+type: mcq
+track: D
+gate: D3
+difficulty: 2
+minutes: 1.5
+tags:
+- adstock
+- carryover
+- mmm
+title: What adstock captures
+prompt: |
+  In a marketing mix model, a channel's geometric adstock decay is estimated at 0.7 per week. What does that mean?
+options:
+- 70% of the channel's spend is wasted.
+- About 70% of this week's advertising effect carries into next week, so effects build up over consecutive weeks of spend and fade over several weeks after it stops.
+- The channel's ROI is 0.7.
+- The channel saturates at 70% of spend.
+answer:
+- 1
+explanation: |
+  Adstock models carryover: aₜ = xₜ + 0.7·aₜ₋₁. The half-life is ln(0.5) / ln(0.7) ≈ 1.9 weeks. Ignoring carryover credits the spike week with everything and makes channels with long effects (TV, video) look worse than they are.

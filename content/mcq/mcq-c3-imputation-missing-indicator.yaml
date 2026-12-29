@@ -1,0 +1,21 @@
+id: mcq-c3-imputation-missing-indicator
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- missing-data
+- imputation
+title: Missing values that mean something
+prompt: |
+  `last_app_open_days` is missing for 30% of users, mostly people who never installed the app. What is the most sensible treatment for a churn model?
+options:
+- Drop all rows with a missing value.
+- Impute the mean and move on.
+- Impute a neutral value and add a binary `has_app` (missing) indicator so the model can learn that missingness itself is informative.
+- Replace missing values with 0, meaning "opened today".
+answer:
+- 2
+explanation: |
+  When missingness is informative (not missing at random), the fact that the value is missing is a feature. Dropping rows biases the sample; mean imputation erases the signal; imputing 0 here invents a false meaning. Fit any imputer inside the training folds.

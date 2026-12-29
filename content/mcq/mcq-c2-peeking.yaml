@@ -1,0 +1,24 @@
+id: mcq-c2-peeking
+type: mcq
+track: C
+gate: C2
+difficulty: 3
+minutes: 2
+tags:
+- peeking
+- sequential-testing
+- false-positives
+title: Checking the dashboard every morning
+prompt: |
+  A product manager checks a fixed-horizon A/B test's p-value every day for four weeks and plans to stop as soon as p < 0.05. Assuming no true effect, what happens to the false positive rate?
+options:
+- It stays at 5%, because each check uses α = 0.05.
+- It falls below 5%, because more data are used.
+- It rises well above 5%, because there are many chances to cross the threshold by noise.
+- It is undefined.
+answer:
+- 2
+explanation: |
+  The p-value of a fixed-horizon test is valid only at the planned sample size. Repeatedly checking and stopping at the first crossing gives the noise many chances; with daily looks over a month the realised false positive rate can exceed 20%.
+
+  If early stopping matters, use a method built for it: group-sequential designs with alpha spending (for example O'Brien–Fleming boundaries) or always-valid inference such as mSPRT.

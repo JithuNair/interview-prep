@@ -1,0 +1,22 @@
+id: mcq-c4-staggered-did
+type: mcq
+track: C
+gate: C4
+difficulty: 5
+minutes: 3
+tags:
+- difference-in-differences
+- staggered-adoption
+- twfe
+title: Staggered rollout and two-way fixed effects
+prompt: |
+  A feature rolled out to 12 cities in different months, and its effect grows over time after launch. An analyst runs a two-way fixed effects regression (city and month fixed effects plus a treated dummy). What is the risk?
+options:
+- None; TWFE is always unbiased under parallel trends.
+- With staggered timing and dynamic effects, TWFE uses already-treated cities as controls for later ones, which can give misleading weights (even negative ones) and a biased estimate. Use estimators designed for staggered adoption.
+- TWFE cannot handle more than two periods.
+- The standard errors are too large.
+answer:
+- 1
+explanation: |
+  Recent econometrics work showed that TWFE's single coefficient is a weighted average of many 2×2 comparisons, some of which compare newly treated with already-treated units. When effects change over time, those "forbidden comparisons" bias the estimate. Estimators such as those of Callaway–Sant'Anna or Sun–Abraham, or stacked event studies using only not-yet-treated controls, avoid this.

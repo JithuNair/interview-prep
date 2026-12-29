@@ -1,0 +1,25 @@
+id: mcq-d1-ltv-cac-ratio
+type: mcq
+track: D
+gate: D1
+difficulty: 2
+minutes: 1.5
+tags:
+- ltv
+- cac
+- unit-economics
+title: Reading an LTV:CAC ratio
+prompt: |
+  Select **all** reasons an LTV:CAC ratio of 5 can still be misleading.
+options:
+- LTV may be computed on revenue rather than contribution margin.
+- CAC may be blended, crediting paid media with organic customers.
+- LTV may assume early cohorts' retention will hold for newer cohorts acquired from colder audiences.
+- A ratio above 3 guarantees profitable growth.
+answer:
+- 0
+- 1
+- 2
+multi: true
+explanation: |
+  The ratio is only as good as its inputs: margin-based LTV, incremental or at least paid CAC, and retention assumptions that match the customers you are now buying. Marginal customers acquired by extra spend usually have lower LTV and higher CAC than the average, so the average ratio overstates the return on the next dollar.

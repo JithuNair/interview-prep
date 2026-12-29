@@ -1,0 +1,22 @@
+id: mcq-c4-backdoor
+type: mcq
+track: C
+gate: C4
+difficulty: 4
+minutes: 2.5
+tags:
+- dag
+- backdoor-criterion
+- mediators
+title: Which variables to control for
+prompt: |
+  You estimate the effect of an email campaign (E) on purchases (P). Prior engagement (G) affects both E and P. E increases site visits (V), which increase P. Which adjustment set estimates the **total** effect of E on P?
+options:
+- Control for G and V.
+- Control for G only.
+- Control for V only.
+- Control for nothing.
+answer:
+- 1
+explanation: |
+  G is a confounder on a backdoor path E ← G → P, so adjust for it. V is a mediator on the causal path E → V → P; controlling for it removes part of the effect you want to measure. The backdoor criterion: block all backdoor paths and do not adjust for descendants of the treatment.

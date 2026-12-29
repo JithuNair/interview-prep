@@ -1,0 +1,24 @@
+id: mcq-d2-geo-lift-design
+type: mcq
+track: D
+gate: D2
+difficulty: 3
+minutes: 2
+tags:
+- geo-lift
+- test-design
+title: Designing a geo-lift test
+prompt: |
+  You plan a geo test for a new streaming TV channel across 20 markets. Select **all** good design practices.
+options:
+- Choose treatment and control markets (or a synthetic control) that tracked each other closely in pre-period sales.
+- Run a power analysis on historical market-level data to pick the test length and number of treated markets.
+- Put the biggest market alone in treatment so the effect is easy to see.
+- Pre-register the primary metric, test window and analysis method.
+answer:
+- 0
+- 1
+- 3
+multi: true
+explanation: |
+  Geo tests have few units, so pre-period fit and power (simulated from history) decide whether the test can detect a realistic lift. Treating one unusual large market leaves no good counterfactual. Pre-registration avoids choosing the window or metric after seeing results.

@@ -1,0 +1,24 @@
+id: mcq-c1-ci-width-sample-size
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 1.5
+tags:
+- confidence-interval
+- sample-size
+- standard-error
+title: Halving the interval width
+prompt: |
+  A survey of 400 customers gives a 95% CI for average satisfaction of ±0.30 points. Roughly how many customers would you need for a margin of ±0.15, other things equal?
+options:
+- '800'
+- 1,200
+- 1,600
+- 3,200
+answer:
+- 2
+explanation: |
+  The margin of error scales with 1/√n. Halving it needs √n to double, so n must quadruple: 4 × 400 = 1,600.
+
+  This square-root law is why precision gets expensive: each extra decimal place of precision costs 100× the data.

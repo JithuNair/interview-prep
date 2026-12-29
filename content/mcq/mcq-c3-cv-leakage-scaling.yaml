@@ -1,0 +1,22 @@
+id: mcq-c3-cv-leakage-scaling
+type: mcq
+track: C
+gate: C3
+difficulty: 3
+minutes: 2
+tags:
+- leakage
+- cross-validation
+- preprocessing
+title: Scaling before cross-validation
+prompt: |
+  An analyst standardises all features using the mean and SD of the **full dataset**, then runs 5-fold cross-validation. Why is this a problem, and what is the fix?
+options:
+- It is fine; scaling does not use the target.
+- Information from the validation folds leaks into training through the scaling statistics. Fit preprocessing inside each fold, for example with a scikit-learn Pipeline.
+- Scaling should be done after training.
+- Use 10 folds instead.
+answer:
+- 1
+explanation: |
+  Any step that learns from data (scaling, imputation, target encoding, feature selection) must be fitted on the training folds only. For simple scaling the optimism is usually small, but for target encoding or feature selection the leak can be dramatic. A Pipeline passed to `cross_val_score` handles this automatically.

@@ -1,0 +1,24 @@
+id: mcq-d2-roas-vs-iroas
+type: mcq
+track: D
+gate: D2
+difficulty: 2
+minutes: 1.5
+tags:
+- roas
+- iroas
+- incrementality
+title: Platform ROAS versus incremental ROAS
+prompt: |
+  A brand-search campaign reports platform ROAS of 12. A geo holdout shows that turning it off loses only 15% of the attributed revenue. What is the approximate incremental ROAS?
+options:
+- '12'
+- '1.8'
+- '10.2'
+- '0.15'
+answer:
+- 1
+explanation: |
+  Incremental revenue ≈ 15% of attributed revenue, so iROAS ≈ 0.15 × 12 = 1.8. Brand search often captures people who were already looking for you and would have arrived through organic results.
+
+  Budget decisions should use iROAS (and margin), not platform ROAS.

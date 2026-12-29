@@ -1,0 +1,25 @@
+id: mcq-c2-power-variance
+type: mcq
+track: C
+gate: C2
+difficulty: 2
+minutes: 1.5
+tags:
+- power
+- variance
+- metric-design
+title: Raising power without more traffic
+prompt: |
+  Select **all** changes that increase the power of a test without adding users.
+options:
+- Use a lower-variance metric, for example capped revenue instead of raw revenue
+- Apply a pre-period covariate adjustment such as CUPED
+- Lower α from 0.05 to 0.01
+- Analyse only triggered users who could be affected
+answer:
+- 0
+- 1
+- 3
+multi: true
+explanation: |
+  Power rises when the noise falls relative to the effect: capping outliers, covariate adjustment and removing users who cannot be affected all do this. Lowering α makes significance harder to reach, which reduces power.

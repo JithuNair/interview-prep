@@ -1,0 +1,23 @@
+id: mcq-c1-law-of-large-numbers
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 1.5
+tags:
+- law-of-large-numbers
+- gamblers-fallacy
+title: After five bad days
+prompt: |
+  A campaign's daily conversion count has been below its long-run average for five days in a row, and the days are independent. A stakeholder says it is "due" for an above-average day. What is the correct response?
+options:
+- Agree; the law of large numbers forces an above-average day soon.
+- Disagree; independent days do not compensate for each other. The long-run average holds because new data dilute the streak, not because it is corrected.
+- Agree, but only if the sample is above 30 days.
+- Disagree, because the campaign must have changed.
+answer:
+- 1
+explanation: |
+  The law of large numbers says the sample average converges to the expected value as n grows. It does this by dilution, not by compensation. Expecting a correction is the gambler's fallacy.
+
+  A run of bad days can also be a real change (creative fatigue, tracking loss), so it is worth investigating, but "it is due" is not a reason.

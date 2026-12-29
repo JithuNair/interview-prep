@@ -1,0 +1,22 @@
+id: mcq-d2-pre-post-trap
+type: mcq
+track: D
+gate: D2
+difficulty: 2
+minutes: 1.5
+tags:
+- pre-post
+- seasonality
+- incrementality
+title: Pausing spend in December
+prompt: |
+  A team paused generic search ads in the first week of January and orders fell 18% versus the last week of December. They conclude generic search drives 18% of orders. What is wrong?
+options:
+- Nothing; the pause was clean.
+- A pre-post comparison across a holiday confounds the pause with seasonality. A concurrent control (other markets that kept spending, or a randomised geo split) is needed.
+- The test was too long.
+- Orders should be measured in revenue.
+answer:
+- 1
+explanation: |
+  Anything else that changed between the two periods, especially the post-holiday drop, is folded into the estimate. Running treated and control regions at the same time, ideally randomised, separates the pause effect from the calendar.

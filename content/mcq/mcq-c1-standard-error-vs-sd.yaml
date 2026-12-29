@@ -1,0 +1,23 @@
+id: mcq-c1-standard-error-vs-sd
+type: mcq
+track: C
+gate: C1
+difficulty: 1
+minutes: 1
+tags:
+- standard-error
+- standard-deviation
+title: Standard deviation or standard error
+prompt: |
+  A dashboard says "average order value: $42, SD $30, n = 900". What is the standard error of the mean?
+options:
+- $30
+- $1
+- $0.03
+- $10
+answer:
+- 1
+explanation: |
+  SE = SD / √n = 30 / 30 = $1.
+
+  The standard deviation describes the spread of individual orders. The standard error describes how precisely the average is estimated, and it shrinks as n grows.

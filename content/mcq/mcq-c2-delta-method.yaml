@@ -1,0 +1,23 @@
+id: mcq-c2-delta-method
+type: mcq
+track: C
+gate: C2
+difficulty: 4
+minutes: 2.5
+tags:
+- delta-method
+- ratio-metric
+title: Variance of click-through rate per user group
+prompt: |
+  Your metric is CTR = total clicks / total impressions in each arm, and you randomised users. Why is the delta method (or a user-level bootstrap) used to get its variance?
+options:
+- CTR is a proportion, so √(p(1−p)/n impressions) is always exact.
+- The numerator and denominator are both random sums over users and are correlated, so the variance of the ratio needs to account for both and their covariance at the user level.
+- The delta method removes the need for randomisation.
+- The delta method increases power by reducing variance.
+answer:
+- 1
+explanation: |
+  For a ratio of user-level sums, X̄/Ȳ, the delta method gives Var ≈ (1/μY²)·Var(X̄) + (μX²/μY⁴)·Var(Ȳ) − 2(μX/μY³)·Cov(X̄, Ȳ). Treating every impression as an independent Bernoulli trial ignores that impressions cluster within users and understates the variance.
+
+  It does not reduce variance; it estimates it correctly.

@@ -1,0 +1,23 @@
+id: mcq-c1-poisson-orders
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 1.5
+tags:
+- poisson
+- distributions
+title: Which distribution for hourly orders
+prompt: |
+  A dark store receives orders independently at a steady average of 12 per hour during the afternoon. Which distribution is the natural first model for the **number of orders in a given hour**?
+options:
+- Binomial with n = 12
+- Poisson with mean 12
+- Normal with mean 12 and standard deviation 12
+- Exponential with rate 12
+answer:
+- 1
+explanation: |
+  Counts of independent events in a fixed interval at a constant rate follow a Poisson distribution, whose mean and variance are both λ = 12 (so the standard deviation is √12 ≈ 3.5, not 12).
+
+  The exponential distribution describes the **time between** orders (mean 5 minutes here), not the count. A binomial needs a fixed number of trials. In practice order counts are often overdispersed (variance > mean) because the rate varies, and a negative binomial fits better.

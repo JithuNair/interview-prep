@@ -1,0 +1,21 @@
+id: mcq-c4-regression-to-mean
+type: mcq
+track: C
+gate: C4
+difficulty: 3
+minutes: 2
+tags:
+- regression-to-the-mean
+- selection
+title: Rescuing the worst stores
+prompt: |
+  The 20 stores with the lowest sales in Q1 received a coaching programme. In Q2 their sales rose 9% while the chain grew 2%. Why is this not convincing evidence that coaching works?
+options:
+- 20 stores is too few for any analysis.
+- 'Regression to the mean: stores selected for an unusually bad quarter tend to improve anyway as bad luck fades. A comparison group of similar low-Q1 stores without coaching is needed.'
+- Q2 always beats Q1.
+- Coaching effects take a year.
+answer:
+- 1
+explanation: |
+  Selecting units on an extreme value of a noisy measure guarantees that, on average, their next measurement is less extreme. Randomising coaching among the low performers, or comparing with similarly selected stores that were not coached, separates the programme effect from the statistical bounce.

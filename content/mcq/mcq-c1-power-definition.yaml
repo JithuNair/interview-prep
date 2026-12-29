@@ -1,0 +1,23 @@
+id: mcq-c1-power-definition
+type: mcq
+track: C
+gate: C1
+difficulty: 1
+minutes: 1
+tags:
+- power
+- hypothesis-testing
+title: What statistical power means
+prompt: |
+  A test is designed with 80% power to detect a 3% relative lift at α = 0.05. What does the 80% mean?
+options:
+- If the true lift is exactly 3%, the test will reach significance about 80% of the time.
+- There is an 80% chance the test result is correct.
+- 80% of users will see the treatment.
+- If the test is significant, there is an 80% chance the lift is real.
+answer:
+- 0
+explanation: |
+  Power is the probability of rejecting the null when a specific alternative is true, here a 3% lift. If the real lift is smaller, power is lower; if larger, higher.
+
+  The last option describes the positive predictive value of a significant result, which also depends on how often tested ideas actually work.

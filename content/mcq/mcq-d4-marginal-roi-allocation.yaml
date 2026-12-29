@@ -1,0 +1,21 @@
+id: mcq-d4-marginal-roi-allocation
+type: mcq
+track: D
+gate: D4
+difficulty: 3
+minutes: 2
+tags:
+- budget-allocation
+- marginal-roi
+title: Moving budget between channels
+prompt: |
+  Channel A has average ROI 3.0 and marginal ROI 1.1 at current spend. Channel B has average ROI 1.8 and marginal ROI 2.0. Where should the next dollar go, and why?
+options:
+- Channel A, because its average ROI is higher.
+- Channel B, because its marginal ROI is higher; reallocating from A to B raises total return until marginal ROIs equalise.
+- Split equally.
+- Neither; average ROI below 2 means stop spending.
+answer:
+- 1
+explanation: |
+  Average ROI describes the past; marginal ROI describes the next dollar. An optimal allocation equalises marginal ROIs across channels (subject to constraints), which usually means shifting money away from saturated channels with impressive averages.

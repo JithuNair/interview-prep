@@ -1,0 +1,24 @@
+id: mcq-c2-bayesian-ab
+type: mcq
+track: C
+gate: C2
+difficulty: 3
+minutes: 2
+tags:
+- bayesian
+- frequentist
+- ab-testing
+title: A Bayesian readout
+prompt: |
+  A Bayesian A/B analysis with a weakly informative prior reports "P(B better than A) = 0.94, expected lift +1.8%". Which statement is fair?
+options:
+- It is a direct probability statement about the hypothesis given the data and prior, which a p-value is not.
+- It is immune to peeking problems in every respect.
+- It does not depend on the prior at all.
+- 0.94 means the p-value is 0.06.
+answer:
+- 0
+explanation: |
+  Bayesian output answers the question stakeholders usually ask: how likely is B to be better, and by how much? That depends on the prior, which matters most with little data.
+
+  Bayesian methods are less sensitive to optional stopping in terms of interpretation, but stopping rules still affect frequentist properties such as how often you ship a no-effect change. P(B > A) is not 1 − p.

@@ -1,0 +1,24 @@
+id: mcq-c2-stratified-randomisation
+type: mcq
+track: C
+gate: C2
+difficulty: 3
+minutes: 2
+tags:
+- stratification
+- variance-reduction
+- randomisation
+title: Few large units
+prompt: |
+  A B2B test can only randomise 40 large merchant accounts whose revenue varies 100-fold. Which design choice most improves the precision of the estimate?
+options:
+- Simple random assignment of the 40 accounts
+- Stratified or paired randomisation on pre-period revenue, then an analysis that accounts for the strata
+- Assign the 20 biggest accounts to treatment so the effect is easier to see
+- Run the test for one day
+answer:
+- 1
+explanation: |
+  With few, very different units, simple randomisation can easily produce arms with different revenue mixes, adding variance (and chance imbalance). Stratifying or pairing on a strong pre-period predictor balances the arms by design.
+
+  Assigning the biggest accounts to treatment confounds the effect with account size.

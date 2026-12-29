@@ -1,0 +1,22 @@
+id: mcq-d3-mmm-calibration
+type: mcq
+track: D
+gate: D3
+difficulty: 4
+minutes: 2.5
+tags:
+- mmm
+- calibration
+- lift-test
+title: Calibrating an MMM with a lift test
+prompt: |
+  A geo-lift test found iROAS for paid social of 1.4 (90% interval 1.0–1.8). Your MMM's posterior ROI for paid social is 3.5. What is the most principled next step?
+options:
+- Ignore the test; the MMM uses more data.
+- 'Use the test result to calibrate the model: for example, set an informative prior on the paid-social ROI centred near 1.4, or add the experiment as a likelihood term, then refit and check how other channels move.'
+- Average the two numbers.
+- Drop paid social from the model.
+answer:
+- 1
+explanation: |
+  Experiments identify causal effects for a specific period and channel; MMMs fill in all channels over time but suffer from confounding and collinearity. Calibration combines them. Make sure the test and the model measure the same thing (same KPI, comparable spend level and period), because ROI depends on spend because of saturation.

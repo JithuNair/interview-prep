@@ -1,0 +1,24 @@
+id: mcq-c1-simpsons-paradox
+type: mcq
+track: C
+gate: C1
+difficulty: 3
+minutes: 2.5
+tags:
+- simpsons-paradox
+- aggregation
+- confounding
+title: Better in every country, worse overall
+prompt: |
+  Variant B has a higher conversion rate than variant A **in every country**, yet A has a higher conversion rate when all countries are pooled. Which explanation is most plausible?
+options:
+- The pooled numbers must contain an arithmetic error.
+- B received a much larger share of its traffic from low-converting countries, so the country mix differs between the variants.
+- The countries are too small to analyse separately.
+- Pooling always reverses the direction of an effect.
+answer:
+- 1
+explanation: |
+  This is Simpson's paradox. When the mix of a strong driver (country) differs between groups, the pooled comparison reflects the mix, not the variant.
+
+  In a properly randomised experiment each variant gets the same country mix in expectation, so this pattern is a red flag for broken randomisation or a sample ratio mismatch within segments. In observational data, compare within strata or adjust for the confounder.

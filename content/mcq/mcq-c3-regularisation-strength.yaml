@@ -1,0 +1,22 @@
+id: mcq-c3-regularisation-strength
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 1.5
+tags:
+- regularisation
+- scikit-learn
+- hyperparameters
+title: The C parameter in logistic regression
+prompt: |
+  In scikit-learn's `LogisticRegression`, what happens as you **decrease** `C` from 10 to 0.01?
+options:
+- Regularisation weakens and coefficients grow.
+- Regularisation strengthens and coefficients shrink towards zero.
+- The learning rate falls.
+- The number of iterations increases.
+answer:
+- 1
+explanation: |
+  `C` is the inverse of regularisation strength (C = 1/λ). Small C means a heavy penalty, smaller coefficients and a simpler model. Choose it by cross-validation, and scale features first so the penalty treats them comparably.

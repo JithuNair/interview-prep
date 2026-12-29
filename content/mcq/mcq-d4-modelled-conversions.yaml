@@ -1,0 +1,22 @@
+id: mcq-d4-modelled-conversions
+type: mcq
+track: D
+gate: D4
+difficulty: 3
+minutes: 2
+tags:
+- modelled-conversions
+- platform-reporting
+- signal-loss
+title: Platform modelled conversions
+prompt: |
+  An ad platform starts reporting "modelled conversions" to fill gaps from users who declined tracking. How should an analyst treat these numbers?
+options:
+- As observed facts equal to tracked conversions.
+- As estimates whose assumptions are not visible, produced by a party that sells the media. Validate them against independent measurement such as holdout or geo tests.
+- Ignore them entirely.
+- Multiply them by two.
+answer:
+- 1
+explanation: |
+  Modelled conversions can be reasonable, but they are model outputs with opaque assumptions and an incentive problem. Independent incrementality tests and aggregate backend sales give a check on whether platform reporting is drifting.

@@ -1,0 +1,23 @@
+id: mcq-d4-triangulation
+type: mcq
+track: D
+gate: D4
+difficulty: 3
+minutes: 2
+tags:
+- triangulation
+- mmm
+- experiments
+- attribution
+title: A unified measurement approach
+prompt: |
+  Which combination best describes a sound measurement framework for a large advertiser?
+options:
+- Use platform-reported ROAS for every decision.
+- Use experiments as ground truth for key channels, an MMM calibrated to those experiments for cross-channel budget allocation, and attribution for fast in-channel optimisation, checking the three against each other.
+- Run only MMMs, once a year.
+- Use last-click attribution and adjust it by gut feel.
+answer:
+- 1
+explanation: |
+  Each method answers a different question at a different speed. Experiments are the most credible but narrow; MMMs are broad but rely on assumptions; attribution is fast but observational. Triangulation uses each where it is strongest and calibrates the weaker methods to the stronger ones.

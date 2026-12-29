@@ -1,0 +1,24 @@
+id: mcq-c4-encouragement-design
+type: mcq
+track: C
+gate: C4
+difficulty: 4
+minutes: 2.5
+tags:
+- encouragement-design
+- instrumental-variables
+- itt
+title: Measuring the effect of using a feature
+prompt: |
+  You cannot force users to adopt a budgeting tool, but you randomly show half of users a prominent invitation. 30% of invited users and 5% of others adopt it. Invited users save $6 more per month on average. What is the estimated effect of **adopting** the tool for compliers?
+options:
+- $6
+- $20
+- $24
+- $1.50
+answer:
+- 2
+explanation: |
+  The intent-to-treat effect is $6. The invitation raised adoption by 30% − 5% = 25 percentage points. The Wald (IV) estimate divides ITT by the first-stage difference: $6 / 0.25 = $24 for compliers, the users who adopt only when invited.
+
+  This assumes the invitation affects savings only through adoption.

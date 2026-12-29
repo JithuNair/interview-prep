@@ -1,0 +1,22 @@
+id: mcq-c3-one-hot-dummy-trap
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 1.5
+tags:
+- one-hot-encoding
+- regression
+- collinearity
+title: One-hot encoding seven channels
+prompt: |
+  You one-hot encode a 7-level `channel` feature into 7 dummy columns and fit an OLS model **with an intercept**. What happens?
+options:
+- Nothing unusual.
+- 'Perfect multicollinearity: the 7 dummies sum to the intercept column, so coefficients are not identifiable. Drop one level as the reference.'
+- The model automatically ignores the intercept.
+- The model needs 7 intercepts.
+answer:
+- 1
+explanation: |
+  This is the dummy variable trap. Drop one category (`drop='first'` in scikit-learn's `OneHotEncoder`), so each remaining coefficient is the difference from the reference level. Regularised models and tree models are less affected, but interpretation still benefits from a clear reference.

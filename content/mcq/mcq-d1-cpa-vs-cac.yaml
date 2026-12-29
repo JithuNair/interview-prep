@@ -1,0 +1,22 @@
+id: mcq-d1-cpa-vs-cac
+type: mcq
+track: D
+gate: D1
+difficulty: 2
+minutes: 1.5
+tags:
+- cpa
+- cac
+- metrics
+title: CPA is not always CAC
+prompt: |
+  A campaign optimises for "app installs" at a $3 cost per action (CPA). Only 20% of installers place a first order. Ignoring other costs, what is the cost per acquired ordering customer?
+options:
+- $3
+- $0.60
+- $15
+- $23
+answer:
+- 2
+explanation: |
+  $3 per install / 0.2 first orders per install = $15 per ordering customer. Platform-optimised actions upstream of value can look cheap while the cost of a real customer is several times higher. Optimising for a deeper funnel event, or valuing installs by their downstream conversion, aligns bidding with the business.

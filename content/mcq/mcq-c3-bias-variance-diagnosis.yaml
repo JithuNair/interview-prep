@@ -1,0 +1,23 @@
+id: mcq-c3-bias-variance-diagnosis
+type: mcq
+track: C
+gate: C3
+difficulty: 2
+minutes: 1.5
+tags:
+- bias-variance
+- overfitting
+title: Reading train and validation error
+prompt: |
+  A churn model has training AUC 0.99 and validation AUC 0.71. Which diagnosis and action fit best?
+options:
+- High bias; add more features and reduce regularisation.
+- High variance (overfitting); add regularisation, simplify the model or get more data.
+- The validation set is too large.
+- The model is well fitted.
+answer:
+- 1
+explanation: |
+  A large gap between training and validation performance is the signature of high variance: the model has memorised the training data. Remedies reduce effective complexity (stronger regularisation, shallower trees, fewer features, early stopping) or add data.
+
+  High bias shows up as poor performance on both sets.

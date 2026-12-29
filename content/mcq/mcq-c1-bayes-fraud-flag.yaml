@@ -1,0 +1,26 @@
+id: mcq-c1-bayes-fraud-flag
+type: mcq
+track: C
+gate: C1
+difficulty: 3
+minutes: 2.5
+tags:
+- bayes
+- base-rate
+- conditional-probability
+title: A fraud flag and the base rate
+prompt: |
+  0.5% of promo redemptions are fraudulent. A rule flags 90% of fraudulent redemptions and wrongly flags 4% of legitimate ones. A redemption is flagged. Roughly what is the probability it is fraudulent?
+options:
+- About 90%
+- About 50%
+- About 10%
+- About 0.5%
+answer:
+- 2
+explanation: |
+  Bayes' rule with counts is easiest. Out of 100,000 redemptions, 500 are fraud and 450 of those are flagged. Of the 99,500 legitimate ones, 4% or 3,980 are flagged.
+
+  P(fraud | flagged) = 450 / (450 + 3,980) ≈ 0.10.
+
+  The rule's 90% hit rate is P(flag | fraud), not P(fraud | flag). With a rare event, false positives from the large legitimate pool swamp the true positives. This is the base-rate fallacy.

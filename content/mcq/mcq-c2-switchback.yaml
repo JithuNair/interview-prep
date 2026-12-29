@@ -1,0 +1,22 @@
+id: mcq-c2-switchback
+type: mcq
+track: C
+gate: C2
+difficulty: 4
+minutes: 2
+tags:
+- switchback
+- carryover
+- marketplace
+title: Testing a dispatch algorithm
+prompt: |
+  You want to test a new courier dispatch algorithm in a city where all orders share one courier pool. You choose a switchback design that alternates the algorithm for the whole city every hour. What is the main design risk to manage?
+options:
+- Sample ratio mismatch between users
+- 'Carryover: the state left by one period (courier positions, backlog) affects the next, so you may need buffer periods or longer windows'
+- Novelty effects among customers
+- The test cannot be randomised
+answer:
+- 1
+explanation: |
+  Switchbacks remove spillover between simultaneous arms by giving all units the same treatment at a time, then randomising the time blocks. The cost is carryover between adjacent blocks and fewer effective units (blocks, not orders), so the analysis should use block-level variance and possibly discard boundary periods.

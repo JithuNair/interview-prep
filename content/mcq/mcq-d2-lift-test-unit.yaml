@@ -1,0 +1,22 @@
+id: mcq-d2-lift-test-unit
+type: mcq
+track: D
+gate: D2
+difficulty: 3
+minutes: 2
+tags:
+- incrementality
+- test-design
+- cross-device
+title: User-level or geo-level for a TV test
+prompt: |
+  Why are TV and out-of-home campaigns usually tested with geo experiments rather than user-level holdouts?
+options:
+- Geo tests always have more power.
+- You cannot randomise individual exposure to broadcast media, so the smallest unit you can control is a geographic area.
+- User-level tests are illegal.
+- TV has no measurable effect at the user level.
+answer:
+- 1
+explanation: |
+  Randomisation must happen at the level where you control exposure. Broadcast and outdoor media can be switched on or off by region, not by person. The same logic applies to channels where cross-device tracking or consent gaps make user-level assignment unreliable.

@@ -1,0 +1,24 @@
+id: mcq-d1-break-even-roas
+type: mcq
+track: D
+gate: D1
+difficulty: 3
+minutes: 2
+tags:
+- roas
+- break-even
+- margin
+title: Break-even ROAS
+prompt: |
+  An e-commerce category has a 25% contribution margin on revenue. Ignoring repeat purchases, what ROAS (revenue / ad spend) does a campaign need to break even on first orders?
+options:
+- '1.0'
+- '2.5'
+- '4.0'
+- '0.25'
+answer:
+- 2
+explanation: |
+  Each $1 of revenue yields $0.25 of contribution. To cover $1 of spend you need $4 of revenue, so break-even ROAS = 1 / margin = 4.0.
+
+  A ROAS of 3.0 looks healthy on a dashboard but loses money on first orders here, unless repeat purchases (LTV) or incrementality considerations change the picture.

@@ -1,0 +1,24 @@
+id: mcq-d1-ltv-simple
+type: mcq
+track: D
+gate: D1
+difficulty: 3
+minutes: 2.5
+tags:
+- ltv
+- retention
+- contribution-margin
+title: A simple LTV
+prompt: |
+  A subscription box earns $40 revenue per month with a 35% contribution margin. Monthly retention is 90% (constant), and you ignore discounting. What is the expected lifetime contribution per new subscriber?
+options:
+- $140
+- $400
+- $126
+- $14
+answer:
+- 0
+explanation: |
+  Monthly contribution = 0.35 × $40 = $14. With constant retention r, expected lifetime in months is 1 / (1 − r) = 10, counting the first month. LTV ≈ $14 × 10 = $140.
+
+  Using revenue ($400) instead of margin overstates what you can afford to pay to acquire a customer. Real retention curves usually flatten after early churn, so cohort-based LTV is better than a single constant rate.

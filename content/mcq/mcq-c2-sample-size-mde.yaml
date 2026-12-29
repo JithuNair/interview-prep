@@ -1,0 +1,24 @@
+id: mcq-c2-sample-size-mde
+type: mcq
+track: C
+gate: C2
+difficulty: 2
+minutes: 1.5
+tags:
+- mde
+- sample-size
+- power
+title: Detecting a smaller effect
+prompt: |
+  A test is sized to detect a 4% relative lift with 80% power. The team now wants to detect a 2% lift with the same power and α. Roughly how does the required sample size change?
+options:
+- It doubles.
+- It quadruples.
+- It halves.
+- It stays the same.
+answer:
+- 1
+explanation: |
+  Required n scales with 1 / MDE². Halving the minimum detectable effect multiplies the sample size by four.
+
+  That is why "can we detect a 0.5% lift?" is usually a question about traffic and test duration, not about statistics.
