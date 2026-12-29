@@ -1,0 +1,13 @@
+id: fc-causal-marketer
+type: flashcard
+track: C
+gate: C4
+difficulty: 1
+minutes: 0.5
+tags:
+- confounding
+- communication
+title: Correlation versus causation for a marketer
+prompt: Explain why "app users spend more" does not mean the app causes spending.
+card_kind: marketer
+explanation: '"Our best customers are the ones who bother to install the app, so app users would spend more even if the app did nothing. To know what the app itself adds, we need to compare similar customers, ideally through a randomised push to install."'

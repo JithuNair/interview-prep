@@ -1,0 +1,12 @@
+id: fc-l1-l2-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- regularisation
+title: L1 versus L2
+prompt: Contrast L1 (lasso) and L2 (ridge) penalties.
+card_kind: definition
+explanation: L1 adds λΣ|β| and sets some coefficients exactly to zero (feature selection). L2 adds λΣβ² and shrinks smoothly, sharing weight among correlated features. Elastic net mixes both.

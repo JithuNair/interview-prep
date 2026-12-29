@@ -1,0 +1,13 @@
+id: fc-sql-median
+type: flashcard
+track: A
+gate: A3
+difficulty: 2
+minutes: 0.5
+tags:
+- sql
+- percentiles
+title: Medians in SQL
+prompt: How do you compute a median in PostgreSQL-style SQL?
+card_kind: definition
+explanation: 'PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x) for an interpolated median, PERCENTILE_DISC for an actual value. Without them: rank rows and average the middle one or two.'

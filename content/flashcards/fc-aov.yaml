@@ -1,0 +1,12 @@
+id: fc-aov
+type: flashcard
+track: D
+gate: D1
+difficulty: 1
+minutes: 0.5
+tags:
+- metrics
+title: AOV
+prompt: How is average order value computed?
+card_kind: formula
+explanation: AOV = revenue / number of orders (a ratio of sums, not an average of per-customer averages).

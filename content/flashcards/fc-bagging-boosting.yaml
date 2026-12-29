@@ -1,0 +1,12 @@
+id: fc-bagging-boosting
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- ensembles
+title: Bagging versus boosting
+prompt: Contrast bagging and boosting.
+card_kind: definition
+explanation: Bagging (random forests) averages independently trained models to reduce variance. Boosting fits models sequentially on residual errors to reduce bias and needs tuning to avoid overfitting.

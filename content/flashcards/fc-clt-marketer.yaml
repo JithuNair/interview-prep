@@ -1,0 +1,13 @@
+id: fc-clt-marketer
+type: flashcard
+track: C
+gate: C1
+difficulty: 2
+minutes: 0.5
+tags:
+- clt
+- communication
+title: CLT for a marketer
+prompt: Explain why averages of skewed revenue still behave nicely, in plain words.
+card_kind: marketer
+explanation: '"Individual orders are all over the place, but if you average enough of them, the average itself settles into a predictable bell shape. That lets us put a sensible margin of error around averages even when single orders are wild."'

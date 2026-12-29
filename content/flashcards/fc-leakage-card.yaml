@@ -1,0 +1,12 @@
+id: fc-leakage-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- leakage
+title: Data leakage
+prompt: What is leakage, with two examples?
+card_kind: definition
+explanation: 'Information unavailable at prediction time sneaking into training. Examples: a feature recorded after the outcome (cancellation reason), or scaling/encoding fitted on the full dataset before splitting.'

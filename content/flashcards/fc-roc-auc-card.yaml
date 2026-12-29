@@ -1,0 +1,13 @@
+id: fc-roc-auc-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 2
+minutes: 0.5
+tags:
+- metrics
+- roc-auc
+title: ROC-AUC
+prompt: What does ROC-AUC measure?
+card_kind: definition
+explanation: The probability that a randomly chosen positive is scored above a randomly chosen negative. It measures ranking quality, independent of threshold and calibration.

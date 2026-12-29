@@ -1,0 +1,12 @@
+id: fc-poisson
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- distributions
+title: Poisson distribution
+prompt: When is a Poisson model natural, and what are its mean and variance?
+card_kind: formula
+explanation: For counts of independent events at a constant rate in an interval. Mean = variance = λ. Overdispersed counts (variance > mean) suggest a negative binomial.

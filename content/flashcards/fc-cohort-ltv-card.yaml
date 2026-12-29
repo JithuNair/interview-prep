@@ -1,0 +1,13 @@
+id: fc-cohort-ltv-card
+type: flashcard
+track: D
+gate: D1
+difficulty: 1
+minutes: 0.5
+tags:
+- ltv
+- cohort
+title: Cohort LTV curves
+prompt: Why estimate LTV from acquisition cohorts?
+card_kind: definition
+explanation: Cohorts show cumulative value by age for comparable customers, revealing whether newer cohorts (often acquired more expensively) behave like older ones.

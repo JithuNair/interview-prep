@@ -1,0 +1,13 @@
+id: fc-py-transform-vs-agg
+type: flashcard
+track: B
+gate: B1
+difficulty: 2
+minutes: 0.5
+tags:
+- pandas
+- groupby
+title: groupby transform versus agg
+prompt: What is the difference between groupby().agg and groupby().transform?
+card_kind: definition
+explanation: agg returns one row per group; transform returns a result aligned to the original rows (same length), handy for adding group totals or ranks as a new column.

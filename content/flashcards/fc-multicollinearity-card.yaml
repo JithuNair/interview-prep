@@ -1,0 +1,12 @@
+id: fc-multicollinearity-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- multicollinearity
+title: Multicollinearity
+prompt: What does multicollinearity do to a linear regression?
+card_kind: definition
+explanation: Inflates the variance of individual coefficients (high VIF) and makes them unstable or sign-flipping, while predictions can stay fine.

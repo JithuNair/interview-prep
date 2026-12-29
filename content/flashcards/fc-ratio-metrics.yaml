@@ -1,0 +1,12 @@
+id: fc-ratio-metrics
+type: flashcard
+track: C
+gate: C2
+difficulty: 2
+minutes: 0.5
+tags:
+- metric-design
+title: Ratio metrics as decision metrics
+prompt: Why prefer per-user metrics over ratios like AOV for decisions?
+card_kind: definition
+explanation: When treatment changes the denominator (number of orders), a ratio can move against the business outcome. Per-randomisation-unit metrics (revenue per user) avoid that.

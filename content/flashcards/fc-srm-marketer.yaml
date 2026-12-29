@@ -1,0 +1,13 @@
+id: fc-srm-marketer
+type: flashcard
+track: C
+gate: C2
+difficulty: 1
+minutes: 0.5
+tags:
+- srm
+- communication
+title: SRM for a marketer
+prompt: Explain an SRM to a marketing lead.
+card_kind: marketer
+explanation: '"We asked for a 50/50 split and got 52/48, which is too lopsided to be chance. Something in the setup is dropping people from one group, so the results aren''t comparing like with like. We need to fix it before trusting any number."'

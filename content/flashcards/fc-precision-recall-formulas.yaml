@@ -1,0 +1,12 @@
+id: fc-precision-recall-formulas
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- metrics
+title: Precision, recall, F1
+prompt: Formulas for precision, recall and F1?
+card_kind: formula
+explanation: Precision = TP/(TP+FP). Recall = TP/(TP+FN). F1 = 2PR/(P+R).

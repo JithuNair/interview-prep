@@ -1,0 +1,12 @@
+id: fc-modelled-conv-card
+type: flashcard
+track: D
+gate: D4
+difficulty: 2
+minutes: 0.5
+tags:
+- signal-loss
+title: Modelled conversions
+prompt: What are platform modelled conversions and how should you treat them?
+card_kind: definition
+explanation: Estimates of conversions that tracking can no longer observe. Treat them as model output and validate against independent incrementality tests.

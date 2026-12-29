@@ -1,0 +1,12 @@
+id: fc-ate-att-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- estimands
+title: ATE, ATT, LATE
+prompt: Define ATE, ATT and LATE.
+card_kind: definition
+explanation: 'ATE: average effect over everyone. ATT: average effect among those treated. LATE: average effect among compliers whose treatment is changed by an instrument.'

@@ -1,0 +1,12 @@
+id: fc-interference-card
+type: flashcard
+track: C
+gate: C2
+difficulty: 2
+minutes: 0.5
+tags:
+- interference
+title: Interference
+prompt: What is interference in an experiment and when is it common?
+card_kind: definition
+explanation: One unit's treatment affects another unit's outcome (a SUTVA violation). Common in marketplaces with shared supply, social features, and shared budgets or auctions.

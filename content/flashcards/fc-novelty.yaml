@@ -1,0 +1,12 @@
+id: fc-novelty
+type: flashcard
+track: C
+gate: C2
+difficulty: 2
+minutes: 0.5
+tags:
+- novelty-effect
+title: Novelty and primacy effects
+prompt: What are novelty and primacy (change-aversion) effects?
+card_kind: definition
+explanation: 'Novelty: users engage more with something new, inflating early results. Primacy: users dislike change at first, depressing early results. Both fade, so look at effects by days since exposure and at new users.'

@@ -1,0 +1,12 @@
+id: fc-ghost-ads-card
+type: flashcard
+track: D
+gate: D2
+difficulty: 3
+minutes: 0.5
+tags:
+- conversion-lift
+title: Ghost ads
+prompt: What problem do ghost ads solve?
+card_kind: definition
+explanation: They identify control users who would have been exposed had they been in treatment, enabling a fair exposed-vs-would-be-exposed comparison without diluting by unreachable users.

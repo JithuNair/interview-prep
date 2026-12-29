@@ -1,0 +1,12 @@
+id: fc-exponential
+type: flashcard
+track: C
+gate: C1
+difficulty: 2
+minutes: 0.5
+tags:
+- distributions
+title: Exponential distribution
+prompt: What does the exponential distribution model, and what is its key property?
+card_kind: definition
+explanation: 'Waiting times between Poisson events (mean 1/λ). It is memoryless: P(T > s + t | T > s) = P(T > t).'

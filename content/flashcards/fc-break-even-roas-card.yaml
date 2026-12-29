@@ -1,0 +1,13 @@
+id: fc-break-even-roas-card
+type: flashcard
+track: D
+gate: D1
+difficulty: 1
+minutes: 0.5
+tags:
+- roas
+- margin
+title: Break-even ROAS
+prompt: What ROAS breaks even on first orders at contribution margin m?
+card_kind: formula
+explanation: 1 / m. At a 25% margin you need ROAS 4 to break even.

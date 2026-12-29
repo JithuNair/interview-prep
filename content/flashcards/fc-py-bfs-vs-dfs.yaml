@@ -1,0 +1,13 @@
+id: fc-py-bfs-vs-dfs
+type: flashcard
+track: B
+gate: B2
+difficulty: 2
+minutes: 0.5
+tags:
+- algorithms
+- graphs
+title: BFS versus DFS
+prompt: When must you use breadth-first rather than depth-first search?
+card_kind: definition
+explanation: 'For shortest paths in unweighted graphs: BFS visits nodes in order of distance. DFS is fine for reachability, cycle detection and topological sorts.'

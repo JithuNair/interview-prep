@@ -1,0 +1,13 @@
+id: fc-wald-estimator
+type: flashcard
+track: C
+gate: C4
+difficulty: 3
+minutes: 0.5
+tags:
+- iv
+- late
+title: Wald (IV) estimator
+prompt: With a binary instrument Z, what is the IV estimate of the treatment effect?
+card_kind: formula
+explanation: '(E[Y|Z=1] − E[Y|Z=0]) / (E[D|Z=1] − E[D|Z=0]): the ITT effect divided by the first-stage effect. It estimates the LATE for compliers.'

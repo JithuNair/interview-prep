@@ -1,0 +1,13 @@
+id: fc-ci-diff-proportions
+type: flashcard
+track: C
+gate: C1
+difficulty: 2
+minutes: 0.5
+tags:
+- confidence-interval
+- proportions
+title: CI for a difference in proportions
+prompt: 95% CI for p̂₂ − p̂₁ (unpooled)?
+card_kind: formula
+explanation: (p̂₂ − p̂₁) ± 1.96 · √(p̂₁(1−p̂₁)/n₁ + p̂₂(1−p̂₂)/n₂).

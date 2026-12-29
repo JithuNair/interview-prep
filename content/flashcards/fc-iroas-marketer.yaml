@@ -1,0 +1,13 @@
+id: fc-iroas-marketer
+type: flashcard
+track: D
+gate: D2
+difficulty: 1
+minutes: 0.5
+tags:
+- iroas
+- communication
+title: iROAS for a marketer
+prompt: Explain the gap between platform ROAS 12 and iROAS 1.8 for brand search.
+card_kind: marketer
+explanation: '"Most people clicking our brand ad were already searching for us and would have arrived through the free link anyway. The ad gets credit for all of them, but only about one in seven sales actually needed it."'

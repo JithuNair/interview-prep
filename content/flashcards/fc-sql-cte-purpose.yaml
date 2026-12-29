@@ -1,0 +1,13 @@
+id: fc-sql-cte-purpose
+type: flashcard
+track: A
+gate: A2
+difficulty: 1
+minutes: 0.5
+tags:
+- sql
+- cte
+title: Why use CTEs
+prompt: Why do analysts lean on CTEs (WITH clauses) in long queries?
+card_kind: definition
+explanation: They name intermediate steps, so a multi-step definition reads top to bottom, each step can be checked on its own, and a step can be reused. Most engines inline them, so they cost nothing extra.

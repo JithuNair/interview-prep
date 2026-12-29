@@ -1,0 +1,12 @@
+id: fc-log-loss-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 2
+minutes: 0.5
+tags:
+- metrics
+title: Log loss
+prompt: Write the binary log loss.
+card_kind: formula
+explanation: −(1/n) Σ [y log p + (1 − y) log(1 − p)]. It heavily penalises confident wrong predictions.

@@ -1,0 +1,13 @@
+id: fc-unit-econ-marketer
+type: flashcard
+track: D
+gate: D1
+difficulty: 1
+minutes: 0.5
+tags:
+- roas
+- communication
+title: Unit economics for a marketer
+prompt: Explain why a 3× ROAS campaign can lose money.
+card_kind: marketer
+explanation: '"ROAS counts revenue, but we keep only about a quarter of each order after product and delivery costs. At 3× ROAS we earn $0.75 of margin per $1 spent on the first order, so we lose money unless customers come back."'

@@ -1,0 +1,13 @@
+id: fc-sql-cohort-retention
+type: flashcard
+track: A
+gate: A3
+difficulty: 3
+minutes: 0.5
+tags:
+- sql
+- cohort
+title: Cohort retention query shape
+prompt: What are the building blocks of a cohort retention query?
+card_kind: definition
+explanation: 1) Assign each user a cohort (first activity or signup period). 2) Cohort sizes from the full user list. 3) Distinct (user, period offset) activity. 4) Active users per cohort and offset divided by cohort size.

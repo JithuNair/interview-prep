@@ -1,0 +1,12 @@
+id: fc-cac-formula
+type: flashcard
+track: D
+gate: D1
+difficulty: 1
+minutes: 0.5
+tags:
+- cac
+title: CAC
+prompt: How is customer acquisition cost computed, and which variants exist?
+card_kind: formula
+explanation: CAC = acquisition spend / new customers. Blended CAC uses all new customers; paid CAC uses paid-attributed ones; incremental CAC uses customers caused by the spend.

@@ -1,0 +1,12 @@
+id: fc-incrementality-card
+type: flashcard
+track: D
+gate: D2
+difficulty: 1
+minutes: 0.5
+tags:
+- incrementality
+title: Incrementality
+prompt: What is incrementality in marketing measurement?
+card_kind: definition
+explanation: The outcome caused by marketing compared with what would have happened without it (the counterfactual), measured with holdouts, geo tests or conversion-lift studies.

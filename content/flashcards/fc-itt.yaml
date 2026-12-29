@@ -1,0 +1,12 @@
+id: fc-itt
+type: flashcard
+track: C
+gate: C4
+difficulty: 1
+minutes: 0.5
+tags:
+- itt
+title: Intent-to-treat
+prompt: What is an intent-to-treat analysis?
+card_kind: definition
+explanation: Comparing groups by random assignment regardless of actual exposure or compliance. It stays unbiased and measures the effect of offering the treatment.

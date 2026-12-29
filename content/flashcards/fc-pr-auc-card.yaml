@@ -1,0 +1,13 @@
+id: fc-pr-auc-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 2
+minutes: 0.5
+tags:
+- metrics
+- pr-auc
+title: PR-AUC
+prompt: When is PR-AUC preferable to ROC-AUC?
+card_kind: definition
+explanation: With rare positives, where false positives matter. PR-AUC focuses on the positive class; its baseline equals the positive rate.

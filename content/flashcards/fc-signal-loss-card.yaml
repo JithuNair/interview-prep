@@ -1,0 +1,12 @@
+id: fc-signal-loss-card
+type: flashcard
+track: D
+gate: D4
+difficulty: 1
+minutes: 0.5
+tags:
+- signal-loss
+title: Signal loss
+prompt: What is signal loss in digital marketing measurement?
+card_kind: definition
+explanation: Loss of user-level tracking from cookie restrictions, app-tracking consent and privacy rules, which shrinks and biases attribution data.

@@ -1,0 +1,12 @@
+id: fc-did-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 1
+minutes: 0.5
+tags:
+- did
+title: Difference-in-differences
+prompt: Write the DiD estimator.
+card_kind: formula
+explanation: (Ȳ_treated,post − Ȳ_treated,pre) − (Ȳ_control,post − Ȳ_control,pre). Causal under parallel trends.

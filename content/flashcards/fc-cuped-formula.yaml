@@ -1,0 +1,12 @@
+id: fc-cuped-formula
+type: flashcard
+track: C
+gate: C2
+difficulty: 2
+minutes: 0.5
+tags:
+- cuped
+title: CUPED
+prompt: Write the CUPED adjustment and its variance reduction.
+card_kind: formula
+explanation: Y_adj = Y − θ(X − X̄), θ = Cov(X, Y)/Var(X). Var(Y_adj) = Var(Y)(1 − ρ²).

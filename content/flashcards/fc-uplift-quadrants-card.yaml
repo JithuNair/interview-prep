@@ -1,0 +1,12 @@
+id: fc-uplift-quadrants-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 1
+minutes: 0.5
+tags:
+- uplift
+title: The four uplift groups
+prompt: Name the four customer groups in uplift modelling.
+card_kind: definition
+explanation: Persuadables (act only if treated), sure things (act anyway), lost causes (never act), sleeping dogs (less likely to act if treated).

@@ -1,0 +1,13 @@
+id: fc-py-neg-scoring
+type: flashcard
+track: B
+gate: B4
+difficulty: 1
+minutes: 0.5
+tags:
+- scikit-learn
+- metrics
+title: Negative scoring in scikit-learn
+prompt: Why does scikit-learn report 'neg_mean_squared_error'?
+card_kind: definition
+explanation: Its model selection tools maximise scores, so loss metrics are negated. Flip the sign before reporting RMSE or MSE.

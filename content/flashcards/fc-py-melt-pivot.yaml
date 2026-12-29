@@ -1,0 +1,13 @@
+id: fc-py-melt-pivot
+type: flashcard
+track: B
+gate: B1
+difficulty: 1
+minutes: 0.5
+tags:
+- pandas
+- reshape
+title: melt and pivot
+prompt: How do you go from wide to long and back in pandas?
+card_kind: definition
+explanation: 'Wide → long: `melt(id_vars, value_vars, var_name, value_name)`. Long → wide: `pivot(index, columns, values)`, or `pivot_table` when duplicates need aggregating.'

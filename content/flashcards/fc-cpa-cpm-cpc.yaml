@@ -1,0 +1,12 @@
+id: fc-cpa-cpm-cpc
+type: flashcard
+track: D
+gate: D1
+difficulty: 1
+minutes: 0.5
+tags:
+- media-metrics
+title: CPM, CPC, CPA
+prompt: Define CPM, CPC and CPA.
+card_kind: formula
+explanation: CPM = spend / impressions × 1,000. CPC = spend / clicks. CPA = spend / actions (installs, signups, orders).

@@ -1,0 +1,12 @@
+id: fc-pre-post-card
+type: flashcard
+track: D
+gate: D2
+difficulty: 1
+minutes: 0.5
+tags:
+- incrementality
+title: Why pre-post is weak
+prompt: Why is a before-and-after comparison weak evidence of a campaign's effect?
+card_kind: definition
+explanation: Anything else that changed between the periods (seasonality, promotions, competitors, growth) is folded into the estimate. A concurrent control is needed.

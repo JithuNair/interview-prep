@@ -1,0 +1,12 @@
+id: fc-hill-card
+type: flashcard
+track: D
+gate: D3
+difficulty: 2
+minutes: 0.5
+tags:
+- saturation
+title: Hill saturation
+prompt: Write the Hill saturation function.
+card_kind: formula
+explanation: S(x) = xˢ / (xˢ + Kˢ), with K the half-saturation point and s the shape (s > 1 gives an S-curve).

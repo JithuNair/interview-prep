@@ -1,0 +1,12 @@
+id: fc-feature-scaling-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- preprocessing
+title: When to scale features
+prompt: Which models need feature scaling?
+card_kind: definition
+explanation: Distance-based models (kNN, k-means), penalised regressions, SVMs, neural nets and gradient-descent training. Tree models do not.

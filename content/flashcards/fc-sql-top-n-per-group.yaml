@@ -1,0 +1,13 @@
+id: fc-sql-top-n-per-group
+type: flashcard
+track: A
+gate: A3
+difficulty: 2
+minutes: 0.5
+tags:
+- sql
+- top-n
+title: Top N per group
+prompt: How do you return the top 3 products in every category?
+card_kind: definition
+explanation: Rank inside each category with ROW_NUMBER() OVER (PARTITION BY category ORDER BY metric DESC) in a CTE, then filter rank <= 3 outside it (or with QUALIFY where supported).

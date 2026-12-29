@@ -1,0 +1,12 @@
+id: fc-roi-vs-mroi
+type: flashcard
+track: D
+gate: D3
+difficulty: 2
+minutes: 0.5
+tags:
+- mroi
+title: ROI versus marginal ROI
+prompt: Define average ROI and marginal ROI in an MMM.
+card_kind: definition
+explanation: Average ROI = total contribution / total spend. Marginal ROI = extra contribution from the next unit of spend, the slope of the response curve. Budget decisions use marginal ROI.

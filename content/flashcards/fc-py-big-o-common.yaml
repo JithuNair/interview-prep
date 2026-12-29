@@ -1,0 +1,13 @@
+id: fc-py-big-o-common
+type: flashcard
+track: B
+gate: B2
+difficulty: 1
+minutes: 0.5
+tags:
+- algorithms
+- complexity
+title: Common complexities
+prompt: What are the time complexities of list membership, set membership, sorting and dict lookup in Python?
+card_kind: definition
+explanation: '`x in list`: O(n). `x in set` and dict lookup: O(1) average. `sorted`: O(n log n). Appending to a list: amortised O(1); inserting at the front: O(n) (use collections.deque).'

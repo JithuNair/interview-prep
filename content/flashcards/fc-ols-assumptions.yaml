@@ -1,0 +1,12 @@
+id: fc-ols-assumptions
+type: flashcard
+track: C
+gate: C3
+difficulty: 2
+minutes: 0.5
+tags:
+- regression
+title: OLS assumptions
+prompt: List the key assumptions behind OLS inference.
+card_kind: definition
+explanation: Linearity in parameters, exogeneity (errors uncorrelated with features), no perfect collinearity, homoscedastic and uncorrelated errors; normal errors matter mainly for small-sample inference.

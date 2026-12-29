@@ -1,0 +1,12 @@
+id: fc-cv-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- cross-validation
+title: k-fold cross-validation
+prompt: How does k-fold cross-validation work?
+card_kind: definition
+explanation: Split data into k folds; train on k−1, validate on the held-out fold, rotate, and average the k scores. Fit all preprocessing within each training fold.

@@ -1,0 +1,13 @@
+id: fc-py-merge-validate
+type: flashcard
+track: B
+gate: B1
+difficulty: 2
+minutes: 0.5
+tags:
+- pandas
+- merge
+title: Safer merges
+prompt: Which merge arguments catch join mistakes in pandas?
+card_kind: definition
+explanation: '`validate=''one_to_one''` / `''many_to_one''` raises if keys are duplicated, and `indicator=True` adds a `_merge` column showing which side each row came from.'

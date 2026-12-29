@@ -1,0 +1,13 @@
+id: fc-normal-rules
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- distributions
+- normal
+title: The 68–95–99.7 rule
+prompt: What share of a normal distribution lies within 1, 2 and 3 standard deviations of the mean?
+card_kind: formula
+explanation: About 68%, 95% and 99.7%. More precisely, ±1.96 SD covers 95%.

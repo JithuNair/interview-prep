@@ -1,0 +1,12 @@
+id: fc-srm-card
+type: flashcard
+track: C
+gate: C2
+difficulty: 1
+minutes: 0.5
+tags:
+- srm
+title: Sample ratio mismatch
+prompt: What is an SRM and why does it invalidate a test?
+card_kind: definition
+explanation: Observed allocation differs from the configured split beyond chance (chi-square test). It signals that assignment or logging lost users non-randomly, so the arms are no longer comparable.

@@ -1,0 +1,13 @@
+id: fc-ipw
+type: flashcard
+track: C
+gate: C4
+difficulty: 3
+minutes: 0.5
+tags:
+- propensity-score
+- ipw
+title: Inverse probability weighting
+prompt: How does IPW estimate the ATE?
+card_kind: formula
+explanation: Weight treated units by 1/e(X) and controls by 1/(1 − e(X)), then compare weighted mean outcomes. Extreme weights signal poor overlap.

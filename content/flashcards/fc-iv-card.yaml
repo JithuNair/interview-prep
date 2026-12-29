@@ -1,0 +1,12 @@
+id: fc-iv-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- iv
+title: Instrumental variables
+prompt: What three conditions make a valid instrument?
+card_kind: definition
+explanation: Relevance (it moves the treatment), independence (as good as random), and exclusion (it affects the outcome only through the treatment).

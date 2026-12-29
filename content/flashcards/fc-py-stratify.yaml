@@ -1,0 +1,13 @@
+id: fc-py-stratify
+type: flashcard
+track: B
+gate: B4
+difficulty: 1
+minutes: 0.5
+tags:
+- scikit-learn
+- splits
+title: Stratified splits
+prompt: When should you stratify a train/test split?
+card_kind: definition
+explanation: 'For classification with imbalanced classes: `stratify=y` keeps the class ratio equal in train and test, which stabilises evaluation.'

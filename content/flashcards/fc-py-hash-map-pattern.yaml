@@ -1,0 +1,13 @@
+id: fc-py-hash-map-pattern
+type: flashcard
+track: B
+gate: B2
+difficulty: 1
+minutes: 0.5
+tags:
+- algorithms
+- hashing
+title: The hash map pattern
+prompt: When does a hash map turn an O(n²) solution into O(n)?
+card_kind: definition
+explanation: When the inner loop searches for a value (a complement, a previous occurrence, a count). Storing seen values in a dict or set gives O(1) average lookups.

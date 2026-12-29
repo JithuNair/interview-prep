@@ -1,0 +1,12 @@
+id: fc-mde
+type: flashcard
+track: C
+gate: C2
+difficulty: 1
+minutes: 0.5
+tags:
+- mde
+title: Minimum detectable effect
+prompt: What is the minimum detectable effect (MDE)?
+card_kind: definition
+explanation: The smallest true effect a test is designed to detect with the chosen power and α. Smaller MDEs need much more data (n ∝ 1/MDE²).

@@ -1,0 +1,12 @@
+id: fc-geo-lift-card
+type: flashcard
+track: D
+gate: D2
+difficulty: 1
+minutes: 0.5
+tags:
+- geo-lift
+title: Geo-lift test
+prompt: What is a geo-lift test?
+card_kind: definition
+explanation: Turning marketing up, down or off in some regions and comparing them with control regions (matched or synthetic) to measure incremental impact, for channels where user-level control is impossible.

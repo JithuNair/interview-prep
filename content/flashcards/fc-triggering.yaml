@@ -1,0 +1,12 @@
+id: fc-triggering
+type: flashcard
+track: C
+gate: C2
+difficulty: 2
+minutes: 0.5
+tags:
+- triggering
+title: Triggered analysis
+prompt: What is triggered analysis?
+card_kind: definition
+explanation: Restricting the analysis to users who could be affected by the change (reached the changed page), identified the same way in both arms. It removes dilution and raises power.

@@ -1,0 +1,12 @@
+id: fc-confounder-collider-mediator
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- dag
+title: Confounder, collider, mediator
+prompt: Which of a confounder, collider and mediator should you adjust for to estimate a total effect?
+card_kind: definition
+explanation: Adjust for confounders (common causes). Do not adjust for colliders (common effects) or mediators (on the causal path).

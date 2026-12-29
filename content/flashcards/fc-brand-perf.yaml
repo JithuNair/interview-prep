@@ -1,0 +1,12 @@
+id: fc-brand-perf
+type: flashcard
+track: D
+gate: D4
+difficulty: 1
+minutes: 0.5
+tags:
+- brand
+title: Brand versus performance
+prompt: Why is brand advertising hard to measure with attribution?
+card_kind: definition
+explanation: Its effects are slow and indirect (memory, later searches, higher conversion of other channels), so click-based paths miss them; geo tests and MMMs are better suited.

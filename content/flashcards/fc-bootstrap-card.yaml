@@ -1,0 +1,12 @@
+id: fc-bootstrap-card
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- bootstrap
+title: The bootstrap
+prompt: What does the bootstrap do?
+card_kind: definition
+explanation: It estimates the sampling distribution of a statistic by resampling the data with replacement many times and recomputing the statistic, giving standard errors and intervals without closed-form formulas.

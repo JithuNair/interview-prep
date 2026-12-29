@@ -1,0 +1,13 @@
+id: fc-measurement-marketer
+type: flashcard
+track: D
+gate: D4
+difficulty: 1
+minutes: 0.5
+tags:
+- incrementality
+- communication
+title: Why we test instead of trusting dashboards
+prompt: Explain to a CMO why you want a geo test when dashboards already show ROAS.
+card_kind: marketer
+explanation: '"Dashboards tell us which ads were near a sale, not which ads caused it. A geo test switches spend off in some regions so we can see what we''d lose. That answer protects millions in budget decisions."'

@@ -1,0 +1,12 @@
+id: fc-payback-formula
+type: flashcard
+track: D
+gate: D1
+difficulty: 1
+minutes: 0.5
+tags:
+- payback
+title: CAC payback
+prompt: How do you compute CAC payback period?
+card_kind: formula
+explanation: Months until cumulative contribution per customer (after churn) covers CAC. The simple version is CAC / monthly contribution.

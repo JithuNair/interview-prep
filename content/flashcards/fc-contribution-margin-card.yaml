@@ -1,0 +1,12 @@
+id: fc-contribution-margin-card
+type: flashcard
+track: D
+gate: D1
+difficulty: 1
+minutes: 0.5
+tags:
+- unit-economics
+title: Contribution margin
+prompt: What is contribution margin per order?
+card_kind: definition
+explanation: Revenue minus the variable costs that scale with the order (cost of goods, delivery, payment fees, discounts, refunds). Fixed overheads are excluded.

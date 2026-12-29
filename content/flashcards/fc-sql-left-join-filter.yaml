@@ -1,0 +1,13 @@
+id: fc-sql-left-join-filter
+type: flashcard
+track: A
+gate: A3
+difficulty: 2
+minutes: 0.5
+tags:
+- sql
+- joins
+title: Filters on a left-joined table
+prompt: Why does a condition on the right table in WHERE break a LEFT JOIN?
+card_kind: definition
+explanation: Unmatched rows have NULLs on the right, and `right.col = 'x'` is not true for NULL, so WHERE drops them, turning the LEFT JOIN into an INNER JOIN. Put such conditions in the ON clause.

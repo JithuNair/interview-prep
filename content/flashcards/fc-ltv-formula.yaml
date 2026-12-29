@@ -1,0 +1,12 @@
+id: fc-ltv-formula
+type: flashcard
+track: D
+gate: D1
+difficulty: 2
+minutes: 0.5
+tags:
+- ltv
+title: Simple LTV
+prompt: Simple LTV with constant retention r per period and margin m per period?
+card_kind: formula
+explanation: LTV ≈ m / (1 − r) (counting the first period), or m · r / (1 + d − r) with discounting at rate d and first payment after one period. Use contribution margin, not revenue.

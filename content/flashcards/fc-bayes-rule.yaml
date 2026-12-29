@@ -1,0 +1,13 @@
+id: fc-bayes-rule
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- probability
+- bayes
+title: Bayes' rule
+prompt: State Bayes' rule for P(A | B).
+card_kind: formula
+explanation: P(A | B) = P(B | A) · P(A) / P(B), with P(B) = P(B | A)P(A) + P(B | not A)P(not A).

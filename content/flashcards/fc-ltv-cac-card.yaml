@@ -1,0 +1,13 @@
+id: fc-ltv-cac-card
+type: flashcard
+track: D
+gate: D1
+difficulty: 2
+minutes: 0.5
+tags:
+- ltv
+- cac
+title: LTV:CAC
+prompt: What does the LTV:CAC ratio tell you, and what are its traps?
+card_kind: definition
+explanation: 'Return on acquisition spend over a customer''s life. Traps: revenue-based LTV, blended CAC, optimistic retention, and averages that hide falling marginal returns.'

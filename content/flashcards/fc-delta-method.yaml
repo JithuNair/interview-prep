@@ -1,0 +1,12 @@
+id: fc-delta-method
+type: flashcard
+track: C
+gate: C2
+difficulty: 3
+minutes: 0.5
+tags:
+- delta-method
+title: Delta method for ratio metrics
+prompt: Why is the delta method used for metrics like clicks per pageview?
+card_kind: definition
+explanation: The randomisation unit is the user but the metric is a ratio of user-level sums. The delta method approximates the ratio's variance using the variances and covariance of numerator and denominator at the user level.

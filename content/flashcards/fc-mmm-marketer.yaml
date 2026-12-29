@@ -1,0 +1,13 @@
+id: fc-mmm-marketer
+type: flashcard
+track: D
+gate: D3
+difficulty: 1
+minutes: 0.5
+tags:
+- mmm
+- communication
+title: MMM for a marketer
+prompt: Explain what an MMM tells you, in two sentences.
+card_kind: marketer
+explanation: '"It looks at years of weekly spend and sales to separate how much each channel, seasonality and pricing contributed. It''s best for big budget splits across channels, not for tuning a single campaign this week."'

@@ -1,0 +1,12 @@
+id: fc-bias-variance-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- bias-variance
+title: Bias–variance trade-off
+prompt: Describe the bias–variance trade-off.
+card_kind: definition
+explanation: Simple models underfit (high bias); flexible models overfit (high variance). Expected error = bias² + variance + noise, and model complexity trades one for the other.

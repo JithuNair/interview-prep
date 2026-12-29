@@ -1,0 +1,13 @@
+id: fc-py-gradient-descent-update
+type: flashcard
+track: B
+gate: B3
+difficulty: 2
+minutes: 0.5
+tags:
+- optimisation
+- logistic-regression
+title: Gradient descent update
+prompt: Write the batch gradient descent update for logistic regression.
+card_kind: formula
+explanation: w ← w − η · Xᵀ(σ(Xw) − y) / n, where σ is the sigmoid and η the learning rate.

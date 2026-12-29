@@ -1,0 +1,13 @@
+id: fc-bayesian-mmm
+type: flashcard
+track: D
+gate: D3
+difficulty: 2
+minutes: 0.5
+tags:
+- mmm
+- bayesian
+title: Why Bayesian MMMs
+prompt: Why are MMMs often Bayesian?
+card_kind: definition
+explanation: Priors encode plausible ranges (positive effects, decay ranges, experiment results), stabilising estimates with limited, collinear data and giving uncertainty for each channel's ROI.

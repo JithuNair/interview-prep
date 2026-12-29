@@ -1,0 +1,12 @@
+id: fc-binomial
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- distributions
+title: Binomial distribution
+prompt: Mean and variance of a Binomial(n, p)?
+card_kind: formula
+explanation: Mean n·p; variance n·p·(1 − p). It counts successes in n independent trials with success probability p.

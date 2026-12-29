@@ -1,0 +1,12 @@
+id: fc-clean-room-card
+type: flashcard
+track: D
+gate: D4
+difficulty: 2
+minutes: 0.5
+tags:
+- privacy
+title: Data clean room
+prompt: What is a data clean room?
+card_kind: definition
+explanation: A privacy-controlled environment where parties join and analyse data in aggregate without exposing user-level records to each other.

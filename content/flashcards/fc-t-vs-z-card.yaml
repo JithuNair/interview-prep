@@ -1,0 +1,13 @@
+id: fc-t-vs-z-card
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- t-test
+- z-test
+title: t-test or z-test
+prompt: When does the choice between a t-test and a z-test matter?
+card_kind: definition
+explanation: Only for small samples with an estimated standard deviation, where the t-distribution's heavier tails apply. With large samples they agree.

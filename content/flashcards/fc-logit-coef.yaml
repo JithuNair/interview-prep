@@ -1,0 +1,12 @@
+id: fc-logit-coef
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- logistic-regression
+title: Logistic coefficients
+prompt: How do you interpret a logistic regression coefficient β?
+card_kind: definition
+explanation: A one-unit increase multiplies the odds by e^β, holding other features fixed. The probability change depends on the baseline.

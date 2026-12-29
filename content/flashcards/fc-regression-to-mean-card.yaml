@@ -1,0 +1,12 @@
+id: fc-regression-to-mean-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 1
+minutes: 0.5
+tags:
+- regression-to-the-mean
+title: Regression to the mean
+prompt: What is regression to the mean and why does it fool programme evaluations?
+card_kind: definition
+explanation: Units selected for extreme values tend to be less extreme next time due to noise. Programmes targeted at the worst performers look effective without a comparison group.

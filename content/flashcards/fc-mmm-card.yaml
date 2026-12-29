@@ -1,0 +1,12 @@
+id: fc-mmm-card
+type: flashcard
+track: D
+gate: D3
+difficulty: 1
+minutes: 0.5
+tags:
+- mmm
+title: Marketing mix model
+prompt: What is a marketing mix model?
+card_kind: definition
+explanation: A regression of aggregate sales (often weekly) on transformed media spend (adstock and saturation), plus baseline drivers such as trend, seasonality, price and promotions, used to estimate channel contributions and ROI.

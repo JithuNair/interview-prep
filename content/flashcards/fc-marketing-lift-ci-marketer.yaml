@@ -1,0 +1,13 @@
+id: fc-marketing-lift-ci-marketer
+type: flashcard
+track: D
+gate: D4
+difficulty: 1
+minutes: 0.5
+tags:
+- confidence-interval
+- communication
+title: A wide lift interval for a marketer
+prompt: Explain "incremental revenue $12k, 95% interval $0.3k to $24k".
+card_kind: marketer
+explanation: '"The campaign most likely added around $12k, but the test was small, so the true number could be almost nothing or about double. To make a budget call we either accept that range or run the test longer."'

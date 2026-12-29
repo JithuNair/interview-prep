@@ -1,0 +1,12 @@
+id: fc-chi-square-use
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- chi-square
+title: Chi-square tests
+prompt: Name two common uses of the chi-square test in analytics.
+card_kind: definition
+explanation: Goodness of fit (for example observed vs expected allocation for SRM) and independence between two categorical variables (for example variant × converted).

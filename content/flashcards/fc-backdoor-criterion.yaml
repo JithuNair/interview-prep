@@ -1,0 +1,12 @@
+id: fc-backdoor-criterion
+type: flashcard
+track: C
+gate: C4
+difficulty: 3
+minutes: 0.5
+tags:
+- dag
+title: Backdoor criterion
+prompt: State the backdoor criterion informally.
+card_kind: definition
+explanation: A set of variables identifies a causal effect if it blocks every path from treatment to outcome that starts with an arrow into the treatment, and contains no descendants of the treatment.

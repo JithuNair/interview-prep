@@ -1,0 +1,12 @@
+id: fc-halo-effect
+type: flashcard
+track: D
+gate: D4
+difficulty: 2
+minutes: 0.5
+tags:
+- cross-channel
+title: Halo and cannibalisation
+prompt: What are halo and cannibalisation effects across channels?
+card_kind: definition
+explanation: 'Halo: one channel raises others'' results (TV lifts search). Cannibalisation: one channel takes credit from another (brand search capturing organic clicks). Both distort channel-by-channel ROI.'

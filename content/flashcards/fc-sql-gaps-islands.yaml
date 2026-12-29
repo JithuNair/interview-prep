@@ -1,0 +1,13 @@
+id: fc-sql-gaps-islands
+type: flashcard
+track: A
+gate: A3
+difficulty: 3
+minutes: 0.5
+tags:
+- sql
+- gaps-and-islands
+title: Gaps and islands trick
+prompt: What expression identifies runs of consecutive dates per key?
+card_kind: formula
+explanation: date − ROW_NUMBER() OVER (PARTITION BY key ORDER BY date) is constant within a run of consecutive days. Group by (key, that value) to get one row per island.

@@ -1,0 +1,12 @@
+id: fc-shapley-attribution
+type: flashcard
+track: D
+gate: D3
+difficulty: 3
+minutes: 0.5
+tags:
+- attribution
+title: Shapley attribution
+prompt: How does Shapley-value attribution assign credit?
+card_kind: definition
+explanation: Each channel gets its average marginal contribution to conversion across all orderings of channels in observed paths. Fairer splitting, but still observational.

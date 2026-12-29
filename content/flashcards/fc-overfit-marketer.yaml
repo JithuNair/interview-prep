@@ -1,0 +1,13 @@
+id: fc-overfit-marketer
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- overfitting
+- communication
+title: Overfitting for a marketer
+prompt: Explain overfitting to a marketing stakeholder.
+card_kind: marketer
+explanation: '"The model memorised last quarter''s quirks instead of learning the pattern, like a student who memorises past exam answers. It looks perfect on old data and disappoints on new customers."'

@@ -1,0 +1,13 @@
+id: fc-time-series-cv-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- time-series
+- cross-validation
+title: Time-series validation
+prompt: How should you validate a forecasting model?
+card_kind: definition
+explanation: 'With forward-chaining splits: train on the past, validate on the next period, roll forward. Never shuffle time.'

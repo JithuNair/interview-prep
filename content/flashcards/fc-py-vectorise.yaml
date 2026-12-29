@@ -1,0 +1,13 @@
+id: fc-py-vectorise
+type: flashcard
+track: B
+gate: B3
+difficulty: 1
+minutes: 0.5
+tags:
+- numpy
+- performance
+title: Vectorising with NumPy
+prompt: Why vectorise NumPy code, and when is a Python loop acceptable?
+card_kind: definition
+explanation: Vectorised operations run in compiled code over whole arrays, often 10–100× faster than Python loops. Loops are fine for genuinely sequential recursions (like adstock) on modest lengths.

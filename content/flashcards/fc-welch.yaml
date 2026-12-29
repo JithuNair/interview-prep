@@ -1,0 +1,12 @@
+id: fc-welch
+type: flashcard
+track: C
+gate: C1
+difficulty: 2
+minutes: 0.5
+tags:
+- t-test
+title: Welch's t-test
+prompt: What does Welch's t-test relax compared with Student's?
+card_kind: definition
+explanation: The equal-variance assumption. It adjusts the standard error and degrees of freedom and is a safe default for comparing two means.

@@ -1,0 +1,12 @@
+id: fc-first-party-data
+type: flashcard
+track: D
+gate: D4
+difficulty: 1
+minutes: 0.5
+tags:
+- first-party-data
+title: First-party data
+prompt: Why has first-party data become central to measurement?
+card_kind: definition
+explanation: It is collected directly with consent (logged-in users, CRM), survives cookie loss, and powers holdouts, clean-room matches and modelling.

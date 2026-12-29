@@ -1,0 +1,12 @@
+id: fc-budget-allocation
+type: flashcard
+track: D
+gate: D4
+difficulty: 2
+minutes: 0.5
+tags:
+- budget-allocation
+title: Optimal budget allocation
+prompt: What is the rule for an optimal budget split?
+card_kind: definition
+explanation: Shift money until marginal ROI is equal across channels (subject to constraints such as minimum spends or reach).

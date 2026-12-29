@@ -1,0 +1,13 @@
+id: fc-holdout-sizing
+type: flashcard
+track: D
+gate: D2
+difficulty: 2
+minutes: 0.5
+tags:
+- holdout
+- power
+title: Sizing a holdout
+prompt: How should you choose a holdout's size?
+card_kind: definition
+explanation: With a power analysis on the expected lift and metric variance, balancing the revenue foregone in the holdout against the precision of the answer.

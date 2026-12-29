@@ -1,0 +1,13 @@
+id: fc-sql-where-vs-having
+type: flashcard
+track: A
+gate: A1
+difficulty: 1
+minutes: 0.5
+tags:
+- sql
+- aggregation
+title: WHERE versus HAVING
+prompt: When do you filter with WHERE and when with HAVING?
+card_kind: definition
+explanation: WHERE filters rows before grouping; HAVING filters groups after aggregation. A condition on SUM, COUNT or AVG belongs in HAVING.

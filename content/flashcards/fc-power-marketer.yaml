@@ -1,0 +1,13 @@
+id: fc-power-marketer
+type: flashcard
+track: C
+gate: C2
+difficulty: 1
+minutes: 0.5
+tags:
+- power
+- communication
+title: Why a test needs four weeks
+prompt: Explain to a marketer why the test cannot stop after three days.
+card_kind: marketer
+explanation: '"With three days of data, random swings are bigger than the effect we are looking for, so we''d be reading noise. Four weeks gives us enough customers to tell a real 2% lift apart from luck, and covers weekly patterns."'

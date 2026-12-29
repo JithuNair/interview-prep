@@ -1,0 +1,12 @@
+id: fc-unit-of-randomisation
+type: flashcard
+track: C
+gate: C2
+difficulty: 2
+minutes: 0.5
+tags:
+- design
+title: Choosing the randomisation unit
+prompt: How do you choose the randomisation unit?
+card_kind: definition
+explanation: Pick the unit that contains the effect and avoids contamination (user, session, device, cluster, market). Analyse at that unit or account for clustering in the variance.

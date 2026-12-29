@@ -1,0 +1,12 @@
+id: fc-sutva
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- sutva
+title: SUTVA
+prompt: What does SUTVA assume?
+card_kind: definition
+explanation: One unit's outcome depends only on its own treatment (no interference), and there is a single version of each treatment.

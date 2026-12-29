@@ -1,0 +1,13 @@
+id: fc-auc-marketer
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- roc-auc
+- communication
+title: AUC for a marketer
+prompt: Explain an AUC of 0.8 to a CRM manager.
+card_kind: marketer
+explanation: '"If you pick one customer who churned and one who stayed, the model gives the churner the higher risk score 80% of the time. It ranks people well, which is what we need to choose whom to contact first."'

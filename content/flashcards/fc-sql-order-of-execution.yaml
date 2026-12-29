@@ -1,0 +1,13 @@
+id: fc-sql-order-of-execution
+type: flashcard
+track: A
+gate: A1
+difficulty: 2
+minutes: 0.5
+tags:
+- sql
+- fundamentals
+title: Logical order of a SELECT
+prompt: In what logical order are the clauses of a SELECT evaluated?
+card_kind: definition
+explanation: FROM/JOIN → WHERE → GROUP BY → HAVING → window functions → SELECT → DISTINCT → ORDER BY → LIMIT. That is why WHERE cannot use a SELECT alias or a window function.

@@ -1,0 +1,13 @@
+id: fc-py-groupby-agg-named
+type: flashcard
+track: B
+gate: B1
+difficulty: 1
+minutes: 0.5
+tags:
+- pandas
+- groupby
+title: Named aggregation in pandas
+prompt: How do you compute several named aggregates per group in pandas?
+card_kind: definition
+explanation: '`df.groupby(''k'').agg(orders=(''id'', ''count''), gmv=(''gmv'', ''sum''))` returns columns with the names you chose. Add `as_index=False` to keep the key as a column.'

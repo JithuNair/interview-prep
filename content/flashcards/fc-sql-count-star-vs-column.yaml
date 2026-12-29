@@ -1,0 +1,13 @@
+id: fc-sql-count-star-vs-column
+type: flashcard
+track: A
+gate: A1
+difficulty: 1
+minutes: 0.5
+tags:
+- sql
+- nulls
+title: COUNT(*) versus COUNT(col)
+prompt: What is the difference between COUNT(*), COUNT(col) and COUNT(DISTINCT col)?
+card_kind: definition
+explanation: COUNT(*) counts rows. COUNT(col) counts non-NULL values of col. COUNT(DISTINCT col) counts distinct non-NULL values. After a LEFT JOIN, COUNT(right.key) gives 0 for unmatched rows while COUNT(*) gives 1.

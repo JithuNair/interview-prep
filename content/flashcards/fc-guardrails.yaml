@@ -1,0 +1,12 @@
+id: fc-guardrails
+type: flashcard
+track: C
+gate: C2
+difficulty: 1
+minutes: 0.5
+tags:
+- guardrails
+title: Guardrail metrics
+prompt: What are guardrail metrics?
+card_kind: definition
+explanation: Metrics that must not get worse (latency, crashes, unsubscribes, refunds) even if the primary metric improves. A breach triggers review before launch.

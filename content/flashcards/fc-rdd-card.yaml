@@ -1,0 +1,12 @@
+id: fc-rdd-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- rdd
+title: Regression discontinuity
+prompt: What does a regression discontinuity design estimate, and what threatens it?
+card_kind: definition
+explanation: The local effect at a cutoff in a running variable that determines treatment. Manipulation of the running variable near the cutoff (bunching) threatens it.

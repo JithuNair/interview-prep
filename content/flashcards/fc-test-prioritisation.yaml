@@ -1,0 +1,12 @@
+id: fc-test-prioritisation
+type: flashcard
+track: D
+gate: D4
+difficulty: 2
+minutes: 0.5
+tags:
+- experimentation-roadmap
+title: Prioritising incrementality tests
+prompt: How do you decide which channel to test first?
+card_kind: definition
+explanation: 'By expected value of information: budget at stake × uncertainty about incrementality × likelihood the result changes a decision, filtered by feasibility.'

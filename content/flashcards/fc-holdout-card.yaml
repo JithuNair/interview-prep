@@ -1,0 +1,12 @@
+id: fc-holdout-card
+type: flashcard
+track: D
+gate: D2
+difficulty: 1
+minutes: 0.5
+tags:
+- holdout
+title: User holdout
+prompt: How does a user-level holdout measure a channel?
+card_kind: definition
+explanation: Randomly withhold the channel from a share of eligible users and compare outcomes per user, by assignment, between exposed and holdout groups.

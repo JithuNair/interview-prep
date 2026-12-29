@@ -1,0 +1,12 @@
+id: fc-vif
+type: flashcard
+track: C
+gate: C3
+difficulty: 2
+minutes: 0.5
+tags:
+- multicollinearity
+title: Variance inflation factor
+prompt: Formula for the VIF of feature j?
+card_kind: formula
+explanation: VIF_j = 1 / (1 − R²_j), where R²_j comes from regressing feature j on the other features. Values above about 5–10 signal problematic collinearity.

@@ -1,0 +1,12 @@
+id: fc-triangulation-card
+type: flashcard
+track: D
+gate: D4
+difficulty: 2
+minutes: 0.5
+tags:
+- triangulation
+title: Measurement triangulation
+prompt: What is triangulation in marketing measurement?
+card_kind: definition
+explanation: Using experiments, MMM and attribution together, each where it is strongest, and calibrating the weaker methods with the stronger ones.

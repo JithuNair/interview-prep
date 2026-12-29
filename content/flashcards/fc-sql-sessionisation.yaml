@@ -1,0 +1,13 @@
+id: fc-sql-sessionisation
+type: flashcard
+track: A
+gate: A3
+difficulty: 3
+minutes: 0.5
+tags:
+- sql
+- sessionisation
+title: Sessionising events
+prompt: How do you assign session ids with a 30-minute inactivity rule in SQL?
+card_kind: definition
+explanation: Flag a row as a new session when LAG(ts) is NULL or ts − LAG(ts) > 30 minutes; a running SUM of the flags per user gives the session number.

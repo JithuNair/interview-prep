@@ -1,0 +1,13 @@
+id: fc-sql-default-window-frame
+type: flashcard
+track: A
+gate: A2
+difficulty: 3
+minutes: 0.5
+tags:
+- sql
+- window-functions
+title: The default window frame
+prompt: With ORDER BY in a window and no frame clause, what frame is used, and why does it matter?
+card_kind: definition
+explanation: RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. RANGE treats rows with equal ORDER BY values as peers, so a running sum jumps by all of them at once. Write ROWS BETWEEN ... explicitly for running totals and moving averages.

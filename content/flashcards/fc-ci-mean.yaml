@@ -1,0 +1,12 @@
+id: fc-ci-mean
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- confidence-interval
+title: CI for a mean
+prompt: 95% confidence interval for a mean with a large sample?
+card_kind: formula
+explanation: x̄ ± 1.96 · s/√n (use t-quantiles for small n).

@@ -1,0 +1,12 @@
+id: fc-simpsons
+type: flashcard
+track: C
+gate: C1
+difficulty: 2
+minutes: 0.5
+tags:
+- simpsons-paradox
+title: Simpson's paradox
+prompt: What is Simpson's paradox?
+card_kind: definition
+explanation: A trend that holds within every subgroup reverses (or vanishes) when the groups are combined, because the mix of a confounding variable differs between the groups being compared.

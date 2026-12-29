@@ -1,0 +1,12 @@
+id: fc-sequential
+type: flashcard
+track: C
+gate: C2
+difficulty: 3
+minutes: 0.5
+tags:
+- sequential-testing
+title: Sequential testing
+prompt: How can you look at results early without inflating false positives?
+card_kind: definition
+explanation: 'Use a pre-planned sequential method: group-sequential boundaries with alpha spending (for example O''Brien–Fleming) or always-valid inference such as mSPRT.'

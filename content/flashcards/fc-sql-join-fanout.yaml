@@ -1,0 +1,13 @@
+id: fc-sql-join-fanout
+type: flashcard
+track: A
+gate: A1
+difficulty: 2
+minutes: 0.5
+tags:
+- sql
+- joins
+title: Join fan-out
+prompt: What is join fan-out and how do you guard against it?
+card_kind: definition
+explanation: Joining to a table with several matching rows per key multiplies rows, inflating sums and counts. Aggregate each side to the join grain before joining, check row counts before and after, and use COUNT(DISTINCT) where appropriate.

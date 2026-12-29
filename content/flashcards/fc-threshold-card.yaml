@@ -1,0 +1,12 @@
+id: fc-threshold-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 2
+minutes: 0.5
+tags:
+- threshold
+title: Cost-based threshold
+prompt: With calibrated probability p, benefit B of a true positive and cost C of acting, when should you act?
+card_kind: formula
+explanation: When p·B > C, i.e. p > C/B.

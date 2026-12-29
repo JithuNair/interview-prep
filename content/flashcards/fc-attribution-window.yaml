@@ -1,0 +1,12 @@
+id: fc-attribution-window
+type: flashcard
+track: D
+gate: D4
+difficulty: 2
+minutes: 0.5
+tags:
+- attribution
+title: Attribution windows
+prompt: How does the attribution window length bias results?
+card_kind: definition
+explanation: Longer windows credit more conversions to ads (including ones that would happen anyway); shorter windows miss delayed effects. Compare windows and validate with incrementality tests.

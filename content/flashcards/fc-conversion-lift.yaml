@@ -1,0 +1,12 @@
+id: fc-conversion-lift
+type: flashcard
+track: D
+gate: D2
+difficulty: 2
+minutes: 0.5
+tags:
+- conversion-lift
+title: Conversion-lift study
+prompt: What is a platform conversion-lift study?
+card_kind: definition
+explanation: A randomised test run by an ad platform that withholds ads from a control group of its users and reports the incremental conversions caused by the campaign.

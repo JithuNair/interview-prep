@@ -1,0 +1,13 @@
+id: fc-sql-lag-lead
+type: flashcard
+track: A
+gate: A2
+difficulty: 1
+minutes: 0.5
+tags:
+- sql
+- window-functions
+title: LAG and LEAD
+prompt: What do LAG(x, n) and LEAD(x, n) return?
+card_kind: definition
+explanation: The value of x n rows before (LAG) or after (LEAD) the current row within the window partition and order. They return NULL (or a supplied default) when no such row exists.

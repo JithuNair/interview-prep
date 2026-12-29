@@ -1,0 +1,12 @@
+id: fc-p-value-def
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- p-value
+title: p-value
+prompt: Define a p-value precisely.
+card_kind: definition
+explanation: The probability, assuming the null hypothesis is true, of a test statistic at least as extreme as the one observed. It is not the probability that the null is true.

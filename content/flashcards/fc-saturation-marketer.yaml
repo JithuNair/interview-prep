@@ -1,0 +1,13 @@
+id: fc-saturation-marketer
+type: flashcard
+track: D
+gate: D3
+difficulty: 1
+minutes: 0.5
+tags:
+- saturation
+- communication
+title: Diminishing returns for a marketer
+prompt: Explain why the next $10k in a channel can be worth less than the average.
+card_kind: marketer
+explanation: '"Early spend reaches the most responsive people; as we push harder we reach people who are less interested or already saw us. So the average return can look great while the extra dollars barely move sales."'

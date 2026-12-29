@@ -1,0 +1,12 @@
+id: fc-aa-test-card
+type: flashcard
+track: C
+gate: C2
+difficulty: 1
+minutes: 0.5
+tags:
+- aa-test
+title: A/A tests
+prompt: What does an A/A test check?
+card_kind: definition
+explanation: 'That the platform''s assignment, logging and statistics are sound: no SRM and about α of A/A comparisons significant.'

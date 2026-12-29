@@ -1,0 +1,12 @@
+id: fc-sample-size-formula
+type: flashcard
+track: C
+gate: C2
+difficulty: 2
+minutes: 0.5
+tags:
+- sample-size
+title: Sample size per arm (means)
+prompt: Approximate n per arm to detect a difference δ in means with α = 0.05 and 80% power?
+card_kind: formula
+explanation: n ≈ 2(z₀.₉₇₅ + z₀.₈)² σ² / δ² ≈ 16σ²/δ².

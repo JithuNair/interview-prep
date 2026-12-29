@@ -1,0 +1,13 @@
+id: fc-mmm-calibration-card
+type: flashcard
+track: D
+gate: D3
+difficulty: 3
+minutes: 0.5
+tags:
+- mmm
+- calibration
+title: Calibrating an MMM
+prompt: How do experiments calibrate an MMM?
+card_kind: definition
+explanation: Use lift-test results as informative priors or likelihood terms on channel ROI (matched for period and spend level), so the model agrees with causal evidence.

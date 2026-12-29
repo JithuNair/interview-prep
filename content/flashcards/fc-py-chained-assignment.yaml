@@ -1,0 +1,13 @@
+id: fc-py-chained-assignment
+type: flashcard
+track: B
+gate: B1
+difficulty: 2
+minutes: 0.5
+tags:
+- pandas
+- pitfalls
+title: SettingWithCopyWarning
+prompt: What causes pandas' SettingWithCopyWarning and how do you avoid it?
+card_kind: definition
+explanation: Assigning into a slice that may be a view (`df[df.x > 0]['y'] = 1`). Use `.loc[mask, 'y'] = 1` on the original frame, or `.copy()` the slice before modifying it.

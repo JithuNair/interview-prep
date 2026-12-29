@@ -1,0 +1,12 @@
+id: fc-parallel-trends
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- did
+title: Parallel trends
+prompt: How do you assess the parallel-trends assumption?
+card_kind: definition
+explanation: Plot pre-period trends or an event study with several pre-period leads, run placebo tests on fake dates, and check for other shocks hitting only one group.

@@ -1,0 +1,13 @@
+id: fc-bayes-vs-freq-ab
+type: flashcard
+track: C
+gate: C2
+difficulty: 2
+minutes: 0.5
+tags:
+- bayesian
+- frequentist
+title: Bayesian versus frequentist A/B
+prompt: Contrast a Bayesian and a frequentist A/B readout in one line each.
+card_kind: definition
+explanation: 'Frequentist: p-values and confidence intervals with long-run error guarantees. Bayesian: posterior probability that B beats A and a credible interval, which depend on the prior.'

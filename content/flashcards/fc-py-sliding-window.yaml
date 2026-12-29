@@ -1,0 +1,13 @@
+id: fc-py-sliding-window
+type: flashcard
+track: B
+gate: B2
+difficulty: 1
+minutes: 0.5
+tags:
+- algorithms
+- sliding-window
+title: Sliding window
+prompt: What problems does a sliding window solve and what is its cost?
+card_kind: definition
+explanation: Contiguous sub-array or sub-string problems (best k-day total, longest run without repeats). Maintain the window's state incrementally as it grows and shrinks; each element enters and leaves once, so O(n).

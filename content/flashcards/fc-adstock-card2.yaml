@@ -1,0 +1,12 @@
+id: fc-adstock-card2
+type: flashcard
+track: D
+gate: D3
+difficulty: 1
+minutes: 0.5
+tags:
+- adstock
+title: Carryover (adstock)
+prompt: What is adstock in an MMM?
+card_kind: definition
+explanation: 'A transformation capturing delayed and lingering advertising effects: today''s effective advertising includes a decayed share of past spend.'

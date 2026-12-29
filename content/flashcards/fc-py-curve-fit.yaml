@@ -1,0 +1,13 @@
+id: fc-py-curve-fit
+type: flashcard
+track: B
+gate: B3
+difficulty: 2
+minutes: 0.5
+tags:
+- scipy
+- optimisation
+title: Non-linear least squares
+prompt: What does scipy.optimize.curve_fit need to fit well?
+card_kind: definition
+explanation: A model function f(x, *params), sensible starting values (p0) and, for constrained parameters, bounds. Poor starting values can land in a local minimum or fail to converge.

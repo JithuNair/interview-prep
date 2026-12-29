@@ -1,0 +1,13 @@
+id: fc-py-binary-search
+type: flashcard
+track: B
+gate: B2
+difficulty: 2
+minutes: 0.5
+tags:
+- algorithms
+- binary-search
+title: Binary search conditions
+prompt: What does binary search need, and what is the classic bug?
+card_kind: definition
+explanation: A monotonic predicate over a sorted range. The classic bugs are off-by-one boundaries and infinite loops; keep a clear invariant such as "answer in [lo, hi]" and decide between < and <=.

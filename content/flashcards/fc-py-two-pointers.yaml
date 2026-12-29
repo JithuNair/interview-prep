@@ -1,0 +1,13 @@
+id: fc-py-two-pointers
+type: flashcard
+track: B
+gate: B2
+difficulty: 1
+minutes: 0.5
+tags:
+- algorithms
+- two-pointers
+title: Two pointers
+prompt: When are two pointers the right pattern?
+card_kind: definition
+explanation: 'On sorted arrays or sequences where moving one end monotonically narrows the search: pair sums, merging sorted lists, removing duplicates in place. Usually O(n) time and O(1) extra space.'

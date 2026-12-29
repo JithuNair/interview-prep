@@ -1,0 +1,13 @@
+id: fc-py-stack-pattern
+type: flashcard
+track: B
+gate: B2
+difficulty: 1
+minutes: 0.5
+tags:
+- algorithms
+- stack
+title: When to reach for a stack
+prompt: Which problems signal a stack?
+card_kind: definition
+explanation: 'Nested or last-in-first-out structure: matching brackets or tags, undo histories, parsing, and "next greater element" problems with a monotonic stack.'

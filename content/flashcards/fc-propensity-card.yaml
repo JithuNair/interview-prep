@@ -1,0 +1,12 @@
+id: fc-propensity-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- propensity-score
+title: Propensity score
+prompt: What is a propensity score and what assumptions do methods using it need?
+card_kind: definition
+explanation: P(treated | X). Matching or weighting on it balances observed covariates. It needs no unmeasured confounding and overlap (0 < p < 1 for all units).

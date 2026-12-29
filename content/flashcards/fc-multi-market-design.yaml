@@ -1,0 +1,12 @@
+id: fc-multi-market-design
+type: flashcard
+track: D
+gate: D4
+difficulty: 3
+minutes: 0.5
+tags:
+- test-design
+title: Multi-country test design
+prompt: What makes a good multi-country test design?
+card_kind: definition
+explanation: Randomise within each country (stratified), size each country with a power analysis, pre-register metrics and pooling, and account for different baselines and seasonality.

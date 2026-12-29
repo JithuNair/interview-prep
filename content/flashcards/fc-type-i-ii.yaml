@@ -1,0 +1,12 @@
+id: fc-type-i-ii
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- hypothesis-testing
+title: Type I and type II errors
+prompt: Define type I and type II errors and their rates.
+card_kind: definition
+explanation: 'Type I: rejecting a true null (false positive), rate α. Type II: failing to reject a false null (false negative), rate β. Power = 1 − β.'

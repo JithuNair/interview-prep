@@ -1,0 +1,12 @@
+id: fc-winners-curse
+type: flashcard
+track: C
+gate: C2
+difficulty: 3
+minutes: 0.5
+tags:
+- winners-curse
+title: Winner's curse
+prompt: Why are effects of shipped "winners" often smaller later?
+card_kind: definition
+explanation: Tests selected because they crossed a significance threshold tend to overestimate their true effect (selection on noise). Long-term holdouts reveal the real cumulative impact.

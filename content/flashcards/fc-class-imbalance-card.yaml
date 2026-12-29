@@ -1,0 +1,12 @@
+id: fc-class-imbalance-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 1
+minutes: 0.5
+tags:
+- class-imbalance
+title: Handling class imbalance
+prompt: Name three ways to deal with class imbalance.
+card_kind: definition
+explanation: Use suitable metrics (PR-AUC, recall at a fixed precision), class weights or resampling within training folds, and choose the decision threshold from business costs.

@@ -1,0 +1,12 @@
+id: fc-switchback-card
+type: flashcard
+track: C
+gate: C2
+difficulty: 2
+minutes: 0.5
+tags:
+- switchback
+title: Switchback experiments
+prompt: What is a switchback design?
+card_kind: definition
+explanation: Randomising treatment over time blocks for a whole market (for example hourly), used when units interfere, such as pricing or dispatch in a marketplace.

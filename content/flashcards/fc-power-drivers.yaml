@@ -1,0 +1,12 @@
+id: fc-power-drivers
+type: flashcard
+track: C
+gate: C2
+difficulty: 1
+minutes: 0.5
+tags:
+- power
+title: What drives power
+prompt: List four things that increase a test's power.
+card_kind: definition
+explanation: Larger sample, larger true effect, lower metric variance (for example capping or CUPED), and a higher α (at the cost of more false positives).

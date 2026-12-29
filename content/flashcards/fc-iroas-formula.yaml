@@ -1,0 +1,12 @@
+id: fc-iroas-formula
+type: flashcard
+track: D
+gate: D2
+difficulty: 1
+minutes: 0.5
+tags:
+- iroas
+title: iROAS
+prompt: Formula for incremental ROAS?
+card_kind: formula
+explanation: iROAS = incremental revenue / spend, where incremental revenue = treated outcome − counterfactual outcome.

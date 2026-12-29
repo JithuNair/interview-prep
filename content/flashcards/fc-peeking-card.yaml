@@ -1,0 +1,12 @@
+id: fc-peeking-card
+type: flashcard
+track: C
+gate: C2
+difficulty: 1
+minutes: 0.5
+tags:
+- peeking
+title: Peeking
+prompt: Why is peeking at a fixed-horizon test a problem?
+card_kind: definition
+explanation: Stopping at the first significant look gives noise many chances to cross the threshold, inflating the false positive rate well above α.

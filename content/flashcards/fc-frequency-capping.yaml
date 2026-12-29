@@ -1,0 +1,12 @@
+id: fc-frequency-capping
+type: flashcard
+track: D
+gate: D4
+difficulty: 2
+minutes: 0.5
+tags:
+- media-planning
+title: Frequency and reach
+prompt: Why do reach and frequency matter for media planning?
+card_kind: definition
+explanation: 'Response saturates per person: after a few exposures extra impressions add little and can annoy. Planning for reach at effective frequency spends money where the response curve is steepest.'

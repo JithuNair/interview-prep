@@ -1,0 +1,13 @@
+id: fc-ci-marketer
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- confidence-interval
+- communication
+title: A confidence interval for a marketer
+prompt: Explain "+2.1% lift, 95% CI 0.4% to 3.8%" to a marketing lead.
+card_kind: marketer
+explanation: '"Our best estimate is a 2.1% lift. Given the noise in the data, the true lift is very likely somewhere between 0.4% and 3.8%, so it is positive, but it could be small."'

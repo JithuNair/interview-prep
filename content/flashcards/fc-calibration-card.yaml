@@ -1,0 +1,12 @@
+id: fc-calibration-card
+type: flashcard
+track: C
+gate: C3
+difficulty: 2
+minutes: 0.5
+tags:
+- calibration
+title: Calibration
+prompt: What is calibration and how do you fix it?
+card_kind: definition
+explanation: Scores that match observed frequencies (0.3 means 30% happen). Check with a reliability curve or Brier score; fix with isotonic regression or Platt scaling on held-out data.

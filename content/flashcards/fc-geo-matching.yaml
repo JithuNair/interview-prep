@@ -1,0 +1,12 @@
+id: fc-geo-matching
+type: flashcard
+track: D
+gate: D2
+difficulty: 2
+minutes: 0.5
+tags:
+- geo-lift
+title: Choosing geo controls
+prompt: How do you pick control regions for a geo test?
+card_kind: definition
+explanation: Choose regions whose pre-period sales track the treated regions closely, or build a synthetic control; randomise assignment where possible; validate with pre-period fit and placebo tests.

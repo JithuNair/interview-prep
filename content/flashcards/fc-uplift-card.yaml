@@ -1,0 +1,12 @@
+id: fc-uplift-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- uplift
+title: Uplift modelling
+prompt: What does an uplift model predict?
+card_kind: definition
+explanation: The difference in outcome probability if treated versus not, per customer, to target persuadables rather than people who would act anyway. It needs randomised training data.

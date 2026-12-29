@@ -1,0 +1,12 @@
+id: fc-placebo-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- robustness
+title: Placebo tests
+prompt: What is a placebo test in causal analysis?
+card_kind: definition
+explanation: Rerunning the analysis where no effect should exist (fake treatment date, untreated units, an outcome the treatment cannot affect). Finding "effects" there signals a flawed design.

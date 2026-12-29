@@ -1,0 +1,14 @@
+id: fc-sql-not-in-null
+type: flashcard
+track: A
+gate: A1
+difficulty: 2
+minutes: 0.5
+tags:
+- sql
+- anti-join
+- nulls
+title: NOT IN and NULLs
+prompt: Why can `WHERE x NOT IN (SELECT y FROM t)` return no rows at all?
+card_kind: definition
+explanation: If the subquery returns any NULL, `x NOT IN (...)` evaluates to NULL (unknown) for every x, so nothing passes. Use NOT EXISTS or a LEFT JOIN ... IS NULL anti-join instead.

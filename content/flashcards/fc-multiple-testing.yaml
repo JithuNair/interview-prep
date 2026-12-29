@@ -1,0 +1,12 @@
+id: fc-multiple-testing
+type: flashcard
+track: C
+gate: C1
+difficulty: 3
+minutes: 0.5
+tags:
+- multiple-testing
+title: Family-wise error and FDR
+prompt: What is the difference between controlling the family-wise error rate and the false discovery rate?
+card_kind: definition
+explanation: FWER (for example Bonferroni α/m) limits the chance of any false positive. FDR (Benjamini–Hochberg) limits the expected share of false positives among discoveries, so it is less strict and keeps more power.

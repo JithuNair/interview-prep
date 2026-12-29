@@ -1,0 +1,12 @@
+id: fc-synthetic-control-card
+type: flashcard
+track: C
+gate: C4
+difficulty: 2
+minutes: 0.5
+tags:
+- synthetic-control
+title: Synthetic control
+prompt: What is synthetic control?
+card_kind: definition
+explanation: A weighted combination of untreated units chosen to match the treated unit's pre-period outcomes; its post-period path is the counterfactual. Validate with in-space and in-time placebos.

@@ -1,0 +1,13 @@
+id: fc-base-rate-fallacy
+type: flashcard
+track: C
+gate: C1
+difficulty: 2
+minutes: 0.5
+tags:
+- probability
+- bayes
+title: Base-rate fallacy
+prompt: What is the base-rate fallacy?
+card_kind: definition
+explanation: Judging P(condition | positive test) by the test's accuracy while ignoring how rare the condition is. With rare events, most positives can be false positives even for an accurate test.

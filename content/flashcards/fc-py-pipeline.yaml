@@ -1,0 +1,14 @@
+id: fc-py-pipeline
+type: flashcard
+track: B
+gate: B4
+difficulty: 1
+minutes: 0.5
+tags:
+- scikit-learn
+- pipeline
+- leakage
+title: scikit-learn Pipeline
+prompt: Why put preprocessing inside a Pipeline?
+card_kind: definition
+explanation: So imputation, scaling and encoding are fitted only on training folds during cross-validation (no leakage), and the whole transform-then-predict object can be tuned, saved and deployed as one.
