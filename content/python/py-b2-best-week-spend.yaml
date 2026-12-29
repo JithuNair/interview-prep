@@ -1,0 +1,52 @@
+id: py-b2-best-week-spend
+type: python
+track: B
+gate: B2
+difficulty: 2
+minutes: 10
+tags:
+- sliding-window
+title: Busiest seven-day stretch
+prompt: |
+  Given a list `daily` of daily spend values (floats, at least `k` long) and a window length `k`, return the **start index** of the `k`-day window with the largest total spend. If several windows tie, return the earliest.
+
+  Write `best_window(daily, k)` in O(n) time.
+kind: function
+starter: |
+  def best_window(daily, k):
+      pass
+solution: |
+  def best_window(daily, k):
+      total = sum(daily[:k])
+      best, best_i = total, 0
+      for i in range(k, len(daily)):
+          total += daily[i] - daily[i - k]
+          if total > best:
+              best, best_i = total, i - k + 1
+      return best_i
+tests:
+- name: Simple case
+  code: |
+    assert best_window([1, 2, 3, 10, 1, 1], 2) == 2
+- name: Window equals the list
+  code: |
+    assert best_window([4.0, 1.0, 2.0], 3) == 0
+- name: Earliest window wins ties
+  hidden: true
+  code: |
+    assert best_window([5, 0, 5, 0, 5], 2) == 0
+- name: Linear time on a long list
+  hidden: true
+  code: |
+    import time
+    xs = [float(i % 97) for i in range(300000)]
+    t = time.time()
+    r = best_window(xs, 7)
+    assert time.time() - t < 2
+    assert r == 90
+hints:
+- Keep a running sum; add the new day and subtract the day that leaves the window.
+explanation: |
+  A fixed-size sliding window keeps a running total and updates it in O(1) per step: add `daily[i]`, subtract `daily[i - k]`. Using a strict `>` keeps the earliest window on ties.
+
+  Recomputing `sum(daily[i:i+k])` for every window is O(n·k), which times out on long inputs.

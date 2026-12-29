@@ -1,0 +1,23 @@
+id: mcq-c1-ci-interpretation
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 1.5
+tags:
+- confidence-interval
+- interpretation
+title: Reading a 95% confidence interval
+prompt: |
+  An analyst reports a 95% confidence interval for average basket size of [41.2, 44.8]. Which interpretation is correct under the frequentist framework?
+options:
+- There is a 95% probability that the true average basket size lies between 41.2 and 44.8.
+- 95% of baskets are between 41.2 and 44.8.
+- If we repeated the sampling and interval construction many times, about 95% of the intervals would contain the true average.
+- A new sample mean has a 95% chance of falling between 41.2 and 44.8.
+answer:
+- 2
+explanation: |
+  In frequentist inference the parameter is fixed and the interval is random. The 95% describes the long-run coverage of the procedure. Once computed, a particular interval either contains the true value or it does not.
+
+  The first option is the Bayesian credible-interval reading, which needs a prior. The second confuses a confidence interval for a mean with the spread of individual values. The fourth describes a prediction for a future sample mean, which would need a wider interval.

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://measure-lab.local/schema/common.json",
+  "title": "Fields every Measure Lab content item has",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "track",
+    "gate",
+    "difficulty",
+    "tags",
+    "minutes",
+    "title",
+    "prompt",
+    "explanation"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "type": {
+      "enum": [
+        "mcq",
+        "sql",
+        "python",
+        "case",
+        "flashcard"
+      ]
+    },
+    "track": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^[ABCD][1-4]$"
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "minutes": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 120
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 10
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 10
+    },
+    "hints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

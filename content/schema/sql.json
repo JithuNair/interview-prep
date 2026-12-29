@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://measure-lab.local/schema/sql.json",
+  "title": "Measure Lab sql item",
+  "allOf": [
+    {
+      "$ref": "common.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "tables",
+    "ordered",
+    "solution"
+  ],
+  "properties": {
+    "type": {
+      "const": "sql"
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "users",
+          "campaigns",
+          "ad_spend",
+          "touchpoints",
+          "orders",
+          "experiments",
+          "assignments",
+          "geo_markets"
+        ]
+      },
+      "minItems": 1
+    },
+    "ordered": {
+      "type": "boolean"
+    },
+    "assessment": {
+      "type": "boolean",
+      "description": "Long, multi-step assessment-style problem"
+    },
+    "starter": {
+      "type": "string"
+    },
+    "solution": {
+      "type": "string",
+      "minLength": 10
+    }
+  },
+  "unevaluatedProperties": false
+}

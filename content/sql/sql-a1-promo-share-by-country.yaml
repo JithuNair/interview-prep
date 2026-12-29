@@ -1,0 +1,42 @@
+id: sql-a1-promo-share-by-country
+type: sql
+track: A
+gate: A1
+difficulty: 2
+minutes: 8
+tags:
+- join
+- conditional-aggregation
+- nulls
+title: Promo code share by country
+prompt: |
+  Finance suspects some countries lean on promo codes more than others.
+
+  For each user country, return the number of orders, the number of orders that used any promo code, and the share of orders with a promo code rounded to 3 decimals.
+
+  `orders.promo_code` is NULL when no code was used.
+
+  **Columns:** `country`, `orders`, `promo_orders`, `promo_share`
+tables:
+- orders
+- users
+ordered: false
+starter: |
+  SELECT u.country
+  FROM orders o
+  JOIN users u ON u.user_id = o.user_id
+solution: |
+  SELECT
+    u.country,
+    COUNT(*) AS orders,
+    COUNT(o.promo_code) AS promo_orders,
+    ROUND(COUNT(o.promo_code) * 1.0 / COUNT(*), 3) AS promo_share
+  FROM orders o
+  JOIN users u ON u.user_id = o.user_id
+  GROUP BY u.country
+hints:
+- '`COUNT(column)` skips NULLs, while `COUNT(*)` counts every row.'
+explanation: |
+  `COUNT(o.promo_code)` counts only non-NULL values, which is exactly "orders that used a code". An equivalent, more explicit form is `SUM(CASE WHEN o.promo_code IS NOT NULL THEN 1 ELSE 0 END)`.
+
+  The share is the ratio of the two counts. Rounding happens last, after the division.

@@ -1,0 +1,23 @@
+id: mcq-c1-p-value-meaning
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 1.5
+tags:
+- p-value
+- hypothesis-testing
+title: What a p-value of 0.03 means
+prompt: |
+  A test of "new onboarding email vs old" on 7-day conversion gives p = 0.03. Which statement is correct?
+options:
+- There is a 3% chance the new email has no effect.
+- If the new email truly had no effect, data at least this extreme would occur about 3% of the time.
+- There is a 97% chance the new email is better.
+- The effect is large enough to matter for the business.
+answer:
+- 1
+explanation: |
+  A p-value is computed **assuming the null hypothesis is true**: it is the probability of a test statistic at least as extreme as the one observed. It is not the probability that the null is true; that needs a prior and Bayes' rule.
+
+  A small p-value also says nothing about effect size. With millions of users a negligible lift can be "significant". Report the effect and its interval alongside the p-value.

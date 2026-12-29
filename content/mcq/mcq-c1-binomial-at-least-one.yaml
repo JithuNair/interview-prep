@@ -1,0 +1,24 @@
+id: mcq-c1-binomial-at-least-one
+type: mcq
+track: C
+gate: C1
+difficulty: 2
+minutes: 2
+tags:
+- probability
+- binomial
+- complement
+title: At least one conversion
+prompt: |
+  Each ad click independently converts with probability 0.04. A campaign gets 50 clicks. What is the probability of **at least one** conversion, to two decimals?
+options:
+- '0.13'
+- '0.87'
+- '0.96'
+- '2.00'
+answer:
+- 1
+explanation: |
+  Use the complement. P(no conversions) = 0.96⁵⁰ ≈ 0.130, so P(at least one) = 1 − 0.130 ≈ 0.87.
+
+  The tempting shortcut 50 × 0.04 = 2 is the **expected number** of conversions, not a probability. Probabilities cannot exceed 1.

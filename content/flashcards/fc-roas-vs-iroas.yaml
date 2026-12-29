@@ -1,0 +1,17 @@
+id: fc-roas-vs-iroas
+type: flashcard
+track: D
+gate: D2
+difficulty: 2
+minutes: 0.5
+tags:
+- roas
+- iroas
+- incrementality
+title: ROAS versus iROAS
+prompt: What is the difference between ROAS and incremental ROAS (iROAS)?
+card_kind: definition
+explanation: |
+  ROAS = attributed revenue / spend. It credits revenue that would have happened anyway.
+
+  iROAS = incremental revenue / spend, where incremental revenue is measured against a counterfactual (holdout, geo-lift, conversion-lift study). iROAS is the number to use for budget decisions.

@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://measure-lab.local/schema/case.json",
+  "title": "Measure Lab case item",
+  "allOf": [
+    {
+      "$ref": "common.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "files",
+    "simulator",
+    "questions",
+    "written_task",
+    "rubric",
+    "reference_solution"
+  ],
+  "properties": {
+    "type": {
+      "const": "case"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^data/[a-z0-9_]+\\.csv$"
+      },
+      "minItems": 1
+    },
+    "simulator": {
+      "type": "string",
+      "description": "Script in scripts/sims that plants the true effects"
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "numpy",
+          "pandas",
+          "scipy",
+          "scikit-learn",
+          "statsmodels"
+        ]
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "prompt",
+          "answer",
+          "tolerance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "number"
+          },
+          "tolerance": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit": {
+            "type": "string"
+          },
+          "relative": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "written_task": {
+      "type": "string"
+    },
+    "rubric": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion",
+          "points"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "points": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "guidance": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "starter": {
+      "type": "string"
+    },
+    "reference_solution": {
+      "type": "string",
+      "minLength": 10
+    }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,16 @@
+id: fc-standard-error-proportion
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- standard-error
+- proportion
+title: Standard error of a proportion
+prompt: What is the standard error of a conversion rate p̂ measured on n users? And of the difference between two arms?
+card_kind: formula
+explanation: |
+  SE(p̂) = √(p̂(1 − p̂) / n)
+
+  SE(p̂₁ − p̂₂) = √(p̂₁(1 − p̂₁)/n₁ + p̂₂(1 − p̂₂)/n₂)

@@ -1,0 +1,25 @@
+id: mcq-c1-clt-what-it-says
+type: mcq
+track: C
+gate: C1
+difficulty: 1
+minutes: 1.5
+tags:
+- clt
+- sampling-distribution
+title: What the central limit theorem says
+prompt: |
+  Order values on a marketplace are strongly right-skewed. You take many random samples of 400 orders and compute each sample's mean order value.
+
+  Which statement best describes what the central limit theorem tells you?
+options:
+- The individual order values become approximately normal as you collect more of them.
+- The distribution of the sample means is approximately normal, centred on the population mean, with spread about σ/√400.
+- The sample mean equals the population mean once n is above 30.
+- The median of the sample means equals the population median.
+answer:
+- 1
+explanation: |
+  The CLT is about the **sampling distribution of the mean**, not the raw data. Raw order values stay skewed no matter how many you collect. Means of independent samples of size n are approximately normal with mean μ and standard error σ/√n, provided the variance is finite.
+
+  "n > 30" is a rule of thumb, not a guarantee. With heavy skew (common for GMV) you may need much larger samples before the normal approximation is good, which is one reason analysts bootstrap or log-transform revenue metrics.

@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "country",
+      "orders",
+      "promo_orders",
+      "promo_share"
+    ],
+    "row_count": 7,
+    "hash": "44f4be45f50eef62"
+  },
+  "preview": [
+    [
+      "ID",
+      1809.0,
+      312.0,
+      0.172
+    ],
+    [
+      "MX",
+      1598.0,
+      280.0,
+      0.175
+    ],
+    [
+      "DE",
+      1477.0,
+      267.0,
+      0.181
+    ],
+    [
+      "BR",
+      1786.0,
+      304.0,
+      0.17
+    ],
+    [
+      "AE",
+      1512.0,
+      263.0,
+      0.174
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "country",
+      "orders",
+      "promo_orders",
+      "promo_share"
+    ],
+    "row_count": 7,
+    "hash": "8f913ae3a2f28c0d"
+  }
+}

@@ -1,0 +1,9 @@
+# Content tooling (generators and the CI validator). Versions track the in-browser engines.
+duckdb==1.5.4
+numpy>=2.2
+pandas>=2.2
+scipy>=1.14
+scikit-learn>=1.6
+statsmodels>=0.14
+PyYAML>=6.0
+jsonschema>=4.23

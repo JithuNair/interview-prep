@@ -1,0 +1,40 @@
+{
+  "visible": {
+    "columns": [
+      "country",
+      "users_without_order"
+    ],
+    "row_count": 7,
+    "hash": "64d72af560d5cecf"
+  },
+  "preview": [
+    [
+      "BR",
+      14.0
+    ],
+    [
+      "DE",
+      21.0
+    ],
+    [
+      "AE",
+      10.0
+    ],
+    [
+      "SG",
+      17.0
+    ],
+    [
+      "IN",
+      15.0
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "country",
+      "users_without_order"
+    ],
+    "row_count": 7,
+    "hash": "669c4272d57076a9"
+  }
+}

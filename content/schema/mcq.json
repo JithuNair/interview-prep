@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://measure-lab.local/schema/mcq.json",
+  "title": "Measure Lab mcq item",
+  "allOf": [
+    {
+      "$ref": "common.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "options",
+    "answer"
+  ],
+  "properties": {
+    "type": {
+      "const": "mcq"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 3,
+      "maxItems": 6
+    },
+    "answer": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "multi": {
+      "type": "boolean"
+    },
+    "option_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

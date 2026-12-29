@@ -1,0 +1,50 @@
+id: sql-a1-ctr-by-channel
+type: sql
+track: A
+gate: A1
+difficulty: 2
+minutes: 8
+tags:
+- join
+- ratio
+- integer-division
+title: Click-through rate by channel
+prompt: |
+  Media buyers want click-through rate (CTR) by channel across the whole half-year.
+
+  `ad_spend` has one row per campaign per day. Join it to `campaigns` to get each campaign's channel.
+
+  Return one row per channel with total impressions, total clicks and CTR, where CTR is total clicks divided by total impressions, rounded to 4 decimal places.
+
+  **Columns:** `channel`, `impressions`, `clicks`, `ctr`
+
+  Sort by `ctr` descending.
+tables:
+- ad_spend
+- campaigns
+ordered: true
+starter: |
+  SELECT c.channel
+  FROM ad_spend s
+  JOIN campaigns c ON c.campaign_id = s.campaign_id
+solution: |
+  SELECT
+    c.channel,
+    SUM(s.impressions) AS impressions,
+    SUM(s.clicks) AS clicks,
+    ROUND(SUM(s.clicks) * 1.0 / SUM(s.impressions), 4) AS ctr
+  FROM ad_spend s
+  JOIN campaigns c ON c.campaign_id = s.campaign_id
+  GROUP BY c.channel
+  ORDER BY ctr DESC
+hints:
+- Aggregate clicks and impressions first, then divide the totals. Averaging daily CTRs gives a different (and usually wrong) answer.
+- Multiply by `1.0` or cast to a decimal type so the division is not integer division in dialects that truncate.
+explanation: |
+  CTR for a group is a ratio of sums, not an average of ratios. Averaging daily CTRs weights a 500-impression day the same as a 50,000-impression day.
+
+  ```sql
+  ROUND(SUM(s.clicks) * 1.0 / SUM(s.impressions), 4)
+  ```
+
+  In PostgreSQL-style engines, integer divided by integer truncates, so `* 1.0` keeps the decimals. DuckDB's `/` already returns a decimal, but writing it defensively is a good habit in an interview.

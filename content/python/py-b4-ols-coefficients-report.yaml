@@ -1,0 +1,64 @@
+id: py-b4-ols-coefficients-report
+type: python
+track: B
+gate: B4
+difficulty: 2
+minutes: 12
+tags:
+- scikit-learn
+- linear-regression
+- exact-output
+title: Report OLS coefficients in an exact format
+prompt: |
+  `data/ad_sales.csv` has weekly `sales` with media spend in `search`, `social` and `tv`, and a 0/1 `promo` flag.
+
+  Fit an ordinary least squares model with scikit-learn's `LinearRegression` (default settings) predicting `sales` from `search`, `social`, `tv` and `promo`, using **all** rows.
+
+  Print exactly these lines, with values rounded to 2 decimals (3 for R²):
+
+  ```
+  intercept: <value>
+  search: <value>
+  social: <value>
+  tv: <value>
+  promo: <value>
+  r2: <value>
+  ```
+
+  Use f-string formatting such as `f"{value:.2f}"`.
+kind: stdout
+packages:
+- pandas
+- scikit-learn
+files:
+- data/ad_sales.csv
+starter: |
+  import pandas as pd
+  from sklearn.linear_model import LinearRegression
+
+  df = pd.read_csv("data/ad_sales.csv")
+solution: |
+  import pandas as pd
+  from sklearn.linear_model import LinearRegression
+
+  df = pd.read_csv("data/ad_sales.csv")
+  features = ["search", "social", "tv", "promo"]
+  model = LinearRegression().fit(df[features], df["sales"])
+  print(f"intercept: {model.intercept_:.2f}")
+  for name, coef in zip(features, model.coef_):
+      print(f"{name}: {coef:.2f}")
+  print(f"r2: {model.score(df[features], df['sales']):.3f}")
+expected_stdout: |
+  intercept: 307.73
+  search: 3.14
+  social: 1.65
+  tv: 0.90
+  promo: 47.49
+  r2: 0.883
+hints:
+- '`model.coef_` follows the column order you passed in.'
+- '`model.score(X, y)` returns R².'
+explanation: |
+  Exact-output tasks test whether you can follow a specification precisely. The modelling is simple: OLS on four features. The traps are formatting (`0.9` vs `0.90`), feature order, and accidentally splitting the data when the task says to use all rows.
+
+  Reading the result as an analyst: each extra unit of search spend is associated with about 3.1 more sales, holding the other inputs fixed. That is a correlation in observational data; you would need experiments or an MMM with priors before treating it as causal ROI.

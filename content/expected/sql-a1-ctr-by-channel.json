@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "channel",
+      "impressions",
+      "clicks",
+      "ctr"
+    ],
+    "row_count": 5,
+    "hash": "6966d023e455a71e"
+  },
+  "preview": [
+    [
+      "paid_search",
+      18261700.0,
+      816182.0,
+      0.0447
+    ],
+    [
+      "email",
+      4186530.0,
+      126860.0,
+      0.0303
+    ],
+    [
+      "affiliate",
+      13677500.0,
+      275083.0,
+      0.0201
+    ],
+    [
+      "paid_social",
+      13963000.0,
+      167806.0,
+      0.012
+    ],
+    [
+      "display",
+      17791400.0,
+      53200.0,
+      0.003
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "channel",
+      "impressions",
+      "clicks",
+      "ctr"
+    ],
+    "row_count": 5,
+    "hash": "0a08700e3d9de3e7"
+  }
+}

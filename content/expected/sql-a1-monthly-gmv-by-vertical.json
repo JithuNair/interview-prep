@@ -1,0 +1,54 @@
+{
+  "visible": {
+    "columns": [
+      "month",
+      "vertical",
+      "orders",
+      "gmv"
+    ],
+    "row_count": 24,
+    "hash": "70c2be6ba960cc02"
+  },
+  "preview": [
+    [
+      "2025-01-01",
+      "electronics",
+      16.0,
+      2313.44
+    ],
+    [
+      "2025-01-01",
+      "food",
+      51.0,
+      916.1
+    ],
+    [
+      "2025-01-01",
+      "grocery",
+      33.0,
+      1683.84
+    ],
+    [
+      "2025-01-01",
+      "pharmacy",
+      14.0,
+      372.83
+    ],
+    [
+      "2025-02-01",
+      "electronics",
+      67.0,
+      11056.6
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "month",
+      "vertical",
+      "orders",
+      "gmv"
+    ],
+    "row_count": 24,
+    "hash": "2da161317ea83dce"
+  }
+}

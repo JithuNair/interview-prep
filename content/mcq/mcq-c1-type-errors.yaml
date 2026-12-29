@@ -1,0 +1,29 @@
+id: mcq-c1-type-errors
+type: mcq
+track: C
+gate: C1
+difficulty: 1
+minutes: 1
+tags:
+- type-i-error
+- type-ii-error
+- power
+title: Which error is which
+prompt: |
+  You ship a pricing change because an A/B test showed a significant lift, but the change truly had no effect. Separately, a different test misses a real 2% lift and you abandon a good idea.
+
+  Select **all** statements that are true.
+options:
+- The first mistake is a type I error (false positive).
+- The second mistake is a type II error (false negative).
+- Lowering alpha from 0.05 to 0.01 with the same sample size reduces type II errors.
+- Increasing sample size, other things equal, increases power.
+answer:
+- 0
+- 1
+- 3
+multi: true
+explanation: |
+  A type I error rejects a true null (false positive); its rate is alpha. A type II error fails to reject a false null (false negative); its rate is beta, and power = 1 - beta.
+
+  For a fixed sample size, lowering alpha makes the test stricter, which **raises** type II errors. More data shrinks the standard error, so the same true effect is easier to detect and power rises.

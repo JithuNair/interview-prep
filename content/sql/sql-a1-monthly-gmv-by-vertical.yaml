@@ -1,0 +1,40 @@
+id: sql-a1-monthly-gmv-by-vertical
+type: sql
+track: A
+gate: A1
+difficulty: 2
+minutes: 10
+tags:
+- dates
+- date-trunc
+- group-by
+title: Monthly GMV by vertical
+prompt: |
+  Build the monthly revenue table for the business review.
+
+  For each calendar month and vertical, return the month (as a DATE for the first day of the month), the number of orders and total GMV rounded to 2 decimals.
+
+  **Columns:** `month`, `vertical`, `orders`, `gmv`
+
+  Sort by `month`, then `vertical`.
+tables:
+- orders
+ordered: true
+starter: |
+  SELECT vertical
+  FROM orders
+solution: |
+  SELECT
+    DATE_TRUNC('month', ts)::DATE AS month,
+    vertical,
+    COUNT(*) AS orders,
+    ROUND(SUM(gmv), 2) AS gmv
+  FROM orders
+  GROUP BY 1, 2
+  ORDER BY month, vertical
+hints:
+- '`DATE_TRUNC(''month'', ts)` returns the first instant of the month; cast it to DATE.'
+explanation: |
+  `DATE_TRUNC('month', ts)` maps every timestamp in a month to the same value, so it works as a grouping key. Casting to `DATE` drops the time part so the column reads `2025-03-01` rather than a timestamp.
+
+  Round the summed GMV, not the individual order values, to avoid accumulating rounding error.

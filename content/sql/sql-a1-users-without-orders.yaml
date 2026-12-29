@@ -1,0 +1,43 @@
+id: sql-a1-users-without-orders
+type: sql
+track: A
+gate: A1
+difficulty: 2
+minutes: 8
+tags:
+- anti-join
+- left-join
+title: Signed up but never ordered
+prompt: |
+  The lifecycle team wants to size a "first order" nudge.
+
+  For each country, count users who have **no orders at all**.
+
+  **Columns:** `country`, `users_without_order`
+
+  Only include countries with at least one such user.
+tables:
+- users
+- orders
+ordered: false
+starter: |
+  SELECT u.country
+  FROM users u
+solution: |
+  SELECT u.country, COUNT(*) AS users_without_order
+  FROM users u
+  LEFT JOIN orders o ON o.user_id = u.user_id
+  WHERE o.order_id IS NULL
+  GROUP BY u.country
+hints:
+- This is an anti-join. Try `LEFT JOIN ... WHERE right_side.key IS NULL`, or `NOT EXISTS`.
+explanation: |
+  An anti-join keeps rows from the left table that have no match on the right:
+
+  ```sql
+  FROM users u
+  LEFT JOIN orders o ON o.user_id = u.user_id
+  WHERE o.order_id IS NULL
+  ```
+
+  `NOT EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.user_id)` is equivalent and often clearer. Avoid `NOT IN (SELECT user_id ...)` when the subquery can return NULLs: a single NULL makes `NOT IN` return no rows.

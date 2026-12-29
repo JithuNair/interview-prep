@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://measure-lab.local/schema/python.json",
+  "title": "Measure Lab python item",
+  "allOf": [
+    {
+      "$ref": "common.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "kind",
+    "starter",
+    "solution"
+  ],
+  "properties": {
+    "type": {
+      "const": "python"
+    },
+    "kind": {
+      "enum": [
+        "function",
+        "stdout"
+      ]
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "numpy",
+          "pandas",
+          "scipy",
+          "scikit-learn",
+          "statsmodels"
+        ]
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^data/[a-z0-9_]+\\.csv$"
+      }
+    },
+    "assessment": {
+      "type": "boolean"
+    },
+    "starter": {
+      "type": "string"
+    },
+    "setup": {
+      "type": "string"
+    },
+    "solution": {
+      "type": "string",
+      "minLength": 10
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "code"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "hidden": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "expected_stdout": {
+      "type": "string"
+    }
+  },
+  "unevaluatedProperties": false,
+  "description": "Function problems need tests (at least one visible and one hidden); stdout problems need expected_stdout. Both rules are checked by the validators."
+}

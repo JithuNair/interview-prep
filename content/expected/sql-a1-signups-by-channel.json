@@ -1,0 +1,40 @@
+{
+  "visible": {
+    "columns": [
+      "acquisition_channel",
+      "users"
+    ],
+    "row_count": 7,
+    "hash": "3e1e107f3c184ad2"
+  },
+  "preview": [
+    [
+      "organic",
+      672.0
+    ],
+    [
+      "paid_search",
+      571.0
+    ],
+    [
+      "paid_social",
+      461.0
+    ],
+    [
+      "referral",
+      241.0
+    ],
+    [
+      "affiliate",
+      187.0
+    ]
+  ],
+  "hidden": {
+    "columns": [
+      "acquisition_channel",
+      "users"
+    ],
+    "row_count": 7,
+    "hash": "de7bbb4efbeb77d6"
+  }
+}

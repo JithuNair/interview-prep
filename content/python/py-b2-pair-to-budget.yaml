@@ -1,0 +1,80 @@
+id: py-b2-pair-to-budget
+type: python
+track: B
+gate: B2
+difficulty: 2
+minutes: 10
+tags:
+- hashing
+- two-sum
+title: Two line items that hit the budget
+prompt: |
+  A planner has a list of campaign line items with integer costs and a remaining budget. They want to know whether exactly **two different line items** use the whole budget.
+
+  Write `find_pair(costs, budget)` that returns a tuple `(i, j)` of indices with `i < j` and `costs[i] + costs[j] == budget`. If several pairs work, return the one with the **smallest `j`**, and for that `j` the smallest `i`. Return `None` if no pair exists.
+
+  Aim for O(n) time.
+
+  ```python
+  find_pair([40, 25, 60, 15, 35], 75)   # (2, 3): 60 + 15 closes at j = 3, before 40 + 35 at j = 4
+  ```
+kind: function
+starter: |
+  def find_pair(costs, budget):
+      # Return (i, j) or None
+      pass
+solution: |
+  def find_pair(costs, budget):
+      first_seen = {}
+      for j, c in enumerate(costs):
+          need = budget - c
+          if need in first_seen:
+              return (first_seen[need], j)
+          if c not in first_seen:
+              first_seen[c] = j
+      return None
+tests:
+- name: Example from the prompt
+  code: |
+    assert find_pair([40, 25, 60, 15, 35], 75) == (2, 3), find_pair([40, 25, 60, 15, 35], 75)
+- name: No pair
+  code: |
+    assert find_pair([10, 20, 30], 100) is None
+- name: Same value twice
+  code: |
+    assert find_pair([50, 7, 50], 100) == (0, 2)
+- name: An item cannot pair with itself
+  hidden: true
+  code: |
+    assert find_pair([50, 1, 2], 100) is None
+- name: Smallest i for the first j
+  hidden: true
+  code: |
+    assert find_pair([5, 5, 5, 5], 10) == (0, 1)
+- name: Negative and zero costs
+  hidden: true
+  code: |
+    assert find_pair([0, -5, 9, 5], 0) == (1, 3)
+- name: Large input runs in linear time
+  hidden: true
+  code: |
+    import time
+    xs = list(range(1, 200001))
+    t = time.time()
+    assert find_pair(xs, 399999) == (199998, 199999)
+    assert time.time() - t < 2
+hints:
+- Scan once. For each item, ask whether you have already seen the complement `budget - cost`.
+- Store the first index of each value so the earliest `i` wins.
+explanation: |
+  A dictionary from value to its first index turns the inner search into an O(1) lookup:
+
+  ```python
+  first_seen = {}
+  for j, c in enumerate(costs):
+      if budget - c in first_seen:
+          return (first_seen[budget - c], j)
+      first_seen.setdefault(c, j)
+  ```
+
+  Checking the complement **before** inserting the current value stops an item pairing with itself. Returning at the first hit gives the smallest `j`, and keeping only the first index for each value gives the smallest `i`.

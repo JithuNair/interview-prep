@@ -1,0 +1,77 @@
+id: py-b1-campaign-roas
+type: python
+track: B
+gate: B1
+difficulty: 2
+minutes: 12
+tags:
+- pandas
+- groupby
+- ratio
+title: ROAS per campaign from daily rows
+prompt: |
+  You receive a DataFrame `df` of daily campaign results with columns `campaign`, `date`, `spend` and `revenue`.
+
+  Write `campaign_roas(df)` that returns a DataFrame with one row per campaign and columns `campaign`, `spend`, `revenue`, `roas`, where `roas = total revenue / total spend`.
+
+  * Campaigns with zero total spend get `roas` of `NaN` (not infinity).
+  * Sort by `roas` descending with NaN last, then by `campaign` ascending.
+  * Reset the index so it runs 0..n-1.
+kind: function
+packages:
+- pandas
+starter: |
+  import pandas as pd
+
+  def campaign_roas(df):
+      pass
+setup: |
+  import pandas as pd
+  sample = pd.DataFrame({
+      "campaign": ["a", "a", "b", "b", "c"],
+      "date": ["2025-01-01", "2025-01-02", "2025-01-01", "2025-01-02", "2025-01-01"],
+      "spend": [10.0, 30.0, 0.0, 20.0, 0.0],
+      "revenue": [50.0, 70.0, 30.0, 10.0, 5.0],
+  })
+solution: |
+  import numpy as np
+  import pandas as pd
+
+  def campaign_roas(df):
+      out = df.groupby("campaign", as_index=False)[["spend", "revenue"]].sum()
+      out["roas"] = np.where(out["spend"] > 0, out["revenue"] / out["spend"].where(out["spend"] > 0), np.nan)
+      out = out.sort_values(["roas", "campaign"], ascending=[False, True], na_position="last")
+      return out.reset_index(drop=True)
+tests:
+- name: Columns and order
+  code: |
+    out = campaign_roas(sample)
+    assert list(out.columns) == ["campaign", "spend", "revenue", "roas"], list(out.columns)
+    assert list(out["campaign"]) == ["a", "b", "c"], list(out["campaign"])
+- name: ROAS values
+  code: |
+    out = campaign_roas(sample).set_index("campaign")
+    assert close(out.loc["a", "roas"], 3.0)
+    assert close(out.loc["b", "roas"], 2.0)
+- name: Zero spend gives NaN, not inf
+  hidden: true
+  code: |
+    import math
+    out = campaign_roas(sample).set_index("campaign")
+    assert math.isnan(out.loc["c", "roas"])
+- name: Ties sort by campaign name and index is reset
+  hidden: true
+  code: |
+    d = pd.DataFrame({"campaign": ["z", "y", "x"], "date": ["d"] * 3, "spend": [1.0, 2.0, 0.0], "revenue": [2.0, 4.0, 1.0]})
+    out = campaign_roas(d)
+    assert list(out["campaign"]) == ["y", "z", "x"]
+    assert list(out.index) == [0, 1, 2]
+hints:
+- Sum spend and revenue per campaign first, then divide the totals.
+- '`sort_values(..., na_position=''last'')` keeps NaN at the bottom.'
+explanation: |
+  Aggregate first, then take the ratio of totals. Averaging daily ROAS would weight a $1 day like a $1,000 day.
+
+  Division by zero in pandas gives `inf` (or `NaN` for 0/0), so mask zero spend explicitly: `revenue / spend.where(spend > 0)` produces `NaN` where spend is zero.
+
+  Sorting on two keys with `ascending=[False, True]` gives highest ROAS first and alphabetical ties; `reset_index(drop=True)` discards the old row labels.

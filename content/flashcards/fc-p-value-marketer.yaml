@@ -1,0 +1,14 @@
+id: fc-p-value-marketer
+type: flashcard
+track: C
+gate: C1
+difficulty: 2
+minutes: 1
+tags:
+- p-value
+- communication
+title: Explain a p-value to a marketer
+prompt: Explain "p = 0.03" to a marketing lead in two sentences, without jargon.
+card_kind: marketer
+explanation: |
+  "If the new email made no difference at all, we'd see a gap this big in only about 3 in 100 tests just from random noise. So the result is unlikely to be pure luck, but it doesn't tell us how big the gain is; for that, look at the lift and its range."

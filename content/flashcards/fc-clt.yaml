@@ -1,0 +1,15 @@
+id: fc-clt
+type: flashcard
+track: C
+gate: C1
+difficulty: 1
+minutes: 0.5
+tags:
+- clt
+title: Central limit theorem
+prompt: What does the central limit theorem say, and what does it not say?
+card_kind: definition
+explanation: |
+  Means (and sums) of many independent draws from a distribution with finite variance are approximately normal, with mean μ and standard error σ/√n.
+
+  It does **not** make the raw data normal, and "n > 30" is only a rule of thumb; heavy-tailed revenue data can need far more.
